@@ -1311,11 +1311,11 @@ footer.recording > .row, footer.recording > #replybar { display: none !important
     }
     closeReact();
     var room = S.room;
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 } }).then(function (stream) {
       if (S.rec) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
       var mime = pickRecMime();
       var rec;
-      try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream); }
+      try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 64000 }) : new MediaRecorder(stream); }
       catch (_) { rec = new MediaRecorder(stream); }
       var R = S.rec = { stream: stream, rec: rec, mime: mime, chunks: [], levels: [], start: Date.now(), dur: 0, room: room, timer: null, ctx: null, an: null, buf: null, send: false };
       rec.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
