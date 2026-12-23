@@ -12,9 +12,9 @@
   // One-time move from the old address: the old page forwards the saved key in the URL fragment
   // (never sent to any server). Save it and wipe it from the address bar and history at once.
   (function () {
-    var m = /(?:^|[#&])k=([A-Za-z0-9_-]{16,256})/.exec(location.hash);
+    var m = /(?:^|[#&])k=([^&]{8,512})/.exec(location.hash);
     if (!m) return;
-    try { localStorage.setItem('roomKey', m[1]); } catch (_) {}
+    try { localStorage.setItem('roomKey', decodeURIComponent(m[1])); } catch (_) {}
     try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
   })();
   </script>
