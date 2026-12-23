@@ -314,6 +314,7 @@ footer.recording > .row, footer.recording > #replybar { display: none !important
   position: absolute; top: calc(12px + env(safe-area-inset-top)); inset-inline-end: 12px; width: 52px; height: 52px; border: 0; border-radius: 50%;
   font: 500 30px/1 var(--font-display); color: var(--c-cream); background: rgba(245,241,234,.14); cursor: pointer;
 }
+.tlink { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; max-width: 100%; padding: 10px 0; }
 
   </style>
 </head>
@@ -496,6 +497,24 @@ footer.recording > .row, footer.recording > #replybar { display: none !important
     return e;
   }
 
+  // Message text with https links tappable. DOM nodes only, never innerHTML; https only.
+  function linkify(box, text) {
+    var re = /https:\/\/[^\s<>"'\u0590-\u05FF]+/g, at = 0, m;
+    while ((m = re.exec(text))) {
+      var u = m[0].replace(/[.,;:!?)\]}]+$/, '');
+      if (u.length < 12) continue;
+      if (m.index > at) box.appendChild(document.createTextNode(text.slice(at, m.index)));
+      var a = el('a', 'tlink', u);
+      a.href = u;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.dir = 'ltr';
+      box.appendChild(a);
+      at = m.index + u.length;
+    }
+    if (at < text.length) box.appendChild(document.createTextNode(text.slice(at)));
+  }
+
   function svg(cls, paths, attrs) {
     var NS = 'http://www.w3.org/2000/svg';
     var s = document.createElementNS(NS, 'svg');
@@ -594,7 +613,8 @@ footer.recording > .row, footer.recording > #replybar { display: none !important
     }
     if (att) a.appendChild(attEl(m, att));
     if (m.text) {
-      var tx = el('div', 'text', m.text);
+      var tx = el('div', 'text');
+      linkify(tx, m.text);
       tx.dir = 'auto';
       a.appendChild(tx);
     }
