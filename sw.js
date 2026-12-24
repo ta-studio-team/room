@@ -74,6 +74,23 @@ function onPush() {
   });
 }
 
+/** The copy of the last messages (index.html, room-copy): not opened for 14 days and the automatic cleaning is on = removed also from here, without waiting for the page. */
+var COPY_DAYS = 14;
+function sweep() {
+  if (typeof indexedDB === 'undefined' || !indexedDB.databases) return Promise.resolve();
+  return indexedDB.databases().then(function (l) {
+    return Promise.all(l.filter(function (d) { return d.name === 'room-copy' || d.name === 'trial-room-copy'; }).map(function (d) {
+      return new Promise(function (done) {
+        var r = indexedDB.open(d.name); r.onerror = r.onblocked = function () { done(); };
+        r.onsuccess = function () {
+          var db = r.result, end = function (old) { db.close(); if (!old) return done(); var x = indexedDB.deleteDatabase(d.name); x.onsuccess = x.onerror = x.onblocked = function () { done(); }; };
+          try { var g = db.transaction('kv').objectStore('kv').get('meta'); g.onsuccess = function () { var m = g.result; end(!!m && m.auto !== false && Date.now() - m.seen > COPY_DAYS * 86400000); }; g.onerror = function () { end(false); }; } catch (_) { end(false); }
+        };
+      });
+    }));
+  }).catch(function () {});
+}
+
 function onClick(n) {
   var place = (n.data && n.data.place) || 'private';
   n.close();
@@ -86,5 +103,5 @@ function onClick(n) {
 
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
-self.addEventListener('push', function (e) { e.waitUntil(onPush()); });
+self.addEventListener('push', function (e) { e.waitUntil(Promise.all([onPush(), sweep()])); });
 self.addEventListener('notificationclick', function (e) { e.waitUntil(onClick(e.notification)); });

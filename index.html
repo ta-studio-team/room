@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-95lI6FdKB6m/LRPeI3YACGX83FTbUBVPcw/dX25ot9g=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-JdVQkFcerwHi2tBZc2u0uc0gHWD6+ih22o6Q6gGvVqE=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-nMToWBHs5uhJRdsOAmBqYZXR29vznBsgE7+mcPKye6Q='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-95lI6FdKB6m/LRPeI3YACGX83FTbUBVPcw/dX25ot9g=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-P+W4H0bfrBAfVfij5aa3us2KZ1PwEOaYrKJWUMNDbKs=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-JSGS/8nTIlbzBXCniQ9mkdaIromKb8UHeuJdgJm4xZA='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -458,6 +458,9 @@ textarea::placeholder { white-space: nowrap; }
   /* private room: the header is away, so the top band of the folder frame goes with it (it used to stay, empty, over the messages) */
   [data-set="mix"][data-room="private"] body:has(#text:focus)::before { top: -40px; }
 }
+.act .swt { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-weight: 500; } .swt i { width: 52px; height: 30px; border-radius: 15px; background: var(--line, #9aa0ad); position: relative; flex: none; } .swt i::after { content: ""; position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 12px; background: #fff; }
+[role="switch"][aria-checked="true"] .swt i { background: var(--accent); } [role="switch"][aria-checked="true"] .swt i::after { right: 25px; }
+.act[role="switch"][aria-checked="true"] { box-shadow: none; }
 </style>
 </head>
 <body>
@@ -759,7 +762,7 @@ var Tri3D = (function () {
     cache: { team: [], private: [] }, previews: { team: {}, private: {} }, sig: { team: '', private: '' },
     loaded: { team: false, private: false }, noAccess: false,
     typing: { team: [], private: [] }, lastOk: 0, fastSince: 0, sentAt: 0,
-    inflight: 0, pollN: 0, again: false, timer: null, peekAt: 0, peeking: false,
+    fl: {}, inited: false, again: false, timer: null, peekAt: 0, // fl: room -> when its list was asked for
     to: { team: 'all', private: '' }, prevTo: null, reply: null, att: null, draft: { team: null, private: null },
     outbox: [], marking: {}, toBottom: true, fresh: 0, pop: '', rxHold: {}, wi: 0,
     media: {}, loading: {}, failed: {},
@@ -975,9 +978,15 @@ var Tri3D = (function () {
       attachment: a ? { kind: a.kind, mime: a.mime, id: a.id, name: a.name, size: a.size, dur: a.dur, wave: a.wave } : null };
   }
 
+  /** What he is reading stays where it is, also when older messages come in above it. */
+  function hold() {
+    var top = L.getBoundingClientRect().top, a = [].filter.call(BOX.querySelectorAll('article[data-id]'), function (e) { return e.getBoundingClientRect().bottom > top; })[0], id = a && a.dataset.id, y = a && a.getBoundingClientRect().top;
+    return function () { var b = id && [].filter.call(BOX.querySelectorAll('article[data-id]'), function (e) { return e.dataset.id === id; })[0]; if (b) L.scrollTop += b.getBoundingClientRect().top - y; };
+  }
+
   function render() {
     if (S.view) { chrome(); return; }
-    var list = S.cache[S.room] || [], have = {}, prevTop = L.scrollTop, near = L.scrollHeight - L.scrollTop - L.clientHeight < 160;
+    var list = S.cache[S.room] || [], have = {}, prevTop = L.scrollTop, near = L.scrollHeight - L.scrollTop - L.clientHeight < 160, stay = near || S.toBottom ? null : hold();
     list.forEach(function (m) { have[m.id] = true; });
     var out = S.outbox.filter(function (p) { return p.room === S.room && !have[p.id]; });
     var f = document.createDocumentFragment(), g = null, day = '';
@@ -1005,7 +1014,7 @@ var Tri3D = (function () {
     S.pop = '';
     paintPlayer(); paintSay(); chrome();
     if (near || S.toBottom) { L.scrollTop = L.scrollHeight; if (list.length || out.length) S.toBottom = false; } // reading older messages: stay where the reader is
-    else L.scrollTop = prevTop;
+    else { L.scrollTop = prevTop; stay(); }
     onScroll();
   }
   function voidEl(kind) {
@@ -1329,13 +1338,14 @@ var Tri3D = (function () {
     });
     return b;
   }
+  var picEye = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.target.near) { picEye.unobserve(e.target); e.target.near(); e.target.near = null; } }); }, { root: L, rootMargin: '900px 0px' }) : null;
   function imageEl(m, att, room) {
     var img = h('img', { alt: att.name || 'תמונה', decoding: 'async' }), b = h('button', { cls: 'pic att-img', 'aria-label': 'פתיחת התמונה' }, img);
     function load() {
       b.classList.remove('failed'); b.classList.add('loading');
       loadMedia(room, m.id, att.kind, 'thumb', function (e) { b.classList.remove('loading'); img.src = e.url; }, function () { b.classList.remove('loading'); b.classList.add('failed'); });
     }
-    load();
+    if (picEye && !haveMedia(room, m.id, 'thumb')) { b.classList.add('loading'); b.near = load; picEye.observe(b); } else load();
     b.addEventListener('click', function () { if (b.classList.contains('failed')) load(); else openViewer(room, m, att); });
     return b;
   }
@@ -1479,24 +1489,27 @@ var Tri3D = (function () {
     try { RUN().withSuccessHandler(function () {}).withFailureHandler(function (e) { wakeT = e && e.message === 'bad_request' ? Infinity : Date.now() + 20000; }).uiWake(at); } catch (_) { wakeT = Infinity; } // a server that does not know it is not asked again
   }
   function next() { clearTimeout(S.timer); if (!document.hidden) S.timer = setTimeout(poll, gap()); }
-  function poll() {
-    if (S.inflight && Date.now() - S.inflight < STUCK_MS) { S.again = true; return; }
-    clearTimeout(S.timer);
-    var room = S.room, n = ++S.pollN; S.inflight = Date.now(); S.timer = setTimeout(poll, STUCK_MS + 100); // a call the network swallowed does not stop the room
-    RUN()
-      .withSuccessHandler(function (res) {
-        if (n !== S.pollN) return; S.listMs = Date.now() - S.inflight; S.inflight = 0; S.lastOk = Date.now(); netOk();
-        take(room, res); markRead(room, S.cache[room]); resend(); prefetch();
-        if (S.again) { S.again = false; poll(); return; }
-        next(); peek(); if (S.view && PLACES_ON) refreshView(); else if (PLACES_ON) checkProp();
-      })
-      .withFailureHandler(function (e) {
-        if (n !== S.pollN) return; S.inflight = 0;
-        if (e && e.message === 'denied') { denied(); return; }
-        setNet(NOCON); paintTyping();
-        if (S.again || Date.now() - S.back < 20000) { S.again = false; clearTimeout(S.timer); S.timer = setTimeout(poll, 2000); } else next();
-      })
-      .uiList(room);
+  /** soft = a list of this room that is already on its way is enough (opening, changing rooms). */
+  function poll(soft) {
+    clearTimeout(S.timer); S.timer = setTimeout(poll, STUCK_MS + 100); // a call the network swallowed does not stop the room
+    var f = S.fl[S.room]; if (f && Date.now() - f < STUCK_MS) { if (soft !== true) S.again = true; return; }
+    ask(S.room);
+  }
+  /** Each room has its own call, so changing rooms never waits for the list of the other one. */
+  function ask(room) {
+    var at = S.fl[room] = Date.now() + Math.random() / 2, live = function () { return S.fl[room] === at; };
+    askList(room, live, function (res) {
+      if (!live()) return; delete S.fl[room]; S.listMs = Date.now() - at; netOk(); if (room === S.room) S.lastOk = Date.now();
+      take(room, res); if (room !== S.room) { prefetch(); return; }
+      markRead(room, S.cache[room]); resend(); prefetch();
+      if (S.again || res.due) { S.again = false; poll(); return; }
+      next(); peek(); if (S.view && PLACES_ON) refreshView(); else if (PLACES_ON) checkProp();
+    }, function (e) {
+      if (!live()) return; delete S.fl[room];
+      if (e && e.message === 'denied') { denied(); return; }
+      if (room !== S.room) return; setNet(NOCON); paintTyping();
+      if (S.again || Date.now() - S.back < 20000) { S.again = false; clearTimeout(S.timer); S.timer = setTimeout(poll, 2000); } else next();
+    });
   }
   function take(room, res) {
     var msgs = (res && res.messages) || [], ids = {}, sig = JSON.stringify(msgs), before = S.outbox.length, first = !S.loaded[room], old = {};
@@ -1509,17 +1522,14 @@ var Tri3D = (function () {
     if (!first && room === S.room && L.scrollHeight - L.scrollTop - L.clientHeight >= 160) S.fresh += msgs.filter(function (m) { return !old[m.id] && m.author !== S.me; }).length;
     S.sig[room] = sig; S.cache[room] = msgs; S.previews[room] = (res && res.previews) || {};
     Object.keys(NODES[room]).forEach(function (id) { if (!ids[id]) delete NODES[room][id]; });
-    if (room === 'team') saveCache();
+    saveCache(room);
     if (room === S.room) render(); else chrome();
   }
   /** The other room, once a minute: its number on the tab, and an instant switch. Never marks anything as read. */
   function peek() {
-    if (S.peeking || document.hidden || Date.now() - S.peekAt < PEEK_MS) return;
-    var room = S.room === 'team' ? 'private' : 'team'; S.peeking = true; S.peekAt = Date.now();
-    RUN()
-      .withSuccessHandler(function (res) { S.peeking = false; if (room !== S.room) { take(room, res); prefetch(); } })
-      .withFailureHandler(function () { S.peeking = false; })
-      .uiList(room);
+    var room = S.room === 'team' ? 'private' : 'team';
+    if (S.fl[room] || document.hidden || Date.now() - S.peekAt < PEEK_MS) return;
+    S.peekAt = Date.now(); ask(room);
   }
   function markRead(room, msgs) {
     if (document.hidden || room !== S.room || S.view) return;
@@ -1532,26 +1542,165 @@ var Tri3D = (function () {
       .uiMarkRead(room, ids);
   }
 
-  /* ---------- last team messages on the device: shown at once, refreshed right after. The private room is never stored. ---------- */
+  /* ---------- the list: only what changed ----------
+     The page sends the marks of what it has. A server that does not know them ignores them and sends the whole list, as it always did: then nothing here is slower or different. */
 
-  function saveCache() {
-    if (MODE === 'owner' || !KEY) return;
-    try { localStorage.setItem(NS + CACHE_KEY, JSON.stringify({ at: Date.now(), members: S.members, messages: S.cache.team.slice(-CACHE_MAX), previews: S.previews.team })); } catch (_) { store(CACHE_KEY, null); }
+  var MARKS = { team: null, 'private': null }; // room -> {order: marks, by: mark -> message as text, pv: quotes}, exactly as the server gave them
+  /** The answer of the server on top of what is here. null = it does not fit. */
+  function merge(had, r) {
+    if (r.same) return had; if (!r.fresh || typeof r.fresh !== 'object') return null;
+    var M = { order: r.order, by: {}, pv: {} };
+    return r.order.every(function (k) {
+      var f = r.fresh[k], s = f ? JSON.stringify(f) : had && had.by[k]; if (!s) return false; M.by[k] = s;
+      var to = (f || JSON.parse(s)).replyTo, p = to && (f ? r.previews || {} : had.pv)[to]; if (p) M.pv[to] = p; return true;
+    }) ? M : null;
+  }
+  function askList(room, live, ok, bad) {
+    var had = MARKS[room], q = { h: had ? had.order : [] }; if (!S.inited && !S.initAt) q.init = true; if (room === 'team' && !S.lastOk) q.quick = true;
+    RUN().withSuccessHandler(function (r) {
+      if (!live()) return; if (r.members) gotInit(r); else if (!S.inited && !S.initAt) init();
+      if (!r.same && !Array.isArray(r.order)) { MARKS[room] = null; ok(r); return; } // the whole list
+      var M = merge(had, r); if (!M) { MARKS[room] = null; if (had) askList(room, live, ok, bad); else bad(null); return; }
+      MARKS[room] = M; ok({ messages: M.order.map(function (k) { return JSON.parse(M.by[k]); }), previews: M.pv, typing: r.typing, due: r.due });
+    }).withFailureHandler(function (e) { if (had && live() && e && e.message === 'bad_request') { MARKS[room] = null; askList(room, live, ok, bad); } else bad(e); }).uiList(room, q);
+  }
+
+  /* ---------- the copy on this phone: the last messages, shown at once and refreshed right after ----------
+     Words only (never a picture or a recording). The team room as before. The private room and the pairs only when KEEP is on, and then encrypted:
+     AES-GCM with a key that the browser made and does not hand out, in this page's own database. Everything goes when the access is refused, when the
+     room key changes, after CACHE_DAYS without opening (when the automatic cleaning is on), and when he deletes it. */
+
+  var KEEP = true, VDB = NS + 'room-copy', VCAP = { team: 150000, 'private': 150000, pair: 90000, pairs: 20000 }, VALL = 650000; // bytes. All of it together is always under 1 MB
+  var V = { db: null, key: null, tag: '', gen: 0, off: false, last: {}, wait: {}, busy: false };
+  function bytes(s) { return new TextEncoder().encode(s); }
+  function autoClean() { return store('room-copy-auto') !== '0'; }
+  /** The newest messages that fit, at most CACHE_MAX. */
+  function newest(list, cap) { var out = [], n = 0; for (var i = list.length - 1; i >= 0 && out.length < CACHE_MAX; i--) { n += bytes(JSON.stringify(list[i])).length + 60; if (n > cap * .7) break; out.unshift(list[i]); } return out; }
+  function packRoom(room) {
+    var M = MARKS[room], all = M ? M.order.map(function (k) { return JSON.parse(M.by[k]); }) : S.cache[room], msgs = newest(all, VCAP[room]), pv = {}, from = all.length - msgs.length;
+    msgs.forEach(function (m) { var p = m.replyTo && S.previews[room][m.replyTo]; if (p) pv[m.replyTo] = { author: p.author, text: String(p.text).slice(0, 200) }; });
+    return { at: Date.now(), members: S.members, messages: msgs, previews: pv, marks: M ? M.order.slice(from) : null };
+  }
+  function unpackRoom(room, c) {
+    S.cache[room] = c.messages; S.previews[room] = c.previews || {}; if (c.members && c.members.team) S.members = c.members;
+    if (!Array.isArray(c.marks) || c.marks.length !== c.messages.length) return;
+    var M = { order: [], by: {}, pv: S.previews[room] }; // a long quote was cut for the copy: that message is asked for again
+    c.messages.forEach(function (m, i) { var p = m.replyTo && M.pv[m.replyTo]; if (p && p.text.length >= 200) return; M.order.push(c.marks[i]); M.by[c.marks[i]] = JSON.stringify(m); }); MARKS[room] = M;
+  }
+  function saveCache(room) {
+    if (MODE === 'owner' || !KEY || V.off || S.noAccess) return;
+    if (room === 'private') { vsave('private', packRoom('private')); return; }
+    try { var s = JSON.stringify(packRoom('team')); if (bytes(s).length <= VCAP.team) localStorage.setItem(NS + CACHE_KEY, s); else store(CACHE_KEY, null); } catch (_) { store(CACHE_KEY, null); }
   }
   function loadCache() {
     if (MODE === 'owner') return;
     try {
       var c = JSON.parse(store(CACHE_KEY) || 'null');
-      if (!c || !KEY || Date.now() - c.at > CACHE_DAYS * 864e5 || !Array.isArray(c.messages)) { store(CACHE_KEY, null); return; }
-      S.cache.team = c.messages; S.previews.team = c.previews || {}; if (c.members && c.members.team) S.members = c.members;
+      if (!c || !KEY || (autoClean() && Date.now() - c.at > CACHE_DAYS * 864e5) || !Array.isArray(c.messages)) { store(CACHE_KEY, null); return; }
+      unpackRoom('team', c);
     } catch (_) { store(CACHE_KEY, null); }
   }
+
+  function vreq(q) { return new Promise(function (ok, no) { q.onsuccess = function () { ok(q.result); }; q.onerror = function () { no(q.error); }; }); }
+  function vopen() {
+    if (V.db) return Promise.resolve(V.db);
+    return new Promise(function (ok, no) {
+      var q = indexedDB.open(VDB, 1); q.onupgradeneeded = function () { q.result.createObjectStore('kv'); }; q.onerror = q.onblocked = function () { no(q.error); };
+      q.onsuccess = function () { V.db = q.result; V.db.onversionchange = function () { vclose(); V.off = true; }; ok(V.db); }; // deleted from another window: this one stops saving too
+    });
+  }
+  function vclose() { V.gen++; V.key = null; V.last = {}; V.wait = {}; if (V.db) { V.db.close(); V.db = null; } }
+  function vtx(mode) { return V.db.transaction('kv', mode).objectStore('kv'); }
+  function vtag() { return crypto.subtle.digest('SHA-256', bytes('room-copy|' + KEY)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
+  function vmeta() { return { tag: V.tag, seen: Date.now(), auto: autoClean() }; }
+  /** Opens the copy, throws away what may not be shown any more, and gives a key. */
+  function vready() {
+    if (V.key) return Promise.resolve(null);
+    var g = V.gen, all = {};
+    return vtag().then(function (t) { if (g !== V.gen) throw 0; V.tag = t; return vopen(); }).then(function () {
+      var s = vtx('readonly'); return Promise.all([vreq(s.getAllKeys()), vreq(s.getAll())]);
+    }).then(function (r) {
+      r[0].forEach(function (k, i) { all[k] = r[1][i]; });
+      var m = all.meta; if (all.key && m && m.tag === V.tag && !(autoClean() && Date.now() - m.seen > CACHE_DAYS * 864e5)) return all.key;
+      all = {}; return vreq(vtx('readwrite').clear()).then(function () { return crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); });
+    }).then(function (k) {
+      if (g !== V.gen || !V.db) throw 0; V.key = k; var s = vtx('readwrite'); s.put(k, 'key'); return vreq(s.put(vmeta(), 'meta'));
+    }).then(function () { return all; });
+  }
+  function vload() {
+    if (!KEEP) { try { if (MODE !== 'owner') indexedDB.deleteDatabase(VDB); } catch (_) {} return; } // switched off: what an earlier version kept goes
+    var g = V.gen; try {
+      vready().then(function (all) {
+        Object.keys(all || {}).forEach(function (id) {
+          var r = all[id]; if (!r || !r.data) return;
+          crypto.subtle.decrypt({ name: 'AES-GCM', iv: r.iv, additionalData: bytes(V.tag + '|' + id) }, V.key, r.data).then(function (b) { if (g === V.gen && !S.noAccess) vshow(id, JSON.parse(new TextDecoder().decode(b))); }).catch(function () { if (g === V.gen && V.db) try { vtx('readwrite').delete(id); } catch (_) {} });
+        });
+      }).catch(function () {}); // no database here, or it is full or blocked: the room works as without a copy
+    } catch (_) {}
+  }
+  function vshow(id, o) {
+    if (id === 'private') { if (S.loaded.private || S.cache.private.length || !Array.isArray(o.messages)) return; unpackRoom('private', o); if (S.room === 'private' && !S.view) S.toBottom = true; if (S.room === 'private') render(); else chrome(); return; }
+    if (!PLACES_ON || DATA[id]) return; DATA[id] = o;
+    if (S.view && id === S.view + (ARG ? ARG.id : '')) { S.pairEnd = true; draw(); }
+  }
+  /** Keeps the newest version of one place, one write at a time. */
+  function vsave(id, o) {
+    if (!KEEP || MODE === 'owner' || !KEY || V.off || S.noAccess) return;
+    V.wait[id] = o; if (V.busy) return; V.busy = true; vnext();
+  }
+  function vnext() {
+    var id = Object.keys(V.wait)[0]; if (!id) { V.busy = false; return; }
+    var o = V.wait[id], g, end = function () { vnext(); }; delete V.wait[id];
+    try {
+      vready().then(function () {
+        g = V.gen; var at = o.at; delete o.at; var s = JSON.stringify(o); if (V.last[id] === s) return; var raw = bytes(s), cap = VCAP[id] || VCAP.pair, iv = crypto.getRandomValues(new Uint8Array(12)); if (raw.length > cap) return;
+        return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: bytes(V.tag + '|' + id) }, V.key, raw).then(function (d) {
+          if (g !== V.gen || V.off || S.noAccess || !V.db) return; return vroom(id, d.byteLength).then(function () {
+            if (g !== V.gen || V.off || S.noAccess || !V.db) return; var t = vtx('readwrite'); t.put(vmeta(), 'meta'); return vreq(t.put({ iv: iv, data: d, at: at || Date.now() }, id)).then(function () { V.last[id] = s; });
+          });
+        });
+      }).then(end, end);
+    } catch (_) { V.busy = false; }
+  }
+  /** Makes room: the pair that was not opened for the longest time goes first. */
+  function vroom(id, size) {
+    var s = vtx('readonly'); return Promise.all([vreq(s.getAllKeys()), vreq(s.getAll())]).then(function (r) {
+      var l = r[0].map(function (k, i) { return { k: k, n: r[1][i] && r[1][i].data ? r[1][i].data.byteLength : 0, at: r[1][i] && r[1][i].at }; }).filter(function (x) { return x.n && x.k !== id; }), n = l.reduce(function (a, x) { return a + x.n; }, size), t = vtx('readwrite');
+      l.sort(function (a, b) { return (a.k === 'private') - (b.k === 'private') || a.at - b.at; }).forEach(function (x) { if (n > VALL) { n -= x.n; delete V.last[x.k]; t.delete(x.k); } });
+    });
+  }
+  function keepView(v, a, r) { if (v === 'pairs') vsave('pairs', { pairs: r.pairs || [] }); else if (v === 'pair') vsave('pair' + a.id, { messages: newest(r.messages || [], VCAP.pair), more: true, typing: [] }); }
+  /** Removes all of it. Resolves true only after looking again and finding nothing. Words that were not sent yet are not a copy, they stay. */
+  function wipeCopy() {
+    store(CACHE_KEY, null);
+    var clear = V.db ? vreq(vtx('readwrite').clear()).catch(function () {}) : Promise.resolve();
+    return clear.then(function () { vclose(); return new Promise(function (ok, no) { var q = indexedDB.deleteDatabase(VDB); q.onsuccess = ok; q.onerror = no; setTimeout(no, 4000); }); })
+      .then(function () { return indexedDB.databases ? indexedDB.databases() : []; })
+      .then(function (l) { return !l.some(function (d) { return d.name === VDB; }) && store(CACHE_KEY) === null; }).catch(function () { return false; });
+  }
+  function copySize() {
+    var t = store(CACHE_KEY), n = t ? bytes(t).length : 0; if (!KEEP || V.off) return Promise.resolve(n);
+    return Promise.race([vopen().then(function () { return vreq(vtx('readonly').getAll()); }).then(function (a) { a.forEach(function (r) { if (r && r.data) n += r.data.byteLength; }); return n; }).catch(function () { return n; }),
+      new Promise(function (ok) { setTimeout(function () { ok(n); }, 1500); })]); // a database that never answers must not keep the sheet (and its delete button) closed
+  }
+  /** The sheet: how much it takes, delete now, and the automatic cleaning. */
+  function copySheet() {
+    copySize().then(function (n) {
+      var on = autoClean(), sw = act('ניקוי אוטומטי', function () { store('room-copy-auto', on ? '0' : '1'); if (V.db && V.key) try { vtx('readwrite').put(vmeta(), 'meta'); } catch (_) {} copySheet(); }, 'row', ico('<path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3v4.500h-4.500"/>'));
+      sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', on); sw.append(h('span', { cls: 'swt' }, on ? 'פועל' : 'כבוי', h('i')));
+      open('העותק בטלפון', h('h2', {}, 'העותק בטלפון'), h('p', { cls: 'sub' }, n ? 'ההודעות האחרונות שמורות כאן כדי שהחדר ייפתח מיד. בלי תמונות והקלטות. תופס עכשיו \u2066' + fmtSize(n) + '\u2069.' : 'אין עכשיו עותק בטלפון.'),
+        n ? act('למחוק את העותק מהטלפון', function () { var b = this; b.disabled = true; V.off = true; wipeCopy().then(function (ok) { close(); toast(ok ? 'העותק נמחק מהטלפון' : 'המחיקה לא הצליחה, אפשר לנסות שוב'); }); }, 'pri') : null,
+        n ? h('p', { cls: 'sub' }, 'ההודעות נשארות בחדר. רק הפתיחה הבאה תהיה איטית יותר.') : null,
+        sw, h('p', { cls: 'sub' }, (on ? 'אחרי ' + CACHE_DAYS + ' ימים בלי כניסה לחדר העותק כבר לא נפתח, ונמחק לבד.' : 'העותק נשאר עד שמוחקים אותו.') + ' הגודל תמיד מתחת למגה אחד.'), act('סגור', close, 'quiet'));
+    });
+  }
+
   /** The key was revoked: nothing stays on the device or on the screen. The key itself goes only when the server says no twice; a network or server error never removes it. */
   function denied() {
     if (!S.noAccess && MODE !== 'owner' && KEY) { var k = KEY; setTimeout(function () { RUN().withSuccessHandler(function () { S.noAccess = false; setNet(''); init(); poll(); restore(); }).withFailureHandler(function (e) { if (e && e.message === 'denied' && store('roomKey') === k) { store('roomKey', null); unkeep(); } }).uiInit(); }, 1500); }
     Object.keys(S.media).forEach(function (k) { URL.revokeObjectURL(S.media[k].url); }); S.media = {}; S.pre = {}; S.prop = false;
-    store(CACHE_KEY, null); clearTimeout(S.timer); S.noAccess = true; stopSay(); stopPlayer(); close(); closeViewer();
-    S.cache = { team: [], private: [] }; S.previews = { team: {}, private: {} }; S.sig = { team: '', private: '' }; NODES = { team: {}, private: {} }; S.outbox = [];
+    clearTimeout(S.timer); S.noAccess = true; wipeCopy(); stopSay(); stopPlayer(); close(); closeViewer();
+    S.fl = {}; S.inited = false; MARKS = { team: null, 'private': null }; S.cache = { team: [], private: [] }; S.previews = { team: {}, private: {} }; S.sig = { team: '', private: '' }; NODES = { team: {}, private: {} }; S.outbox = [];
     leaveView(); if (PLACES_ON) placesWipe();
     setNet('אין גישה. צריך לפתוח את החדר מהקישור האישי.'); render();
   }
@@ -1707,11 +1856,11 @@ var Tri3D = (function () {
   function clearReply() { if (S.prevTo !== null) S.to[S.room] = S.prevTo; S.prevTo = null; S.reply = null; chrome(); }
   function switchRoom(room) {
     if (S.rec || (room === S.room && !S.view)) return;
-    if (S.view) { leaveView(); if (room === S.room) { S.toBottom = true; render(); poll(); preWake(); return; } }
+    if (S.view) { leaveView(); if (room === S.room) { S.toBottom = true; render(); poll(true); preWake(); return; } }
     clearReply(); S.draft[S.room] = { text: T.value, att: S.att }; // a private draft can never be sent to the team by mistake
     var d = S.draft[room] || { text: '', att: null }; S.room = room; T.value = d.text; S.att = d.att; grow();
     S.fresh = 0; S.wi = 0; stopSay(); stopPlayer(); hideToast(); close(); S.toBottom = true;
-    L.classList.remove('sw'); void L.offsetWidth; L.classList.add('sw'); render(); poll(); preWake();
+    L.classList.remove('sw'); void L.offsetWidth; L.classList.add('sw'); S.again = false; render(); poll(true); preWake();
   }
   function leaveView() { stopSay(); stopPlayer(); leavePair(); S.view = null; delete BOX.dataset.void; }
   /** The one composer serves a pair too. What he was writing in the room waits aside, whole: words, file, reply, recipient. */
@@ -1833,7 +1982,7 @@ var Tri3D = (function () {
   function refreshView() { if (Date.now() - viewAt > (S.view === 'pair' ? 9000 : 30000)) fetchView(); }
   function fetchView() {
     var v = S.view, a = ARG, k = v + (a ? a.id : ''), n = ++viewN; viewAt = Date.now();
-    ask2(LOAD[v][0], a ? [a.id] : [], function (r) { if (n < viewGot) return; viewGot = n; noteProp(v, r); if (v === 'pair') gotPair(a.id, r); if (JSON.stringify(DATA[k]) === JSON.stringify(r)) return; DATA[k] = r; if (S.view === v && ARG === a) draw(); }, function (e) {
+    ask2(LOAD[v][0], a ? [a.id] : [], function (r) { if (n < viewGot) return; viewGot = n; noteProp(v, r); if (v === 'pair') gotPair(a.id, r); if (JSON.stringify(DATA[k]) === JSON.stringify(r)) return; DATA[k] = r; keepView(v, a, r); if (S.view === v && ARG === a) draw(); }, function (e) {
       if (e && e.message === 'denied') return denied();
       if (S.view === v && DATA[k] && DATA[k].typing && DATA[k].typing.length) { DATA[k].typing = []; draw(); }
       if (S.view !== v || DATA[k]) return; BOX.className = 'void'; BOX.replaceChildren(h('div', { cls: 'empty' }, h('h2', {}, 'לא נטען'), h('p', {}, 'החיבור לא הצליח.'), act('לנסות שוב', function () { goView(v, a); }, 'pri')));
@@ -1842,7 +1991,7 @@ var Tri3D = (function () {
   /** What the list already has is no longer on its way. */
   function gotPair(id, r) { var have = {}; (r.messages || []).forEach(function (m) { have[m.id] = true; }); var n = S.outbox.length; S.outbox = S.outbox.filter(function (p) { var here = p.pair === id && have[p.id]; if (here && !p.sent) unkeep(p.id); return !here; }); if (n !== S.outbox.length) delete DATA['pair' + id]; }
   function draw() { if (S.pair && !DATA['pair' + S.pair.id]) return chrome(); // still loading: drawn when the list is here
-    var t = L.scrollTop, end = S.pair && (S.pairEnd || L.scrollHeight - t - L.clientHeight < 160); S.pairEnd = false; BOX.className = ''; delete BOX.dataset.void; BOX.replaceChildren.apply(BOX, VIEWS[S.view](DATA[S.view + (ARG ? ARG.id : '')]).filter(Boolean)); chrome(); L.scrollTop = end ? L.scrollHeight : t; if (S.pair) { paintPlayer(); paintSay(); }
+    var t = L.scrollTop, end = S.pair && (S.pairEnd || L.scrollHeight - t - L.clientHeight < 160), stay = S.pair && !end ? hold() : null; S.pairEnd = false; BOX.className = ''; delete BOX.dataset.void; BOX.replaceChildren.apply(BOX, VIEWS[S.view](DATA[S.view + (ARG ? ARG.id : '')]).filter(Boolean)); chrome(); L.scrollTop = end ? L.scrollHeight : t; if (stay) stay(); if (S.pair) { paintPlayer(); paintSay(); }
     var w = propGo && S.view === 'proc' && BOX.querySelector('.prop'); if (w) { propGo = false; w.scrollIntoView({ block: 'center' }); } onScroll(); }
   $('back').firstElementChild.addEventListener('click', backView);
 
@@ -2033,7 +2182,8 @@ var Tri3D = (function () {
       FLAGS.library ? lrow(ico('<path d="M5 4h5v16H5zM10 4h4v16h-4zM15.500 5l3.500-.8 2 15-3.500.8z"/>'), 'ספרייה', S.prop ? WAITS : 'הנהלים והקבצים', S.prop ? h('i', { cls: 'dot' }) : null, function () { goView('lib'); }) : null,
       FLAGS.board ? lrow(ico('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'), 'לוח שבועי', DATA.board && DATA.board.ideas ? 'משימות ורעיונות לשבוע' : 'מי עושה מה השבוע', null, function () { BTAB = 'tasks'; goView('board'); }) : null,
       FLAGS.pairs ? lrow(ico('<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>'), 'שיחות בזוגות', 'גלויות לך', null, function () { goView('pairs'); }) : null,
-      lrow(ico(X.look), 'תצוגה', 'יום או לילה, גודל הטקסט', null, settings)), act('סגור', close, 'quiet'));
+      lrow(ico(X.look), 'תצוגה', 'יום או לילה, גודל הטקסט', null, settings),
+      KEEP ? lrow(ico('<rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 7.500v6M9.500 11l2.500 2.500 2.500-2.500M10.500 18h3"/>'), 'העותק בטלפון', 'פתיחה מהירה, מחיקה וניקוי אוטומטי', null, copySheet) : null), act('סגור', close, 'quiet'));
   }
 
   /* stickers: pictures come from the room's private storage after sign-in, never from the public site */
@@ -2098,20 +2248,22 @@ var Tri3D = (function () {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && FINE_POINTER) { e.preventDefault(); sendText(); }
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(S.timer); else if (started && !S.noAccess) { poll(); preWake(); } });
-  window.addEventListener('online', function () { if (!started || S.noAccess) return; S.back = Date.now(); S.outbox.forEach(function (p) { if (S.back - p.at > 5000) p.after = 0; }); S.inflight = 0; S.again = false; if (!document.hidden) poll(); });
+  window.addEventListener('online', function () { if (!started || S.noAccess) return; S.back = Date.now(); S.outbox.forEach(function (p) { if (S.back - p.at > 5000) p.after = 0; }); S.fl = {}; S.again = false; if (!document.hidden) poll(); });
   if ('ResizeObserver' in window) { var lastH = 0; new ResizeObserver(function () { var H = L.clientHeight; if (lastH && H < lastH) L.scrollTop += lastH - H; lastH = H; }).observe(L); } // keyboard opens: the last line stays above it
 
+  function gotInit(r) { var first = !S.inited; S.inited = true; S.me = r.me; S.members = r.members; if (first && PLACES) placesInit(); }
   var started = false; try { HD = (history.state && history.state.rd) || 0; } catch (_) {} // reloaded while a place was open: step back to the room's own entry
   function init() {
+    S.initAt = Date.now();
     RUN()
-      .withSuccessHandler(function (r) { S.me = r.me; S.members = r.members; saveCache(); render(); if (PLACES) placesInit(); })
+      .withSuccessHandler(function (r) { gotInit(r); saveCache('team'); render(); })
       .withFailureHandler(function (e) { if (e && e.message === 'denied') { denied(); return; } setTimeout(init, POLL_MS); })
       .uiInit();
   }
   render();
   loadKey(function () {
-    if (MODE !== 'owner' && !KEY) { S.noAccess = true; store(CACHE_KEY, null); setNet('אין גישה. צריך לפתוח את החדר מהקישור האישי.'); render(); return; }
-    started = true; loadCache(); render(); init(); poll(); preWake(); restore(); // both at once, the list does not wait for the names
+    if (MODE !== 'owner' && !KEY) { S.noAccess = true; wipeCopy(); setNet('אין גישה. צריך לפתוח את החדר מהקישור האישי.'); render(); return; }
+    started = true; loadCache(); render(); vload(); if (!S.members.team.length) init(); poll(); peek(); preWake(); restore(); // both rooms at once. With names from the copy, the first list brings the new ones
   });
 })();
 </script>
