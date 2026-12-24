@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-95lI6FdKB6m/LRPeI3YACGX83FTbUBVPcw/dX25ot9g=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-JdVQkFcerwHi2tBZc2u0uc0gHWD6+ih22o6Q6gGvVqE=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-tPdo06lBSJNNW7ztFgERkC3Jvn6zH/Ns2qSz1Wm0nsQ='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-95lI6FdKB6m/LRPeI3YACGX83FTbUBVPcw/dX25ot9g=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-JdVQkFcerwHi2tBZc2u0uc0gHWD6+ih22o6Q6gGvVqE=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-nMToWBHs5uhJRdsOAmBqYZXR29vznBsgE7+mcPKye6Q='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -455,6 +455,8 @@ textarea::placeholder { white-space: nowrap; }
 @media (max-height: 480px) and (hover: none) {
   body:has(#text:focus) header { transform: translateY(-110%) !important; } body:has(#text:focus) main { padding-top: 12px !important; } body:has(#text:focus) #net { top: calc(var(--safe-t) + 8px) !important; }
   .typing textarea { padding-top: 4px; padding-bottom: 8px; } textarea { max-height: 92px; }
+  /* private room: the header is away, so the top band of the folder frame goes with it (it used to stay, empty, over the messages) */
+  [data-set="mix"][data-room="private"] body:has(#text:focus)::before { top: -40px; }
 }
 </style>
 </head>
