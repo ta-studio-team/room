@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-ivxMJCfFnCsf8FzZz1sljT6dZ15Ag8I9QnX9BTV1o8E=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-v3VQIg5blO/ZuO+tsSEf/62GbMOkNRE2NpWfuX5VYMo=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-VIHGSOZOD7daabPlA/ux/JZv7afTiWjlP7wA3isHM1s='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-ivxMJCfFnCsf8FzZz1sljT6dZ15Ag8I9QnX9BTV1o8E=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-EuDMmFpSz8FwwUFb8BV4jz/wnHbSXUAY0uRk9xp57Uk=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-VIHGSOZOD7daabPlA/ux/JZv7afTiWjlP7wA3isHM1s='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -1087,7 +1087,7 @@ var Tri3D = (function () {
     T.dir = /\p{L}/u.test(T.value) ? dirOf(T.value) : 'rtl';
     T.setAttribute('aria-label', 'הודעה ' + (priv ? 'פרטית ' : '') + who);
     if ($('to').dataset.n !== to) { $('to').replaceChildren(tok(to)); $('to').dataset.n = to; }
-    $('to').disabled = only; $('to').hidden = !!pr; $('clip').setAttribute('aria-label', pr ? "הוספת אימוג'י" : "הוספת אימוג'י, תמונה או קובץ");
+    $('to').disabled = only; $('to').hidden = !!pr; $('clip').setAttribute('aria-label', "הוספת אימוג'י, תמונה או קובץ");
     $('to').setAttribute('aria-label', 'הנמען, ' + (to === 'all' ? 'כולם' : nm(to)) + (only ? '' : '. להחלפה'));
     $('main').setAttribute('aria-label', S.rec ? 'שליחת ההקלטה ' + recTo(S.rec) : typing ? 'שליחה ' + line : 'הקלטת הודעה קולית ' + line);
     $('replybar').hidden = !S.reply;
@@ -1353,6 +1353,11 @@ var Tri3D = (function () {
     if (att.kind === 'voice' || att.kind === 'audio') return audioEl(m, att, room);
     if (att.kind === 'image') return imageEl(m, att, room);
     if (att.kind === 'sticker' && FLAGS.stickers) return stickerEl(m, att);
+    return fileEl(m, att, room);
+  }
+  /** A file is only ever saved to the device, never opened here: blobType gives it a type that no browser shows as a page. */
+  function fileEl(m, att, room) {
+    if (att.gone) return goneEl(m, att);
     var b = h('button', { cls: 'fl att-file' }, ico(X.file), h('span', { cls: 'fi' }, h('b', { cls: 'fn', dir: 'auto' }, att.name || 'קובץ'), h('small', { cls: 'fs' }, '\u2066' + fmtSize(att.size) + '\u2069')));
     b.addEventListener('click', function () {
       b.classList.add('busy');
@@ -1806,7 +1811,7 @@ var Tri3D = (function () {
     if (!f.size) { setNet('הקובץ ריק'); return; }
     if (f.size > MAX_FILE) { setNet('הקובץ גדול מדי, עד 10MB'); return; }
     var mime = String(f.type || '').toLowerCase() || 'application/octet-stream', kind = IMAGE_MIMES.indexOf(mime) >= 0 ? 'image' : /^audio\//.test(mime) ? 'audio' : 'file';
-    if (S.pair && kind !== 'image') { setNet('בשיחה בזוג אפשר לשלוח רק תמונה'); return; }
+    if (S.pair && kind === 'audio') kind = 'file'; // in a pair only a recording has a player
     setNet(''); dropAtt(); var a = S.att = { file: f, kind: kind, mime: mime, name: f.name || kind, size: f.size, url: URL.createObjectURL(f) }; chrome();
     if (kind === 'audio') { var au = new Audio(); au.preload = 'metadata'; au.addEventListener('loadedmetadata', function () { if (isFinite(au.duration) && au.duration > 0) a.dur = Math.round(au.duration * 10) / 10; }); au.src = a.url; }
   }
@@ -1957,7 +1962,7 @@ var Tri3D = (function () {
     open('נמען', h('h2', {}, 'למי ההודעה?'), box, act('סגור', close, 'quiet'));
   });
   $('clip').addEventListener('click', function () {
-    if (S.pair) { open('הוספה להודעה', h('div', { cls: 'two' }, h('button', { cls: 'tile', on: function () { panel(); } }, em('😂'), h('span', {}, "אימוג'י")), h('button', { cls: 'tile', on: function () { close(); $('fimg').click(); } }, ico(X.img), h('span', {}, 'תמונה'))), act('סגור', close, 'quiet')); return; } // a picture too: who cannot see it gets it in words
+    if (S.pair) { open('הוספה להודעה', h('div', { cls: 'three' }, h('button', { cls: 'tile', on: function () { panel(); } }, em('😂'), h('span', {}, "אימוג'י")), h('button', { cls: 'tile', on: function () { close(); $('fimg').click(); } }, ico(X.img), h('span', {}, 'תמונה')), h('button', { cls: 'tile', on: function () { close(); $('file').click(); } }, ico(X.file), h('span', {}, 'קובץ'))), act('סגור', close, 'quiet')); return; } // who cannot see a picture gets it in words
     function tile(t, pic, f, c) { return h('button', { cls: 'tile ' + (c || ''), on: f }, pic, h('span', {}, t)); }
     open('הוספה להודעה', h('div', { cls: FLAGS.stickers ? 'two' : 'three' }, FLAGS.stickers ? stickerTile(tile) : null, tile("אימוג'י", em('😂'), function () { panel(); }),
       tile('תמונה', ico(X.img), function () { close(); $('fimg').click(); }), tile('קובץ', ico(X.file), function () { close(); $('file').click(); })), act('סגור', close, 'quiet'));
@@ -2079,7 +2084,7 @@ var Tri3D = (function () {
         var m = y[0], x = y[1], own = m.author === S.me, att = m.attachment, said = typed(m) ? m.text : '';
         var d = dayKey(m.ts); if (d !== day) { day = d; g = null; out.push(h('div', { cls: 'day' }, dayName(m.ts))); }
         if (!g || g.dataset.n !== m.author) { g = h('div', { cls: 'grp' + (m.author === p.b ? ' far' : ''), 'data-n': m.author, 'data-a': own ? 'tamir' : null }, own ? null : h('div', { cls: 'gh' }, tok(m.author), nm(m.author))); out.push(g); }
-        g.append(h('article', { cls: 'b msg' + (own ? ' mine' : '') + (att ? (att.kind === 'image' ? ' wide' : ' voice wide') : ''), 'data-id': m.id }, att ? (att.kind === 'image' ? imageEl(m, att, 'pair') : audioEl(m, att, 'pair')) : null, said || !att ? h('p', { cls: 'text' + (onlyEmoji(m.text) ? ' jumbo' : ''), dir: 'auto' }, linkify(said || m.text)) : null,
+        g.append(h('article', { cls: 'b msg' + (own ? ' mine' : '') + (att ? (att.kind === 'voice' || att.kind === 'audio' ? ' voice wide' : ' wide') : ''), 'data-id': m.id }, att ? (att.kind === 'image' ? imageEl : att.kind === 'voice' || att.kind === 'audio' ? audioEl : fileEl)(m, att, 'pair') : null, said || !att ? h('p', { cls: 'text' + (onlyEmoji(m.text) ? ' jumbo' : ''), dir: 'auto' }, linkify(said || m.text)) : null,
           att && m.transcript ? h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(m.transcript)) : null, !own && speech.voice && speakable(m.text || '') ? sayBtn(m) : null,
           h('div', { cls: 'mt' }, own ? h('span', { cls: 'st' + (x && x.failed ? ' bad' : '') }, mark(m, x), statusText(m, x)) : null, h('span', { cls: 'time' }, fmtTime(m.ts))), x && x.failed && x.net ? h('p', { cls: 'later' }, LATER) : null, x && x.failed ? h('button', { cls: 'ask warn', on: function () { trySend(x); } }, 'לנסות לשלוח שוב') : null));
       });
