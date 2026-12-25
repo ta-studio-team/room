@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-MFGVlEpBggOSOkQJTXaYCqY9PlU32cQXvp6l8HeKqyQ=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-Hw0Avgad2Z5yAHDIwokPDJnXsC4C365Q6/RT4Kkdqn4=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-utXHvY6mGYNsKd+Vb66DEi4ZjArididWoxQNtiy5iLE='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-MFGVlEpBggOSOkQJTXaYCqY9PlU32cQXvp6l8HeKqyQ=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-GAbvQo385n2IhrYRwMlfuL5oIgKCh5h+TQ+kq6kq9g8=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-utXHvY6mGYNsKd+Vb66DEi4ZjArididWoxQNtiy5iLE='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -2263,7 +2263,7 @@ var Tri3D = (function () {
       FLAGS.library ? lrow(ico('<path d="M5 4h5v16H5zM10 4h4v16h-4zM15.500 5l3.500-.8 2 15-3.500.8z"/>'), 'ספרייה', S.prop ? WAITS : 'הנהלים והקבצים', S.prop ? h('i', { cls: 'dot' }) : null, function () { goView('lib'); }) : null,
       FLAGS.board ? lrow(ico('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'), 'לוח שבועי', DATA.board && DATA.board.ideas ? 'משימות ורעיונות לשבוע' : 'מי עושה מה השבוע', null, function () { BTAB = 'tasks'; goView('board'); }) : null,
       FLAGS.pairs ? lrow(ico('<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>'), 'שיחות בזוגות', 'גלויות לך', null, function () { goView('pairs'); }) : null,
-      lrow(ico(CK.pack[1]), 'חומרים', cw ? (cw === 1 ? 'כרטיס אחד מחכה' : cw + ' כרטיסים מחכים') + ' לאישור שלך' : 'הגרסה האחרונה של כל סרטון ומצגת', cw ? h('i', { cls: 'dot' }) : null, function () { goView('cards'); }),
+      lrow(ico(CK.pack[1]), 'חומרים', cw ? (cw === 1 ? 'כרטיס אחד ממתין' : cw + ' כרטיסים ממתינים') + ' לאישור שלך' : 'הגרסה האחרונה של כל סרטון ומצגת', cw ? h('i', { cls: 'dot' }) : null, function () { goView('cards'); }),
       lrow(ico(X.look), 'תצוגה', 'יום או לילה, גודל הטקסט', null, settings),
       KEEP ? lrow(ico('<rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 7.500v6M9.500 11l2.500 2.500 2.500-2.500M10.500 18h3"/>'), 'העותק בטלפון', 'פתיחה מהירה, מחיקה וניקוי אוטומטי', null, copySheet) : null), act('סגור', close, 'quiet'));
   }
@@ -2343,7 +2343,7 @@ var Tri3D = (function () {
   }
   function cardWaits(c) { return c.state === 'final' && !c.approved; }
   function cardState(c) {
-    return c.approved ? h('span', { cls: 'mcs ok' }, ico(G.ok), h('span', {}, 'אושר על ידי תמיר, ' + shortDay(c.approved))) : cardWaits(c) ? h('span', { cls: 'mcs ask4' }, st3(1), h('span', {}, 'סופי, מחכה לאישור שלך'))
+    return c.approved ? h('span', { cls: 'mcs ok' }, ico(G.ok), h('span', {}, 'אושר על ידי תמיר, ' + shortDay(c.approved))) : cardWaits(c) ? h('span', { cls: 'mcs ask4' }, st3(1), h('span', {}, 'ממתין לאישור שלך'))
       : h('span', { cls: 'mcs' }, st3(c.state === 'check' ? 1 : 0), h('span', {}, c.back ? 'ביקשת תיקון' : CST[c.state] || ''));
   }
   /** What a tap opens: the link itself, or the file of the room. */
@@ -2368,7 +2368,7 @@ var Tri3D = (function () {
     var all = r.cards || [], w = all.filter(cardWaits), rest = all.filter(function (c) { return !cardWaits(c); });
     function one(c) { var w4 = cardWaits(c), e = h('section', { cls: 'mc big4' + (w4 ? '' : ' small4'), 'data-id': c.id }, cardTop(c, (CK[c.kind] || CK.doc)[0] + ', ' + cver(c.version)), w4 ? h('p', { cls: 'mcw' }, tok(c.last), nm(c.last) + ', ' + shortDay(c.at)) : null, cardFoot(c)); if (CMOVE === c.id) e.style.setProperty('view-transition-name', 'card4'); return e; }
     if (!all.length) return [head('חומרים', ''), h('div', { cls: 'empty slim' }, st3(0), h('h2', {}, 'עוד אין כרטיסים'), h('p', {}, 'כשמישהו מהצוות יכין סרטון, מצגת או מסמך, תראה כאן את הגרסה האחרונה.'))];
-    return [head('חומרים', 'הגרסה האחרונה של כל דבר. הקשה פותחת'), w.length ? h('h2', { cls: 'ih' }, w.length === 1 ? 'מחכה לאישור שלך' : w.length + ' מחכים לאישור שלך') : null].concat(w.map(one), w.length && rest.length ? h('h2', { cls: 'ih' }, 'כל השאר') : null, rest.map(one));
+    return [head('חומרים', 'הגרסה האחרונה של כל דבר. הקשה פותחת'), w.length ? h('h2', { cls: 'ih' }, w.length === 1 ? 'ממתין לאישור שלך' : w.length + ' ממתינים לאישור שלך') : null].concat(w.map(one), w.length && rest.length ? h('h2', { cls: 'ih' }, 'כל השאר') : null, rest.map(one));
   };
   function cardSheet(c) {
     var pack = c.kind === 'pack', miss = pack ? [['caption', 'כיתוב'], ['cover', 'קאבר'], ['platforms', 'פלטפורמות'], ['time', 'שעה']].filter(function (x) { return !c[x[0]]; }).map(function (x) { return x[1]; }) : [];
