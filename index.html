@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-95lI6FdKB6m/LRPeI3YACGX83FTbUBVPcw/dX25ot9g=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-P+W4H0bfrBAfVfij5aa3us2KZ1PwEOaYrKJWUMNDbKs=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-JSGS/8nTIlbzBXCniQ9mkdaIromKb8UHeuJdgJm4xZA='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-ivxMJCfFnCsf8FzZz1sljT6dZ15Ag8I9QnX9BTV1o8E=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-v3VQIg5blO/ZuO+tsSEf/62GbMOkNRE2NpWfuX5VYMo=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-VIHGSOZOD7daabPlA/ux/JZv7afTiWjlP7wA3isHM1s='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -461,6 +461,28 @@ textarea::placeholder { white-space: nowrap; }
 .act .swt { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-weight: 500; } .swt i { width: 52px; height: 30px; border-radius: 15px; background: var(--line, #9aa0ad); position: relative; flex: none; } .swt i::after { content: ""; position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 12px; background: #fff; }
 [role="switch"][aria-checked="true"] .swt i { background: var(--accent); } [role="switch"][aria-checked="true"] .swt i::after { right: 25px; }
 .act[role="switch"][aria-checked="true"] { box-shadow: none; }
+.tools { display: grid; gap: 10px; margin-bottom: 8px; } .tools.n2 { grid-template-columns: 1fr 1fr; } .tools .act { min-height: 72px; margin: 0; } .tools .act .i { width: 26px; height: 26px; fill: none; color: inherit; } .tools .act.pri .i { stroke: currentColor; }
+.cbar { flex: none; display: flex; align-items: center; gap: 16px; padding: 12px 16px calc(12px + var(--safe-b)); background: var(--card); box-shadow: 0 -8px 24px -12px rgb(var(--shade) / .28); } .cbar > .ct { flex: 1; } .cbar b { display: block; font: 600 calc(20px * var(--k))/1.2 var(--display); } .cbar span { color: var(--ink-2); font-size: calc(17px * var(--k)); } .cbar .act { margin: 0; width: auto; min-width: 148px; } .cbar.col { display: grid; gap: 4px; } .cbar.col .act { width: 100%; }
+body:has(.cbar) #back { display: none; }
+.cbar .ct span { display: block; }
+.sq { display: flex; align-items: center; gap: 12px; height: 64px; margin: 8px 0 4px; padding: 0 16px; border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 2px var(--key); } .sq > .i { width: 26px; height: 26px; flex: none; } .sq input { flex: 1; min-width: 0; height: 60px; padding: 0; border: 0; outline: none; background: none; color: var(--ink); font: 500 calc(22px * var(--k))/1.2 var(--display); -webkit-appearance: none; appearance: none; } .sq input::placeholder { color: var(--ink-2); opacity: 1; font-weight: 500; } .sq input::-webkit-search-cancel-button { display: none; } .sq button { flex: none; width: 52px; height: 52px; margin-inline-end: -10px; display: grid; place-items: center; color: var(--ink-2); } .sq button .i { width: 26px; height: 26px; }
+.sn { margin: 12px 8px 4px; color: var(--ink-2); font-size: calc(17px * var(--k)); }
+.hit { align-items: flex-start; padding-block: 16px; width: 100%; } .hw { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; } .hit .hw b { display: block; } .hw i { font: 400 calc(16px * var(--k))/1.4 var(--body); color: var(--ink-2); flex: none; } .hit .lt small { display: block; -webkit-line-clamp: none; white-space: normal; font-size: calc(19px * var(--k)); line-height: 1.4; color: var(--ink); margin: 2px 0; overflow-wrap: anywhere; } .hit mark { background: var(--accent-soft); color: #101E39; border-radius: 5px; } .hit em { display: block; font: 500 calc(16px * var(--k))/1.4 var(--display); color: var(--ink-2); }
+.rec5 { padding: 18px 20px 20px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); margin-bottom: 8px; } .rec5 > b { font: 600 calc(22px * var(--k))/1.2 var(--display); } .rec5 p { margin: 6px 0 10px; font-size: calc(19px * var(--k)); line-height: 1.45; } .rec5 .act { height: auto; }
+.cic { width: 48px; height: 48px; border-radius: 16px; background: var(--card); display: grid; place-items: center; flex: none; } .cic .i { width: 26px; height: 26px; }
+.cat5 { min-height: 84px; width: 100%; } .cat5[disabled] { opacity: .5; } .cat5 em { display: block; font: 600 calc(16px * var(--k))/1.4 var(--display); color: var(--accent-text); } .cat5 small { white-space: normal; }
+.pt { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 2px; } .pt h1 { margin: 0; font: 600 calc(30px * var(--kh))/1.15 var(--display); } .pt .flt { margin: 0; } #msgs > .two.five { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; } #msgs > .two.five .act { background: var(--card); min-height: 56px; font-size: calc(18px * var(--k)); }
+.pg5 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; } .c5 { position: relative; min-width: 0; } .pc { position: relative; display: block; width: 100%; text-align: start; } .pc .th { display: block; aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; margin-bottom: 8px; background: var(--card); } .th img { width: 100%; height: 100%; object-fit: cover; display: block; } .th img:not([src]) { visibility: hidden; } .c5.on .th { box-shadow: 0 0 0 4px var(--accent); } .pc b { display: block; font: 600 calc(18px * var(--k))/1.3 var(--display); padding: 0 4px; } .pc i:not(.cb) { display: block; font: 400 calc(16px * var(--k))/1.3 var(--body); color: var(--ink-2); padding: 0 4px; } .pc small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(16px * var(--k)); color: var(--ink-2); padding: 0 4px; line-height: 1.3; }
+.cb { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 13px; background: rgb(255 255 255 / .82); box-shadow: inset 0 0 0 2px rgb(16 30 57 / .5); display: grid; place-items: center; } .cb.on { background: var(--accent); box-shadow: none; color: #101E39; } .cb .i { width: 26px; height: 26px; stroke-width: 3.2; } .pc .cb { pointer-events: none; } .r5 .cb { position: static; flex: none; width: 36px; height: 36px; box-shadow: inset 0 0 0 2px var(--ink-2); background: none; } .r5 .cb.on { background: var(--accent); box-shadow: none; }
+.see5 { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; color: var(--ink-2); } .see5 .i { width: 26px; height: 26px; } .c5 .see5 { position: absolute; top: 4px; left: 4px; } .c5 .see5 .i { box-sizing: content-box; padding: 7px; border-radius: 13px; background: rgb(255 255 255 / .82); color: #101E39; }
+.l5 { display: flex; align-items: center; border-top: 1px solid var(--rule); } .l5:first-child { border: 0; } .r5 { flex: 1; min-width: 0; min-height: 76px; padding: 12px 4px; display: flex; align-items: center; gap: 14px; text-align: start; } .r5 .lt { flex: 1; min-width: 0; } .r5 .lt b { display: flex; justify-content: space-between; gap: 8px; font: 600 calc(18px * var(--k))/1.3 var(--display); } .r5 .lt i { font: 400 calc(16px * var(--k))/1.5 var(--body); color: var(--ink-2); } .r5 .lt small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; font-size: calc(18px * var(--k)); line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; } .r5 .lt em { display: block; font: 500 calc(16px * var(--k))/1.4 var(--display); color: var(--ink-2); } .r5 .lt em:empty { display: none; } .r5 em.why, .pc small.why { color: var(--accent-text); font-weight: 600; }
+.cf h2 { margin: 18px 8px 8px; font: 600 calc(20px * var(--k))/1.2 var(--display); color: var(--ink-2); } .cf h2:first-child { margin-top: 0; } .opt { width: 100%; display: flex; align-items: center; gap: 16px; min-height: 80px; padding: 12px 18px; margin-bottom: 8px; border-radius: 20px; text-align: start; background: var(--card); } .opt[aria-checked="true"] { box-shadow: inset 0 0 0 3px var(--accent); } .rd { width: 28px; height: 28px; border-radius: 14px; box-shadow: inset 0 0 0 2px var(--ink-2); flex: none; } .opt[aria-checked="true"] .rd { box-shadow: inset 0 0 0 9px var(--accent); }
+.af { display: flex; gap: 16px; padding: 10px 8px; } .af .i { width: 28px; height: 28px; flex: none; color: var(--ink-2); margin-top: 2px; } .af p { margin: 0; font-size: calc(19px * var(--k)); line-height: 1.45; } .af b { font-weight: 700; } .af.hard .i { color: var(--accent-text); }
+.pv5 { margin: 10px 4px; font-size: calc(19px * var(--k)); line-height: 1.45; overflow-wrap: anywhere; }
+.full5 p { margin: 0; padding: 10px 8px; border-top: 1px solid var(--rule); font-size: calc(17px * var(--k)); line-height: 1.4; } .full5 span { display: block; color: var(--ink-2); overflow-wrap: anywhere; } #msgs progress { width: 100%; height: 12px; margin-top: 12px; accent-color: var(--accent); }
+#nowl { position: absolute; z-index: 4; inset-inline: 0; top: calc(var(--head-h) + var(--safe-t)); height: 52px; margin: 0; padding: 0 16px; display: flex; align-items: center; gap: 12px; text-align: start; background: var(--paper); border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: calc(17px * var(--k)); } #nowl .tok { width: 30px; height: 30px; } #nowl span:not(.tok) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #nowl b { font: 600 calc(17px * var(--k))/1 var(--display); color: var(--ink); margin-inline-end: 4px; } #nowl > .i, .cat > .i { width: 20px; height: 20px; color: var(--ink-2); flex: none; }
+.nws { display: grid; } .nw { display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rule); } .nw:first-child { border: 0; } .nw .tok { width: 42px; height: 42px; } .nw small { white-space: normal; } .nw em { display: block; font: 500 calc(16px * var(--k))/1.4 var(--display); color: var(--ink-2); } .nw.late em { color: var(--accent-text); font-weight: 600; }
+#nowl { transition: transform 220ms var(--out); } #nowl.late b { color: var(--accent-text); } header.small ~ #nowl { transform: translateY(-12px); } #nowl[hidden] { display: none; } body.has-now main { padding-top: calc(var(--head-h) + var(--safe-t) + 60px); } @media (max-height: 600px) { #nowl { display: none !important; } body.has-now main { padding-top: calc(var(--head-h) + var(--safe-t) + 12px); } }
 </style>
 </head>
 <body>
@@ -507,7 +529,7 @@ textarea::placeholder { white-space: nowrap; }
       withSuccessHandler: function (f) { return runner(f, fail); },
       withFailureHandler: function (f) { return runner(ok, f); }
     };
-    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kStickers", "kSticker"].forEach(function (fn) {
+    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker"].forEach(function (fn) {
       o[fn] = function () {
         var args = Array.prototype.slice.call(arguments);
         var stop = window.AbortController ? new AbortController() : null, big = fn === 'kMedia' || JSON.stringify(args).length > 200000, tm = setTimeout(function () { if (stop) stop.abort(); }, big ? 180000 : 40000);
@@ -709,7 +731,7 @@ var Tri3D = (function () {
   var WAITS = 'הצעה מחכה לאישורך', LATER = 'נשמר כאן, יישלח לבד ברגע שאפשר.';
   var LABEL = { pending: 'ממתין', read: 'נקרא', answered: 'נענה' };
   var CODE = { 'תמיר': 'tamir', "צ'יף": 'chief', "ג'יני": 'jinny', 'הפנומן': 'phen', 'מיוז': 'muse', all: 'all' };
-  var SHE = { "ג'יני": 1 };
+  var SHE = { "ג'יני": 1, 'הפנומן': 1 };
   var MAX_FILE = 10 * 1024 * 1024;
   var MAX_REC_SEC = 180;
   var NS = '';                 // storage prefix: empty in the real room, own names in a trial page
@@ -729,7 +751,7 @@ var Tri3D = (function () {
     var r = google.script.run, o = {};
     o.withSuccessHandler = function (f) { r = r.withSuccessHandler(f); return o; };
     o.withFailureHandler = function (f) { r = r.withFailureHandler(f); return o; };
-    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Stickers", "Sticker"].forEach(function (n) {
+    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker"].forEach(function (n) {
       o['ui' + n] = function () {
         var a = Array.prototype.slice.call(arguments);
         return MODE === 'owner' ? r['ui' + n].apply(r, a) : r['k' + n].apply(r, [KEY].concat(a));
@@ -840,7 +862,7 @@ var Tri3D = (function () {
     return a.name || 'קובץ';
   }
   function label(m) { return m.text || attLabel(m.attachment); }
-  function toName(n) { return n === 'all' ? 'לכולם' : 'ל' + n.replace(/^ה/, ''); }
+  function toName(n) { return n === 'all' ? 'לכולם' : 'ל' + nm(n).replace(/^ה/, ''); }
   /** "לצוות", "ללקוח ול..." : who hears this. Always on screen while typing and while recording. */
   function toLine(room, to) { var n = to === 'all' ? 'לצוות' : toName(to); return room === 'private' ? (to === 'all' ? 'פרטי' : 'פרטי, ' + n) : n; }
   function pairTo(p) { return toName(p.a) + ' ו' + toName(p.b); }
@@ -897,7 +919,7 @@ var Tri3D = (function () {
     var nx = r[2], own = '', names = S.members.team.length ? S.members.team : Object.keys(CODE);
     names.forEach(function (n) {
       if (own || n === 'all') return;
-      var e = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), o = new RegExp('[\\s,]*\\(?(?:אצל|אחראי(?:ת)?|באחריות)\\s*[:,]?\\s*' + e + '\\)?\\s*$').exec(nx);
+      var e = n === 'הפנומן' ? '(?:הפנומן|נובה)' : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), o = new RegExp('[\\s,]*\\(?(?:אצל|אחראי(?:ת)?|באחריות)\\s*[:,]?\\s*' + e + '\\)?\\s*$').exec(nx);
       if (o) { own = n; nx = nx.slice(0, o.index); }
     });
     return { text: t.slice(0, cut).trim(), sum: { dec: r[1].trim(), next: nx.trim(), owner: own, open: r[3].trim().replace(/\.$/, '') } };
@@ -935,7 +957,7 @@ var Tri3D = (function () {
     var b = h('article', { cls: 'b msg' + (me ? ' mine' : '') + (audio ? ' voice' : '') + (stk ? ' sb' : att ? ' wide' : ''), 'data-id': m.id, 'data-author': m.author });
     if (m.replyTo) {
       var pv = S.previews[S.room][m.replyTo] || (p && p.pv);
-      b.append(h('div', { cls: 'qt quote' + (pv && pv.author === S.me ? ' whole' : ''), dir: 'auto' }, pv ? [h('b', {}, pv.author), h('span', { cls: 'qx' }, rich(pv.text))] : 'תשובה להודעה קודמת'));
+      b.append(h('div', { cls: 'qt quote' + (pv && pv.author === S.me ? ' whole' : ''), dir: 'auto' }, pv ? [h('b', {}, nm(pv.author)), h('span', { cls: 'qx' }, rich(pv.text))] : 'תשובה להודעה קודמת'));
     }
     if (att) b.append(attEl(m, att));
     var own = typed(m), words = own ? pt.text : '', said = own || !pt.sum ? m.transcript || (own ? '' : m.text) : pt.text; // the card replaces the closing words, never the rest
@@ -944,7 +966,7 @@ var Tri3D = (function () {
     if (audio && said) b.append(h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(said)));
     var only = pt.sum && !pt.text && !att && !m.replyTo; if (only) { b.classList.add('bare'); b.append(sumCard(pt.sum)); }
     var direct = S.room === 'team' && m.to && m.to[0] !== 'all' ? h('span', { cls: 'to' }, m.to.map(toName).join(', ')) : null;
-    b.append(h('button', { cls: 'mt', 'aria-label': 'תגובה, השבה ופרטים, ' + m.author + ' ' + fmtTime(m.ts), on: function () { if (p) { if (p.failed) trySend(p); } else actions(m.id); } },
+    b.append(h('button', { cls: 'mt', 'aria-label': 'תגובה, השבה ופרטים, ' + nm(m.author) + ' ' + fmtTime(m.ts), on: function () { if (p) { if (p.failed) trySend(p); } else actions(m.id); } },
       me ? h('span', { cls: 'st' + (p && p.failed ? ' bad' : '') }, mark(m, p), statusText(m, p)) : null, direct, h('span', { cls: 'time' }, fmtTime(m.ts)), p ? null : ico(X.dots)));
     if (!p && !me && own && speech.voice && speakable(m.text)) b.append(sayBtn(m));
     if (p && p.failed) b.append(p.net ? h('p', { cls: 'later' }, LATER) : '', h('button', { cls: 'ask warn', on: function () { trySend(p); } }, 'לנסות לשלוח שוב'));
@@ -954,13 +976,13 @@ var Tri3D = (function () {
   }
   function sumCard(s) {
     function row(k, t, v, own) { return h('div', { cls: 'r', 'data-k': k }, svg('-4 -4 88 108', '<path d="' + TRI + '"/>' + (k === 'next' ? '<path class="hf" d="M35 9 23 13 6 84 14 90 42 72 42 16Z"/>' : ''), 't'), h('dt', {}, t, own || null), h('dd', { dir: 'auto' }, linkify(v))); }
-    return h('section', { cls: 'sum', 'aria-label': 'סיכום הדיון' }, h('h3', {}, 'סיכום'), h('dl', {}, row('dec', 'הוחלט', s.dec), row('next', 'הצעד הבא', s.next, s.owner ? h('span', { cls: 'own' }, tok(s.owner), s.owner) : null), row('open', 'עוד פתוח', s.open)));
+    return h('section', { cls: 'sum', 'aria-label': 'סיכום הדיון' }, h('h3', {}, 'סיכום'), h('dl', {}, row('dec', 'הוחלט', s.dec), row('next', 'הצעד הבא', s.next, s.owner ? h('span', { cls: 'own' }, tok(s.owner), nm(s.owner)) : null), row('open', 'עוד פתוח', s.open)));
   }
   function reactionsEl(m) {
     var list = m.reactions || []; if (!list.length) return null;
     return h('div', { cls: 'rxs reactions' }, list.map(function (r) {
       var mine = r.by.indexOf(S.me) >= 0;
-      return h('button', { cls: 'rx' + (mine ? ' mine mine-rx' : '') + (S.pop === m.id + r.emoji ? ' pop' : ''), title: r.by.join(', '), 'aria-label': r.emoji + ' ' + r.by.join(', ') + (mine ? ', הקשה מסירה' : ''), on: function (e) { e.stopPropagation(); react(m.id, r.emoji); } },
+      return h('button', { cls: 'rx' + (mine ? ' mine mine-rx' : '') + (S.pop === m.id + r.emoji ? ' pop' : ''), title: r.by.map(nm).join(', '), 'aria-label': r.emoji + ' ' + r.by.map(nm).join(', ') + (mine ? ', הקשה מסירה' : ''), on: function (e) { e.stopPropagation(); react(m.id, r.emoji); } },
         h('span', { cls: 'rx-e' }, em(r.emoji)), h('span', { cls: 'rx-n' }, String(r.by.length)));
     }));
   }
@@ -1002,7 +1024,7 @@ var Tri3D = (function () {
         if (d !== day) { day = d; g = null; f.append(h('div', { cls: 'day' }, dayName(m.ts))); }
         if (!g || g.dataset.n !== m.author) {
           g = h('div', { cls: 'grp', 'data-a': CODE[m.author] || 'x', 'data-n': m.author });
-          if (m.author !== S.me) g.append(h('div', { cls: 'gh who' }, tok(m.author), m.author));
+          if (m.author !== S.me) g.append(h('div', { cls: 'gh who' }, tok(m.author), nm(m.author)));
           f.append(g);
         }
         nodesFor(m, p).forEach(function (n) { g.append(n); });
@@ -1027,18 +1049,19 @@ var Tri3D = (function () {
 
   /** Questions to Tamir by name (or in the private room) that he has not answered, reacted to, or written after. */
   function waiting(room) {
-    var list = S.cache[room] || [], lastMine = 0, from = Date.now() - 3 * 864e5;
+    var list = S.cache[room] || [], lastMine = cleanMine(room), from = Date.now() - 3 * 864e5;
     list.forEach(function (m) { if (m.author === S.me) lastMine = Math.max(lastMine, Date.parse(m.ts) || 0); });
     S.outbox.forEach(function (p) { if (p.room === room && !p.failed) lastMine = Date.now(); });
     return list.filter(function (m) {
       var t = Date.parse(m.ts) || 0;
       return m.author !== S.me && t > lastMine && t > from && (room === 'private' || (m.to || []).indexOf(S.me) >= 0) &&
-        /[?؟]/.test(String(m.text || m.transcript || '').replace(/https?:\S+/g, '')) && (m.status || {})[S.me] !== 'answered' && !myEmoji(m);
+        /[?؟]/.test(String(m.text || m.transcript || '').replace(/https?:\S+/g, '')) && (m.status || {})[S.me] !== 'answered' && !myEmoji(m) && !vqSeen(m.id);
     });
   }
   function unread(room) { return (S.cache[room] || []).filter(function (m) { return m.status && m.status[S.me] === 'pending' && !S.marking[m.id]; }).length; }
 
   function chrome() {
+    if (!/^clean/.test(S.view || '')) barOff();
     D.room = S.view ? 'team' : S.room; document.body.classList.toggle('view', !!S.view); document.body.classList.toggle('pair', !!S.pair);
     $('foot').hidden = !!S.view && !S.pair; $('back').hidden = !S.view;
     ['team', 'private'].forEach(function (r) {
@@ -1053,6 +1076,7 @@ var Tri3D = (function () {
       var q = w[S.wi % w.length];
       s.replaceChildren(h('div', { cls: 'pill' }, h('b', {}, w.length === 1 ? 'שאלה מחכה לך' : w.length + ' שאלות מחכות לך'), h('span', {}, label(q)), h('b', { cls: 'cue' }, 'לראות')));
     }
+    paintNow();
     $('more').classList.toggle('hint', S.prop); $('more').setAttribute('aria-label', (PLACES ? 'עוד מקומות ותצוגה' : 'תצוגה') + (S.prop ? ', ' + WAITS : '')); hist();
     var typing = !!(T.value.trim() || S.att), F = $('foot');
     F.className = [typing ? 'typing' : '', S.rec ? 'rec recording' : '', S.spin ? 'sending' : '', typing || S.rec || S.spin ? 'go' : ''].join(' ').trim();
@@ -1064,16 +1088,16 @@ var Tri3D = (function () {
     T.setAttribute('aria-label', 'הודעה ' + (priv ? 'פרטית ' : '') + who);
     if ($('to').dataset.n !== to) { $('to').replaceChildren(tok(to)); $('to').dataset.n = to; }
     $('to').disabled = only; $('to').hidden = !!pr; $('clip').setAttribute('aria-label', pr ? "הוספת אימוג'י" : "הוספת אימוג'י, תמונה או קובץ");
-    $('to').setAttribute('aria-label', 'הנמען, ' + (to === 'all' ? 'כולם' : to) + (only ? '' : '. להחלפה'));
+    $('to').setAttribute('aria-label', 'הנמען, ' + (to === 'all' ? 'כולם' : nm(to)) + (only ? '' : '. להחלפה'));
     $('main').setAttribute('aria-label', S.rec ? 'שליחת ההקלטה ' + recTo(S.rec) : typing ? 'שליחה ' + line : 'הקלטת הודעה קולית ' + line);
     $('replybar').hidden = !S.reply;
     if (S.reply) { $('replybar').querySelector('b').textContent = 'תשובה ' + toName(S.reply.author); $('replytext').textContent = S.reply.text; }
     $('attbar').hidden = !S.att;
     if (S.att) {
-      $('attbar').querySelector('b').textContent = S.att.name; $('attbar').querySelector('b').dir = dirOf(S.att.name); $('attbar').querySelector('span').textContent = blind && !T.value.trim() ? 'הפנומן ומיוז קוראים רק טקסט. כמה מילים יעזרו להם, לא חובה.' : '\u2066' + fmtSize(S.att.size) + '\u2069';
+      $('attbar').querySelector('b').textContent = S.att.name; $('attbar').querySelector('b').dir = dirOf(S.att.name); $('attbar').querySelector('span').textContent = blind && !T.value.trim() ? 'נובה ומיוז קוראים רק טקסט. כמה מילים יעזרו להם, לא חובה.' : '\u2066' + fmtSize(S.att.size) + '\u2069';
       if ($('attbar').dataset.n !== S.att.url) { $('attbar').dataset.n = S.att.url; $('attbar').querySelector('.fi').replaceChildren(S.att.kind === 'image' ? h('img', { src: S.att.url, alt: '' }) : ico(X.file)); }
     }
-    paintTyping();
+    paintTyping(); if (w.length) vqArm();
     key.to(typing || S.rec || S.spin ? 1 : 0);
   }
 
@@ -1132,7 +1156,7 @@ var Tri3D = (function () {
   function dolls(n) { var d = DOLLS[n]; if (typeof d === 'string') { d = JSON.parse($(d).textContent); DOLLS[n] = d; } return d; } // read or fetched only when needed
   function typingRow(w) {
     var can = w.filter(function (n) { return DOLLS[n]; }), big = can.indexOf(S.big) >= 0 ? [S.big] : can.slice(0, 1), rest = w.filter(function (n) { return n !== big[0]; }); S.big = big[0]; // one moving picture only: whoever began stays
-    var names = w.length === 1 ? w[0] + (SHE[w[0]] ? ' מקלידה' : ' מקליד') : (w.length === 2 ? w[0] + ' ו' + w[1] : w.length + ' סוכנים') + ' מקלידים';
+    var names = w.length === 1 ? nm(w[0]) + (SHE[w[0]] ? ' מקלידה' : ' מקליד') : (w.length === 2 ? nm(w[0]) + ' ו' + nm(w[1]) : w.length + ' סוכנים') + (allShe(w) ? ' מקלידות' : ' מקלידים');
     return h('div', { cls: 'ty' + (big.length ? ' has' : '') }, big.map(function (n) { return doll(dolls(n)); }), rest.length ? h('span', { cls: 'tys' }, rest.slice(0, 4).map(function (n) { return h('span', { cls: 'nod' }, tok(n)); })) : null,
       h('span', {}, names), h('span', { cls: 'dots', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')));
   }
@@ -1196,7 +1220,7 @@ var Tri3D = (function () {
   /* The phone's Back button does what the button on the screen does: one history entry for each layer that is open
      (a place, a page inside it, a sheet, a picture). An entry holds only its number, never a key, an id or a text. */
   var HD = 0, hGo = null, hT = null, hW = null, hOff = false;
-  function depth() { return (S.view ? (S.view === 'proc' || S.view === 'pair' ? 2 : 1) : 0) + (sh.open ? 1 : 0) + ($('viewer').open ? 1 : 0); }
+  function depth() { return (S.view ? (S.view === 'proc' || S.view === 'pair' || DEEP[S.view] ? 2 : 1) : 0) + (sh.open ? 1 : 0) + ($('viewer').open ? 1 : 0); }
   function hist() { if (!hOff && !hT) hT = setTimeout(histSync, 0); } // after the tap is done: closing one layer and opening another is no change
   function histSync() {
     hT = null; if (hGo !== null) return; var d = depth();
@@ -1211,7 +1235,7 @@ var Tri3D = (function () {
     hist();
   });
   /** The on-screen button at the bottom of a place. */
-  function backView() { if (S.view === 'proc') goView('lib'); else if (S.view === 'pair') goView('pairs'); else switchRoom(S.room); }
+  function backView() { if (HOLD.some(function (f) { return f(); })) return; if (S.view === 'pair' && ARG && ARG.from) goView(ARG.from); else if (BACK[S.view]) BACK[S.view](); else if (S.view === 'proc') goView('lib'); else if (S.view === 'pair') goView('pairs'); else switchRoom(S.room); }
 
   function act(t, f, c, pre) { return h('button', { cls: 'act ' + (c || ''), on: f }, pre || null, t); }
   var tt;
@@ -1234,10 +1258,10 @@ var Tri3D = (function () {
     var cur = myEmoji(m), done = function (e) { close(); react(id, e); };
     function btn(e) { return h('button', { cls: 're' + (cur === e ? ' on' : ''), 'aria-pressed': cur === e, 'aria-label': 'תגובה ' + e, on: function () { var b = this; if (Tri3D.reduced()) return done(e); b.classList.add('hit'); setTimeout(function () { done(e); }, 260); } }, em(e)); }
     var st = Object.keys(m.status || {}), rx = m.reactions || [];
-    open('פעולות להודעה', h('div', { cls: 'from' }, tok(m.author), m.author, h('span', { cls: 'cnt' }, fmtTime(m.ts))), h('p', { cls: 'pv', dir: 'auto' }, rich(label(m).slice(0, 400))),
+    open('פעולות להודעה', h('div', { cls: 'from' }, tok(m.author), nm(m.author), h('span', { cls: 'cnt' }, fmtTime(m.ts))), h('p', { cls: 'pv', dir: 'auto' }, rich(label(m).slice(0, 400))),
       h('div', { cls: 'react reactbar' }, QUICK.map(btn), h('button', { cls: 're plus re-more', 'aria-label': "כל האימוג'ים", on: function () { panel(done); } }, ico(X.plus))),
-      rx.length ? h('div', { cls: 'stl' }, rx.map(function (r) { return h('div', {}, em(r.emoji), r.by.join(', ')); })) : null,
-      st.length ? h('div', { cls: 'stl' }, st.map(function (n) { return h('div', {}, tok(n), n, h('span', {}, LABEL[m.status[n]] || m.status[n])); })) : null,
+      rx.length ? h('div', { cls: 'stl' }, rx.map(function (r) { return h('div', {}, em(r.emoji), r.by.map(nm).join(', ')); })) : null,
+      st.length ? h('div', { cls: 'stl' }, st.map(function (n) { return h('div', {}, tok(n), nm(n), h('span', {}, LABEL[m.status[n]] || m.status[n])); })) : null,
       act('להשיב', function () { close(); startReply(m); }, 'pri', ico(X.reply)),
       h('div', { cls: 'two' }, label(m) ? act('להעתיק', function () { copy(m.text || m.transcript || label(m)); close(); }, '', ico(X.copy)) : null, act('סגור', close, '')));
   }
@@ -1324,6 +1348,7 @@ var Tri3D = (function () {
   }
 
   function attEl(m, att) {
+    if (att.gone && att.kind !== 'voice' && att.kind !== 'audio') return goneEl(m, att);
     var room = S.room;
     if (att.kind === 'voice' || att.kind === 'audio') return audioEl(m, att, room);
     if (att.kind === 'image') return imageEl(m, att, room);
@@ -1340,6 +1365,7 @@ var Tri3D = (function () {
   }
   var picEye = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.target.near) { picEye.unobserve(e.target); e.target.near(); e.target.near = null; } }); }, { root: L, rootMargin: '900px 0px' }) : null;
   function imageEl(m, att, room) {
+    if (att.gone) return goneEl(m, att);
     var img = h('img', { alt: att.name || 'תמונה', decoding: 'async' }), b = h('button', { cls: 'pic att-img', 'aria-label': 'פתיחת התמונה' }, img);
     function load() {
       b.classList.remove('failed'); b.classList.add('loading');
@@ -1365,6 +1391,7 @@ var Tri3D = (function () {
   }
   function playFace(b, on) { b.replaceChildren(on ? svg('0 0 24 28', '<rect x="3" y="4" width="6" height="20" rx="2"/><rect x="15" y="4" width="6" height="20" rx="2"/>') : tri()); b.setAttribute('aria-label', on ? 'השהה' : 'נגן'); b.dataset.on = on ? 1 : 0; }
   function audioEl(m, att, room) {
+    if (att.gone && att.kind !== 'voice' && att.kind !== 'audio') return goneEl(m, att);
     if (att.gone) return h('p', { cls: 'vgone' }, ico(X.quiet), String(m.transcript || m.text || '').trim() ? 'ההקלטה נמחקה, המילים נשארו' : 'ההקלטה נמחקה'); // cleaned on the server
     var pl = h('button', { cls: 'pl play', on: function (e) { e.stopPropagation(); togglePlay(room, m.id, att); } }); playFace(pl, false);
     var vp = h('div', { cls: 'vo vplayer', 'data-key': room + '/' + m.id, 'data-dur': String(att.dur || 0) }, m.author !== S.me ? tok(m.author) : null, pl,
@@ -1438,7 +1465,7 @@ var Tri3D = (function () {
   }
   function sayBtn(m, name) {
     var bars = waveBars({}, m.id).slice(0, 14);
-    return h('button', { cls: 'say', 'data-id': m.id, 'aria-label': name || 'להקשיב להודעה של ' + m.author, on: function (e) { e.stopPropagation(); say(m.id, m.text); } }, h('span', { cls: 'sayi' }, ico(X.speak)),
+    return h('button', { cls: 'say', 'data-id': m.id, 'aria-label': name || 'להקשיב להודעה של ' + nm(m.author), on: function (e) { e.stopPropagation(); say(m.id, m.text); } }, h('span', { cls: 'sayi' }, ico(X.speak)),
       h('span', { cls: 'wv wave', 'aria-hidden': 'true' }, bars.map(function (v) { return h('i', { style: 'height:' + (18 + v * 9) + '%' }); })));
   }
   function paintSay() {
@@ -1514,13 +1541,13 @@ var Tri3D = (function () {
   function take(room, res) {
     var msgs = (res && res.messages) || [], ids = {}, sig = JSON.stringify(msgs), before = S.outbox.length, first = !S.loaded[room], old = {};
     S.typing[room] = Array.isArray(res && res.typing) ? res.typing : [];
-    msgs.forEach(function (m) { ids[m.id] = true; if (S.rxHold[m.id]) m.reactions = S.rxHold[m.id]; });
+    msgs.forEach(function (m) { novaAuto(m); ids[m.id] = true; if (S.rxHold[m.id]) m.reactions = S.rxHold[m.id]; });
     S.outbox = S.outbox.filter(function (p) { var here = p.room === room && ids[p.id]; if (here && !p.sent) unkeep(p.id); return !here; });
     S.loaded[room] = true;
     if (sig === S.sig[room] && before === S.outbox.length && !first) { if (room === S.room) { if (!S.view && voiceTurned()) render(); else paintTyping(); } return; }
     (S.cache[room] || []).forEach(function (m) { old[m.id] = true; });
     if (!first && room === S.room && L.scrollHeight - L.scrollTop - L.clientHeight >= 160) S.fresh += msgs.filter(function (m) { return !old[m.id] && m.author !== S.me; }).length;
-    S.sig[room] = sig; S.cache[room] = msgs; S.previews[room] = (res && res.previews) || {};
+    S.sig[room] = sig; S.cache[room] = msgs; S.previews[room] = novaQuotes((res && res.previews) || {});
     Object.keys(NODES[room]).forEach(function (id) { if (!ids[id]) delete NODES[room][id]; });
     saveCache(room);
     if (room === S.room) render(); else chrome();
@@ -1558,7 +1585,8 @@ var Tri3D = (function () {
   function askList(room, live, ok, bad) {
     var had = MARKS[room], q = { h: had ? had.order : [] }; if (!S.inited && !S.initAt) q.init = true; if (room === 'team' && !S.lastOk) q.quick = true;
     RUN().withSuccessHandler(function (r) {
-      if (!live()) return; if (r.members) gotInit(r); else if (!S.inited && !S.initAt) init();
+      if (!live()) return; if (r.now) { S.now = r.now; paintNow(); } if (r.members) gotInit(r); else if (!S.inited && !S.initAt) init();
+      vqTake(r.viewed);
       if (!r.same && !Array.isArray(r.order)) { MARKS[room] = null; ok(r); return; } // the whole list
       var M = merge(had, r); if (!M) { MARKS[room] = null; if (had) askList(room, live, ok, bad); else bad(null); return; }
       MARKS[room] = M; ok({ messages: M.order.map(function (k) { return JSON.parse(M.by[k]); }), previews: M.pv, typing: r.typing, due: r.due });
@@ -1582,7 +1610,7 @@ var Tri3D = (function () {
     return { at: Date.now(), members: S.members, messages: msgs, previews: pv, marks: M ? M.order.slice(from) : null };
   }
   function unpackRoom(room, c) {
-    S.cache[room] = c.messages; S.previews[room] = c.previews || {}; if (c.members && c.members.team) S.members = c.members;
+    c.messages.forEach(novaAuto); S.cache[room] = c.messages; S.previews[room] = novaQuotes(c.previews || {}); if (c.members && c.members.team) S.members = c.members;
     if (!Array.isArray(c.marks) || c.marks.length !== c.messages.length) return;
     var M = { order: [], by: {}, pv: S.previews[room] }; // a long quote was cut for the copy: that message is asked for again
     c.messages.forEach(function (m, i) { var p = m.replyTo && M.pv[m.replyTo]; if (p && p.text.length >= 200) return; M.order.push(c.marks[i]); M.by[c.marks[i]] = JSON.stringify(m); }); MARKS[room] = M;
@@ -1923,7 +1951,7 @@ var Tri3D = (function () {
   $('to').addEventListener('click', function () {
     var cur = curTo(), box = h('div', { role: 'radiogroup' });
     (S.room === 'team' ? ['all'] : []).concat(others(S.room)).forEach(function (n) {
-      var b = act(n === 'all' ? 'כולם' : n, function () { S.to[S.room] = n; if (S.prevTo !== null) S.prevTo = n; close(); chrome(); }, 'row', tok(n));
+      var b = act(n === 'all' ? 'כולם' : nm(n), function () { S.to[S.room] = n; if (S.prevTo !== null) S.prevTo = n; close(); chrome(); }, 'row', tok(n));
       b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', cur === n); if (cur === n) b.append(h('span', { cls: 'end' }, 'נבחר')); box.append(b);
     });
     open('נמען', h('h2', {}, 'למי ההודעה?'), box, act('סגור', close, 'quiet'));
@@ -1965,7 +1993,7 @@ var Tri3D = (function () {
   function ask2(fn, args, ok, bad) { var r = RUN().withSuccessHandler(ok).withFailureHandler(bad || function () { toast('לא הצלחתי, אפשר לנסות שוב'); }); r['ui' + fn].apply(r, args); }
   /* a task has one or more doers. An older server knows only t.owner */
   function doers(t) { return t.owners && t.owners.length ? t.owners : [t.owner]; }
-  function andList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ו' + a[a.length - 1]; }
+  function andList(a) { a = a.map(nm); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ו' + a[a.length - 1]; }
   function faces(ns) { return ns.length < 2 ? tok(ns[0]) : h('span', { cls: 'duo' }, ns.map(tok)); }
   function two(a, b) { return h('span', { cls: 'duo' }, tok(a), tok(b)); }
   function head(t, sub) { return h('div', { cls: 'ph' }, h('h1', {}, t), sub ? h('p', {}, sub) : null); }
@@ -1975,14 +2003,15 @@ var Tri3D = (function () {
   var LOAD = { lib: ['Library'], proc: ['Procedures'], board: ['Board'], pairs: ['Pairs'], pair: ['PairList'] };
   function goView(v, arg) {
     if (S.rec) return; leavePair(); propGo = v === 'proc' && S.prop; S.view = v; ARG = arg || null; if (v === 'pair') enterPair(arg); close(); hideToast(); stopSay(); stopPlayer(); L.scrollTop = 0;
-    $('back').firstElementChild.textContent = v === 'proc' ? 'חזרה לספרייה' : v === 'pair' ? 'חזרה לשיחות' : 'חזרה לשיחה';
+    $('back').firstElementChild.textContent = v === 'proc' ? 'חזרה לספרייה' : BACKT[v] || (v === 'pair' ? arg.from ? 'חזרה לחיפוש' : 'חזרה לשיחות' : 'חזרה לשיחה');
     var k = v + (arg ? arg.id : ''); if (DATA[k]) draw(); else { BOX.className = 'void'; BOX.replaceChildren(voidEl('load')); chrome(); } fetchView();
   }
   var viewAt = 0, viewN = 0, viewGot = 0, DECIDING = '';
-  function refreshView() { if (Date.now() - viewAt > (S.view === 'pair' ? 9000 : 30000)) fetchView(); }
+  function refreshView() { if (OWN[S.view]) return; if (Date.now() - viewAt > (S.view === 'pair' ? 9000 : 30000)) fetchView(); }
   function fetchView() {
+    if (OWN[S.view] === true) return;
     var v = S.view, a = ARG, k = v + (a ? a.id : ''), n = ++viewN; viewAt = Date.now();
-    ask2(LOAD[v][0], a ? [a.id] : [], function (r) { if (n < viewGot) return; viewGot = n; noteProp(v, r); if (v === 'pair') gotPair(a.id, r); if (JSON.stringify(DATA[k]) === JSON.stringify(r)) return; DATA[k] = r; keepView(v, a, r); if (S.view === v && ARG === a) draw(); }, function (e) {
+    ask2(LOAD[v][0], a ? a.args || [a.id] : [], function (r) { if (n < viewGot) return; viewGot = n; noteProp(v, r); if (v === 'pair') gotPair(a.id, r); if (JSON.stringify(DATA[k]) === JSON.stringify(r)) { drawn(); return; } DATA[k] = r; keepView(v, a, r); if (S.view === v && ARG === a) draw(); }, function (e) {
       if (e && e.message === 'denied') return denied();
       if (S.view === v && DATA[k] && DATA[k].typing && DATA[k].typing.length) { DATA[k].typing = []; draw(); }
       if (S.view !== v || DATA[k]) return; BOX.className = 'void'; BOX.replaceChildren(h('div', { cls: 'empty' }, h('h2', {}, 'לא נטען'), h('p', {}, 'החיבור לא הצליח.'), act('לנסות שוב', function () { goView(v, a); }, 'pri')));
@@ -1991,8 +2020,8 @@ var Tri3D = (function () {
   /** What the list already has is no longer on its way. */
   function gotPair(id, r) { var have = {}; (r.messages || []).forEach(function (m) { have[m.id] = true; }); var n = S.outbox.length; S.outbox = S.outbox.filter(function (p) { var here = p.pair === id && have[p.id]; if (here && !p.sent) unkeep(p.id); return !here; }); if (n !== S.outbox.length) delete DATA['pair' + id]; }
   function draw() { if (S.pair && !DATA['pair' + S.pair.id]) return chrome(); // still loading: drawn when the list is here
-    var t = L.scrollTop, end = S.pair && (S.pairEnd || L.scrollHeight - t - L.clientHeight < 160), stay = S.pair && !end ? hold() : null; S.pairEnd = false; BOX.className = ''; delete BOX.dataset.void; BOX.replaceChildren.apply(BOX, VIEWS[S.view](DATA[S.view + (ARG ? ARG.id : '')]).filter(Boolean)); chrome(); L.scrollTop = end ? L.scrollHeight : t; if (stay) stay(); if (S.pair) { paintPlayer(); paintSay(); }
-    var w = propGo && S.view === 'proc' && BOX.querySelector('.prop'); if (w) { propGo = false; w.scrollIntoView({ block: 'center' }); } onScroll(); }
+    var t = L.scrollTop, end = S.pair && (S.pairEnd || L.scrollHeight - t - L.clientHeight < 160), stay = S.pair && !end ? hold() : null; S.pairEnd = false; barOff(); BOX.className = ''; delete BOX.dataset.void; BOX.replaceChildren.apply(BOX, VIEWS[S.view](DATA[S.view + (ARG ? ARG.id : '')]).filter(Boolean)); chrome(); L.scrollTop = end ? L.scrollHeight : t; if (stay) stay(); if (S.pair) { paintPlayer(); paintSay(); }
+    var w = propGo && S.view === 'proc' && BOX.querySelector('.prop'); if (w) { propGo = false; w.scrollIntoView({ block: 'center' }); } drawn(); onScroll(); }
   $('back').firstElementChild.addEventListener('click', backView);
 
   /** One quiet button. The choices open in a sheet, so the page itself stays clean. */
@@ -2014,19 +2043,19 @@ var Tri3D = (function () {
     lib: function (r) {
       var all = r.items || [], items = filtered('lib', all), pr = r.procedures;
       return [head('ספרייה', 'הקבצים שכל הצוות עובד לפיהם'), pr ? h('button', { cls: 'pin', on: function () { goView('proc'); } }, h('b', {}, 'הנהלים שלנו'), h('span', {}, version(pr)), pr.waiting ? h('span', { cls: 'hint' }, WAITS) : null) : null,
-        filterBtn('lib', all, null), items.length ? h('div', { cls: 'ls' }, items.map(function (x) { return lrow(ico(x.kind === 'image' ? X.img : X.file), x.name, [x.by, dayName(x.ts), x.note].filter(Boolean).join(', '), null, function () { openItem(x); }); })) : none('עוד אין כאן קבצים.')];
+        filterBtn('lib', all, null), items.length ? h('div', { cls: 'ls' }, items.map(function (x) { return lrow(ico(x.kind === 'image' ? X.img : X.file), x.name, [nm(x.by), dayName(x.ts), x.note].filter(Boolean).join(', '), null, function () { openItem(x); }); })) : none('עוד אין כאן קבצים.')];
     },
     proc: function (r) {
       var pp = r.proposal;
       return [head('הנהלים שלנו', version(r)),
         h('article', { cls: 'doc' }, (r.sections || []).map(function (x) { return [h('h2', { dir: 'auto' }, x.title), h('p', { dir: 'auto' }, linkify(x.text))]; }).reduce(function (a, b) { return a.concat(b); }, [])),
-        pp && pp.id === DECIDING ? h('p', { cls: 'note', role: 'status' }, 'שומר את ההחלטה שלך') : pp ? h('div', { cls: 'ls prop' }, lrow(tok(pp.author), pp.author + ' ' + (SHE[pp.author] ? 'מציעה' : 'מציע') + ' שינוי', pp.text, h('span', { cls: 'cue' }, 'לראות'), function () {
+        pp && pp.id === DECIDING ? h('p', { cls: 'note', role: 'status' }, 'שומר את ההחלטה שלך') : pp ? h('div', { cls: 'ls prop' }, lrow(tok(pp.author), nm(pp.author) + ' ' + (SHE[pp.author] ? 'מציעה' : 'מציע') + ' שינוי', pp.text, h('span', { cls: 'cue' }, 'לראות'), function () {
           function dec(d) { return function () { function show() { if (S.view === 'proc') draw(); if (S.view) fetchView(); }
             close(); if (DECIDING) return; DECIDING = pp.id; draw(); var left = 2;
             (function go() { ask2('ProcDecide', [pp.id, d], function () { DECIDING = ''; delete DATA.lib; if (DATA.proc) DATA.proc.proposal = null; show(); toast(d === 'approve' ? 'אושר, גרסה ' + (r.version + 1) : 'לא אושר'); },
               function () { if (left--) { setTimeout(go, 2500); return; } DECIDING = ''; show(); toast('ההחלטה לא נשמרה, אפשר לנסות שוב'); }); })(); // the same answer twice is one decision on the server
           }; }
-          open('הצעת שינוי', h('div', { cls: 'from' }, tok(pp.author), pp.author), h('p', { cls: 'big', dir: 'auto' }, linkify(pp.text)), act('לאשר, זו תהיה גרסה ' + (r.version + 1), dec('approve'), 'send'), h('div', { cls: 'two' }, act('לא לאשר', dec('reject'), ''), act('להחליט אחר כך', close, 'quiet')));
+          open('הצעת שינוי', h('div', { cls: 'from' }, tok(pp.author), nm(pp.author)), h('p', { cls: 'big', dir: 'auto' }, linkify(pp.text)), act('לאשר, זו תהיה גרסה ' + (r.version + 1), dec('approve'), 'send'), h('div', { cls: 'two' }, act('לא לאשר', dec('reject'), ''), act('להחליט אחר כך', close, 'quiet')));
         })) : null, h('p', { cls: 'note' }, 'רק אתה מאשר שינויים.')];
     },
     board: function (r) {
@@ -2040,16 +2069,16 @@ var Tri3D = (function () {
         return h('button', { cls: 'tk ' + t.state, on: function () { if (Date.now() - IDT > 600) task(t); } }, st3(MARK[t.state] || 0), h('span', { dir: 'auto' }, t.title), h('small', { cls: 'wait' }, t.due || '', t.waitsFor && t.state !== 'done' ? tok(t.waitsFor) : null)); }))); });
       if (!ts.length) out.push(none('אין משימות בסינון הזה.')); return out;
     },
-    pairs: function (r) { return [head('שיחות בזוגות', 'אפשר לקרוא ולכתוב בכל שיחה. החלטות חוזרות לחדר הצוות'), h('div', { cls: 'ls' }, (r.pairs || []).map(function (p) { return lrow(two(p.a, p.b), p.a + ' ו' + p.b, p.last || 'עוד לא דיברו השבוע', h('span', { cls: 'le' }, p.ts ? h('small', {}, whenShort(p.ts)) : null, p.unread && S.me !== 'תמיר' ? h('span', { cls: 'badge' }, String(p.unread)) : null), function () { goView('pair', p); }); }))]; },
+    pairs: function (r) { return [head('שיחות בזוגות', 'אפשר לקרוא ולכתוב בכל שיחה. החלטות חוזרות לחדר הצוות'), h('div', { cls: 'ls' }, (r.pairs || []).map(function (p) { return lrow(two(p.a, p.b), nm(p.a) + ' ו' + nm(p.b), p.last || 'עוד לא דיברו השבוע', h('span', { cls: 'le' }, p.ts ? h('small', {}, whenShort(p.ts)) : null, p.unread && S.me !== 'תמיר' ? h('span', { cls: 'badge' }, String(p.unread)) : null), function () { goView('pair', p); }); }))]; },
     pair: function (r) {
-      var p = ARG, out = [head(p.a + ' ו' + p.b, 'מה שתכתוב כאן יגיע לשניהם')], g = null, day = '', ms = r.messages || [], mine = S.outbox.filter(function (x) { return x.pair === p.id; });
+      var p = ARG, out = [head(nm(p.a) + ' ו' + nm(p.b), allShe([p.a, p.b]) ? 'מה שתכתוב כאן יגיע לשתיהן' : 'מה שתכתוב כאן יגיע לשניהם')], g = null, day = '', ms = r.messages || [], mine = S.outbox.filter(function (x) { return x.pair === p.id; });
       var ty = typers(r.typing, [p.a, p.b], ms), row = ty.length ? h('div', { cls: 'pty' }, typingRow(ty)) : null; // only when the server says so
-      if (!ms.length && !mine.length) return row ? out.concat(row) : out.concat(h('div', { cls: 'empty slim' }, two(p.a, p.b), h('h2', {}, 'עוד לא דיברו'), h('p', {}, 'כשהם יתחילו, תוכל לקרוא הכל כאן. אפשר גם לכתוב לשניהם.')));
+      if (!ms.length && !mine.length) return row ? out.concat(row) : out.concat(h('div', { cls: 'empty slim' }, two(p.a, p.b), h('h2', {}, 'עוד לא דיברו'), h('p', {}, allShe([p.a, p.b]) ? 'כשהן יתחילו, תוכל לקרוא הכל כאן. אפשר גם לכתוב לשתיהן.' : 'כשהם יתחילו, תוכל לקרוא הכל כאן. אפשר גם לכתוב לשניהם.')));
       if (r.more) out.push(h('p', { cls: 'note mid' }, 'מוצגות ההודעות האחרונות'));
       ms.map(function (m) { return [m, null]; }).concat(mine.map(function (x) { return [outMsg(x), x]; })).forEach(function (y) {
         var m = y[0], x = y[1], own = m.author === S.me, att = m.attachment, said = typed(m) ? m.text : '';
         var d = dayKey(m.ts); if (d !== day) { day = d; g = null; out.push(h('div', { cls: 'day' }, dayName(m.ts))); }
-        if (!g || g.dataset.n !== m.author) { g = h('div', { cls: 'grp' + (m.author === p.b ? ' far' : ''), 'data-n': m.author, 'data-a': own ? 'tamir' : null }, own ? null : h('div', { cls: 'gh' }, tok(m.author), m.author)); out.push(g); }
+        if (!g || g.dataset.n !== m.author) { g = h('div', { cls: 'grp' + (m.author === p.b ? ' far' : ''), 'data-n': m.author, 'data-a': own ? 'tamir' : null }, own ? null : h('div', { cls: 'gh' }, tok(m.author), nm(m.author))); out.push(g); }
         g.append(h('article', { cls: 'b msg' + (own ? ' mine' : '') + (att ? (att.kind === 'image' ? ' wide' : ' voice wide') : ''), 'data-id': m.id }, att ? (att.kind === 'image' ? imageEl(m, att, 'pair') : audioEl(m, att, 'pair')) : null, said || !att ? h('p', { cls: 'text' + (onlyEmoji(m.text) ? ' jumbo' : ''), dir: 'auto' }, linkify(said || m.text)) : null,
           att && m.transcript ? h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(m.transcript)) : null, !own && speech.voice && speakable(m.text || '') ? sayBtn(m) : null,
           h('div', { cls: 'mt' }, own ? h('span', { cls: 'st' + (x && x.failed ? ' bad' : '') }, mark(m, x), statusText(m, x)) : null, h('span', { cls: 'time' }, fmtTime(m.ts))), x && x.failed && x.net ? h('p', { cls: 'later' }, LATER) : null, x && x.failed ? h('button', { cls: 'ask warn', on: function () { trySend(x); } }, 'לנסות לשלוח שוב') : null));
@@ -2081,7 +2110,7 @@ var Tri3D = (function () {
       row('נעשה', done.length ? done.slice(-2).map(function (t) { return t.title; }).join(', ') + (done.length > 2 ? ', ועוד ' + (done.length - 2) : '') : 'עוד לא הושלמה משימה'),
       row('פתוח', live.length ? many(live.length, 'משימה אחת', 'משימות') + (work ? ', ' + many(work, 'אחת בעבודה', 'בעבודה') : '') : 'הכל הושלם'),
       dec ? row('הוחלט', dec.l.length > 1 ? dec.l.length + ' החלטות' : dec.l[0]) : null),
-      wait.length ? wait.slice(0, 3).map(function (t) { return h('button', { cls: 'need', on: function () { task(t); } }, faces(doers(t).slice(0, 2).concat(t.waitsFor)), h('span', { dir: 'auto' }, h('b', {}, andList(doers(t)) + (doers(t).length > 1 ? ' מחכים ל' : ' מחכה ל') + t.waitsFor.replace(/^ה/, '')), t.title + (t.waitNote ? '. ' + t.waitNote : ''))); }) : h('p', { cls: 'wn' }, live.length ? 'אף אחד לא מחכה.' : ''), wait.length > 3 ? h('p', { cls: 'wn' }, 'ועוד ' + (wait.length - 3) + ' מחכים, בסיכום המלא') : null, links);
+      wait.length ? wait.slice(0, 3).map(function (t) { return h('button', { cls: 'need', on: function () { task(t); } }, faces(doers(t).slice(0, 2).concat(t.waitsFor)), h('span', { dir: 'auto' }, h('b', {}, andList(doers(t)) + (doers(t).length > 1 ? (allShe(doers(t)) ? ' מחכות ל' : ' מחכים ל') : ' מחכה ל') + nm(t.waitsFor).replace(/^ה/, '')), t.title + (t.waitNote ? '. ' + t.waitNote : ''))); }) : h('p', { cls: 'wn' }, live.length ? 'אף אחד לא מחכה.' : ''), wait.length > 3 ? h('p', { cls: 'wn' }, 'ועוד ' + (wait.length - 3) + ' מחכים, בסיכום המלא') : null, links);
   }
 
   /* ideas for the week, the second tab of the board. An idea belongs to nobody until he turns it into a task */
@@ -2098,14 +2127,14 @@ var Tri3D = (function () {
     var now = all.filter(function (x) { return x.current; }), old = all.filter(function (x) { return !x.current; });
     function list(xs) { return h('div', { cls: 'ls' }, xs.map(function (x) {
       return h('button', { cls: 'lr idea' + (x.task ? ' done' : ''), 'data-id': x.id, on: function () { if (Date.now() - IDT > 600) idea(x); } }, tok(x.by), h('span', { cls: 'lt' }, h('b', { dir: 'auto' }, x.title), x.text && !x.task ? h('small', { cls: 'ix', dir: 'auto' }, x.text.replace(/\n+/g, '\n')) : null,
-        h('small', {}, x.task ? 'הפך למשימה, אצל ' + andList(doers(x)) : x.saving ? 'נשמר עכשיו' : x.by + (x.project ? ', ' + x.project : ''))), x.task ? st3(2) : null); })); }
+        h('small', {}, x.task ? 'הפך למשימה, אצל ' + andList(doers(x)) : x.saving ? 'נשמר עכשיו' : nm(x.by) + (x.project ? ', ' + x.project : ''))), x.task ? st3(2) : null); })); }
     return [act('רעיון חדש', function () { ideaForm(null); }, 'inew', ico(X.plus)),
       now.length ? list(now) : old.length ? none('עוד אין רעיונות לשבוע הזה.') : h('div', { cls: 'empty slim' }, st3(0), h('h2', {}, 'יש מקום לרעיונות'), h('p', {}, 'כל אחד מהצוות יכול להוסיף כאן רעיון לשבוע. גם אתה.')),
       old.length ? h('h2', { cls: 'ih' }, 'משבועות קודמים') : null, old.length ? list(old) : null];
   }
   function idea(x) {
     if (x.saving) return;
-    open('רעיון', h('div', { cls: 'from' }, tok(x.by), x.by, h('span', { cls: 'cnt' }, dayName(x.ts))), h('p', { cls: 'big', dir: 'auto' }, x.title), x.text ? h('p', { cls: 'it', dir: 'auto' }, linkify(x.text)) : null,
+    open('רעיון', h('div', { cls: 'from' }, tok(x.by), nm(x.by), h('span', { cls: 'cnt' }, dayName(x.ts))), h('p', { cls: 'big', dir: 'auto' }, x.title), x.text ? h('p', { cls: 'it', dir: 'auto' }, linkify(x.text)) : null,
       x.project ? h('p', { cls: 'sub', dir: 'auto' }, 'פרויקט, ' + x.project) : null, x.task ? h('p', { cls: 'sub' }, 'הפך למשימה, אצל ' + andList(doers(x))) : act('להפוך למשימה', function () { ideaOwner(x); }, 'send'),
       x.task ? null : h('div', { cls: 'two' }, act('לערוך', function () { ideaForm(x); }, ''), act('להסיר', function () { ideaRemove(x); }, '')), act('סגור', close, 'quiet'));
   }
@@ -2119,7 +2148,7 @@ var Tri3D = (function () {
   /** Everybody in the team as large buttons. One tap puts a person in or takes him out, `ch` hears of it. `on` is changed in place. */
   function people(on, ch) {
     return h('div', { cls: 'ppl', role: 'group', 'aria-label': 'מי מטפל' }, others('team').concat(S.me).map(function (n) {
-      var b = act(n === S.me ? 'אני' : n, function () { var i = on.indexOf(n); if (i < 0) on.push(n); else on.splice(i, 1); b.setAttribute('aria-pressed', i < 0); ch(); }, 'pk pp', tok(n));
+      var b = act(n === S.me ? 'אני' : nm(n), function () { var i = on.indexOf(n); if (i < 0) on.push(n); else on.splice(i, 1); b.setAttribute('aria-pressed', i < 0); ch(); }, 'pk pp', tok(n));
       b.append(ico('<path d="M5 12.5l4.500 4.500L19 7.500"/>')); b.setAttribute('aria-pressed', on.indexOf(n) >= 0); return b; }));
   }
   function pickDoers(title, now, label, ok, back) {
@@ -2165,7 +2194,7 @@ var Tri3D = (function () {
     ask2(x ? 'IdeaSet' : 'IdeaAdd', [d.id, v], function () { delete IDR[k]; fetchBoard(); }, function () { // the words wait in the form, and the same id is never a second idea
       if (!x && b && b.ideas) { b.ideas = b.ideas.filter(function (y) { return !(y.saving && y.id === d.id); }); if (S.view === 'board') draw(); } fetchBoard(); toast('הרעיון לא נשמר', 'לנסות שוב', function () { ideaForm(x); }); });
   }
-  function person(n) { return n ? h('dd', {}, tok(n), n) : h('dd', {}, 'אף אחד'); }
+  function person(n) { return n ? h('dd', {}, tok(n), nm(n)) : h('dd', {}, 'אף אחד'); }
   function task(t) {
     if (t.saving) return; var ow = doers(t), many = DATA.board && DATA.board.many;
     function save(ch) { close(); Object.keys(ch).forEach(function (k) { t[k] = ch[k]; }); draw(); ask2('BoardSet', [t.id, ch], function () { fetchView(); }, function () { toast('לא נשמר, אפשר לנסות שוב'); fetchView(); }); }
@@ -2174,11 +2203,11 @@ var Tri3D = (function () {
       h('div', { role: 'radiogroup' }, Object.keys(MTXT).map(function (k) { var b = act(MTXT[k], function () { save({ state: k }); }, 'row', st3(MARK[k])); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', t.state === k); return b; })),
       many ? act('לשנות מטפלים', function () { pickDoers(t.title, ow, 'לשמור', function (ns) { t.owner = ns[0]; save(ns.indexOf(t.waitsFor) < 0 ? { owners: ns } : { owners: ns, waitsFor: '' }); }, function () { task(t); }); }, '') : null,
       t.waitsFor ? act('כבר לא מחכה', function () { save({ waitsFor: '' }); }, '') : act('לבקש תמיכה', function () {
-        open('בקשת תמיכה', h('h2', {}, 'ממי צריך תמיכה?'), h('div', {}, others('team').filter(function (n) { return ow.indexOf(n) < 0 && (t.asked || []).indexOf(n) < 0; }).map(function (n) { return act(n, function () { save({ waitsFor: n }); }, 'row', tok(n)); })), act('חזרה', function () { task(t); }, 'quiet'));
+        open('בקשת תמיכה', h('h2', {}, 'ממי צריך תמיכה?'), h('div', {}, others('team').filter(function (n) { return ow.indexOf(n) < 0 && (t.asked || []).indexOf(n) < 0; }).map(function (n) { return act(nm(n), function () { save({ waitsFor: n }); }, 'row', tok(n)); })), act('חזרה', function () { task(t); }, 'quiet'));
       }, ''), act('סגור', close, 'quiet'));
   }
   function places() {
-    open('עוד מקומות', h('div', { cls: 'ls' },
+    open('עוד מקומות', toolBar(), h('div', { cls: 'ls' },
       FLAGS.library ? lrow(ico('<path d="M5 4h5v16H5zM10 4h4v16h-4zM15.500 5l3.500-.8 2 15-3.500.8z"/>'), 'ספרייה', S.prop ? WAITS : 'הנהלים והקבצים', S.prop ? h('i', { cls: 'dot' }) : null, function () { goView('lib'); }) : null,
       FLAGS.board ? lrow(ico('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'), 'לוח שבועי', DATA.board && DATA.board.ideas ? 'משימות ורעיונות לשבוע' : 'מי עושה מה השבוע', null, function () { BTAB = 'tasks'; goView('board'); }) : null,
       FLAGS.pairs ? lrow(ico('<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>'), 'שיחות בזוגות', 'גלויות לך', null, function () { goView('pairs'); }) : null,
@@ -2221,6 +2250,286 @@ var Tri3D = (function () {
     var inp = h('input', { type: 'text', maxlength: 200, placeholder: 'כמה מילים, לא חובה', 'aria-label': 'תיאור קצר, לא חובה' });
     open(s.name, h('h2', {}, 'לשלוח את המדבקה?'), h('p', { cls: 'sub' }, toLine(S.room, curTo())), h('div', { cls: 'pvs' }, stickerPic(s.id, s.name, true)), inp, act('שלח', function () { var t = inp.value.trim(); close(); post({ room: S.room, to: curTo(), reply: S.reply, text: t, att: { kind: 'sticker', id: s.id, name: s.name } }); }, 'send'), act('חזרה למדבקות', stickerPanel, 'quiet'));
   }
+
+  /* ---------- room tools: what the new places share ---------- */
+  var TOOLS = [], OWN = {}, BACK = {}, DEEP = {}, BACKT = {}; // buttons at the top of the menu; places that load themselves; where the way back leads; places inside a place; the words on the way back
+  var G = { search: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500"/>', broom: '<path d="M19.500 4.500 12 12M9.500 10.500l4 4c-1 3-4 5.500-8.500 6 .2-1.500-.2-2.500-1-3.500 3 0 4.500-2.500 5.500-6.500z"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>', ok: '<path d="M5 12.500 10 17.500 19.500 7"/>', go: '<path d="M14.500 6 8.500 12l6 6"/>',
+    vid: '<rect x="3" y="6" width="12.500" height="12" rx="3"/><path d="M15.500 10.500 21 7.500v9l-5.500-3"/>', mic: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/>', msg: '<path d="M6 5h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-5 3.500V17H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/>', warn: '<path d="M12 4 21.500 20h-19z"/><path d="M12 10v4.500M12 17.300v.200"/>', bin: '<path d="M4.500 7h15M9.500 7V4.800h5V7M6.500 7l.9 12.200a1.600 1.600 0 0 0 1.600 1.500h6a1.600 1.600 0 0 0 1.600-1.500L17.500 7"/>' };
+  function toolBar() { return TOOLS.length ? h('div', { cls: 'tools n' + TOOLS.length }, TOOLS.map(function (t, i) { return act(t.t, t.f, i ? '' : 'pri', ico(t.i)); })) : null; }
+  function shortDay(ts) { var k = dayKey(ts), n = Date.now(); return k === dayKey(n) ? 'היום ' + fmtTime(ts) : k === dayKey(n - 864e5) ? 'אתמול ' + fmtTime(ts) : new Date(ts).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: k.slice(0, 4) === dayKey(n).slice(0, 4) ? undefined : 'numeric', timeZone: TZ }); }
+  var BAR = null, HOLD = []; // the line at the bottom of a page, and pages that are busy
+  function barOff() { document.querySelectorAll('.cbar').forEach(function (e) { e.remove(); }); }
+  function goneEl(m, att) { return h('p', { cls: 'vgone' }, ico(X.quiet), (att.kind === 'image' ? 'התמונה נמחקה' : 'הקובץ נמחק') + (String(m.text || '').trim() ? ', המילים נשארו' : '')); }
+  /** His last word in a room, also after he deleted it: a question he answered does not start to wait again. Only a time is kept. */
+  function cleanMine(room, ms) { try { var k = NS + 'mineAt', o = JSON.parse(localStorage.getItem(k) || '{}'); if (ms) { o[room] = Math.max(o[room] || 0, ms); localStorage.setItem(k, JSON.stringify(o)); } return o[room] || 0; } catch (_) { return 0; } }
+
+  /* ---------- search: old messages too. The server looks, only when he asks; nothing about it is kept on the phone ---------- */
+  var findN = 0, JUMP = null;
+  TOOLS.push({ t: 'חיפוש', i: G.search, f: function () { DATA.find = { q: '', found: null, next: '' }; goView('find'); var i = $('findq'); if (i) i.focus(); } });
+  OWN.find = true; LOAD.old = ['Around']; OWN.old = 'once';
+  BACK.old = function () { goView('find'); }; DEEP.old = true; BACKT.old = 'חזרה לחיפוש';
+  function find(more) {
+    var d = DATA.find, i = $('findq'), n = ++findN; if (!d) return; if (!more && i) d.q = i.value.trim();
+    if (d.q.replace(/["'\s\u0591-\u05C7]/g, '').length < 2) { d.bad = 'צריך לפחות שתי אותיות'; d.found = null; draw(); return; }
+    d.bad = ''; d.busy = true; d.err = false; if (!more) { d.found = null; d.next = ''; L.scrollTop = 0; } if (i) i.blur(); draw();
+    ask2('Search', [{ q: d.q, next: more ? d.next : '' }], function (r) {
+      if (n !== findN || DATA.find !== d) return; var have = {}; (d.found || []).forEach(function (x) { have[x.place + x.id] = true; });
+      d.busy = false; d.found = (d.found || []).concat((r.found || []).filter(function (x) { return !have[x.place + x.id]; })); d.next = r.next || ''; d.until = r.until;
+      if (!d.found.length && d.next) { find(true); return; } if (S.view === 'find') draw(); // nothing yet, and there are older ones
+    }, function (e) { if (e && e.message === 'denied') return denied(); if (n !== findN || DATA.find !== d) return; d.busy = false; d.err = true; if (S.view === 'find') draw(); });
+  }
+  function hitRow(x) { novaHit(x);
+    var where = x.place === 'team' ? 'בחדר הצוות' : x.place === 'private' ? "בפרטי עם צ'יף" : 'בשיחה של ' + nm(x.pair.a) + ' ו' + nm(x.pair.b);
+    return h('button', { cls: 'lr hit', 'data-hit': x.id, on: function () { openHit(x); } }, tok(x.author), h('span', { cls: 'lt' }, h('span', { cls: 'hw' }, h('b', {}, nm(x.author)), h('i', {}, shortDay(x.ts))), h('small', { dir: 'auto' }, x.line.a, h('mark', {}, x.line.m), x.line.z), h('em', {}, where)));
+  }
+  function openHit(x) {
+    DATA.find.top = L.scrollTop;
+    if (x.place !== 'pair' && S.cache[x.place].some(function (m) { return m.id === x.id; })) { S.found = true; switchRoom(x.place); setTimeout(function () { jump(x.id); }, 80); return; }
+    var p = x.pair ? { id: x.pair.id, a: x.pair.a, b: x.pair.b, from: 'find' } : null;
+    if (p && !x.old) { delete DATA['pair' + p.id]; JUMP = { id: x.id, pair: p.id }; goView('pair', p); return; }
+    old(x.pair ? x.pair.id : x.place, x.id);
+  }
+  function old(place, id) { goView('old', { id: '|' + place + '|' + id, args: [place, id], hit: id }); }
+  /** After a page was drawn: to the message that was asked for. A pair shows its last 200; an older one opens on a page of its own. */
+  function drawn(first) {
+    if (S.view === 'find') { if (DATA.find.top) { L.scrollTop = DATA.find.top; DATA.find.top = 0; } return; }
+    if (S.view === 'old' && ARG && !ARG.seen) { ARG.seen = true; var id = ARG.hit; setTimeout(function () { jump(id); }, 30); return; }
+    if (S.view === 'pair' && JUMP) { var j = JUMP; JUMP = null; if (j.pair !== ARG.id) return; setTimeout(function () { if (S.view !== 'pair') return; if (BOX.querySelector('article[data-id="' + j.id + '"]')) jump(j.id); else old(j.pair, j.id); }, 30); }
+  }
+  VIEWS.find = function (d) {
+    var inp = h('input', { id: 'findq', type: 'search', enterkeyhint: 'search', maxlength: '80', placeholder: 'מה לחפש?', 'aria-label': 'מה לחפש', autocomplete: 'off' }); inp.value = d.q;
+    var f = h('form', { cls: 'sq', role: 'search' }, ico(G.search), inp, d.q ? h('button', { 'aria-label': 'לנקות', on: function () { findN++; DATA.find = { q: '', found: null, next: '' }; draw(); $('findq').focus(); } }, ico(G.x)) : null);
+    f.addEventListener('submit', function (e) { e.preventDefault(); find(); });
+    var out = [f, d.found && !d.bad ? null : act('לחפש', function () { find(); }, 'pri')], n = d.found ? d.found.length : 0;
+    if (d.bad) out.push(h('p', { cls: 'sn', role: 'status' }, d.bad));
+    else if (d.found) { if (n) out.push(h('p', { cls: 'sn', role: 'status' }, (n === 1 ? 'הודעה אחת' : n + ' הודעות') + (d.next ? ' עד עכשיו' : '') + ', מהחדשה לישנה'), h('div', { cls: 'ls' }, d.found.map(hitRow))); else if (!d.busy && !d.err) out.push(h('div', { cls: 'empty slim' }, h('h2', {}, 'לא נמצא'), h('p', {}, 'אפשר לנסות מילה אחת, או חלק ממנה.'))); }
+    else if (!d.busy && !d.err) out.push(h('p', { cls: 'note' }, 'החיפוש עובר על חדר הצוות, הפרטי והשיחות בזוגות, גם על הודעות ישנות. אפשר גם לדבר, עם המיקרופון של המקלדת.'));
+    if (d.busy) out.push(h('p', { cls: 'sn', role: 'status' }, n || d.until ? 'מחפש בהודעות ישנות יותר' : 'מחפש'));
+    else if (d.err) out.push(h('p', { cls: 'sn', role: 'status' }, 'החיפוש לא הצליח.'), act('לנסות שוב', function () { find(!!n); }, 'pri'));
+    else if (d.next) out.push(act('לחפש בישנות יותר', function () { find(true); }, 'inew'));
+    return out;
+  };
+  VIEWS.old = function (r) { r.messages.forEach(novaAuto);
+    var out = [head(r.pair ? nm(r.pair.a) + ' ו' + nm(r.pair.b) : r.place === 'team' ? 'חדר הצוות' : 'פרטי', 'הודעות מהעבר, לקריאה')], g = null, day = '', room = r.pair ? 'pair' : r.place;
+    r.messages.forEach(function (m) {
+      var own = m.author === S.me, a = m.attachment, d = dayKey(m.ts), live = a && !m.old && !a.gone; if (d !== day) { day = d; g = null; out.push(h('div', { cls: 'day' }, dayName(m.ts))); }
+      if (!g || g.dataset.n !== m.author) { g = h('div', { cls: 'grp', 'data-n': m.author, 'data-a': CODE[m.author] || 'x' }, own ? null : h('div', { cls: 'gh' }, tok(m.author), nm(m.author))); out.push(g); }
+      g.append(h('article', { cls: 'b msg' + (own ? ' mine' : ''), 'data-id': m.id }, live && a.kind === 'image' ? imageEl(m, a, room) : live && (a.kind === 'voice' || a.kind === 'audio') ? audioEl(m, a, room) : a ? h('p', { cls: 'tx' }, h('b', { cls: 'tlabel' }, attLabel(a))) : null,
+        m.text ? h('p', { cls: 'text', dir: 'auto' }, linkify(m.text)) : null, m.transcript && m.transcript !== m.text ? h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(m.transcript)) : null, h('div', { cls: 'mt' }, h('span', { cls: 'time' }, fmtTime(m.ts)))));
+    }); return out;
+  };
+
+  /* ---------- clean-up: only on his phone, with his key. The server decides what may go and checks every item again ---------- */
+  var C = null, CATN = { img: ['תמונות', 'תמונה אחת', X.img], vid: ['סרטונים', 'סרטון אחד', G.vid], rec: ['הקלטות', 'הקלטה אחת', G.mic], msg: ['הודעות', 'הודעה אחת', G.msg], file: ['קבצים', 'קובץ אחד', X.file] }, CATS5 = ['img', 'vid', 'rec', 'msg', 'file'];
+  var FLT = { '': 'הכול', week: 'ישנות משבוע', month: 'ישנות מחודש', tech: 'טכניות' }, WHYNOT = { m: 'כתבת אותה', n: 'חדשה מיומיים', w: 'מחכה לתשובה', h: 'יש עליה לב', t: 'משימה פתוחה', r: 'יש עליה תגובה', x: 'אין לה תמליל' };
+  if (MODE !== 'owner') TOOLS.push({ t: 'ניקוי', i: G.broom, f: function () { var p = S.pair; cleanAt(p ? p.id : S.room, p ? { id: p.id, a: p.a, b: p.b } : null); } });
+  OWN.clean = 'once'; LOAD.clean = ['Clean']; ['cleancat', 'cleango', 'cleanrun'].forEach(function (v) { OWN[v] = DEEP[v] = true; BACK[v] = toClean; BACKT[v] = 'חזרה לניקוי'; });
+  function toClean() { goView('clean', { id: '|' + C.place, args: [C.place] }); }
+  function mb(n) { return '\u2066' + (fmtSize(n) || '0 KB') + '\u2069'; }
+  function many(c, n) { return n === 1 ? CATN[c][1] : n + ' ' + CATN[c][0]; }
+  function things(n) { return n === 1 ? 'פריט אחד' : n + ' פריטים'; }
+  function andAlso(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ועוד ' + a[a.length - 1]; }
+  function placeName() { return C.pair ? nm(C.pair.a) + ' ו' + nm(C.pair.b) : C.place === 'team' ? 'חדר הצוות' : 'פרטי'; }
+  function cleanAt(place, pair, again) { C = { place: place, pair: pair, sel: {}, mode: 'file', flt: {}, msgs: null, again: again || null }; delete DATA['clean|' + place]; goView('clean', { id: '|' + place, args: [place] }); }
+  function picked() { return Object.keys(C.sel).map(function (k) { return C.sel[k]; }); }
+  function sizeOf5(a) { return a.reduce(function (n, x) { return n + (x.z || 0); }, 0); }
+  function counts(a) { var o = {}; a.forEach(function (x) { o[x.c] = (o[x.c] || 0) + 1; }); return o; }
+  function box5(on) { return h('i', { cls: 'cb' + (on ? ' on' : '') }, on ? ico(G.ok) : null); }
+  /** The line at the bottom: what is chosen and one way on. It replaces the way back. */
+  function cbar() { BAR = [].slice.call(arguments).filter(Boolean); barOff(); document.body.append(h('div', { cls: 'cbar' + (BAR[0].className === 'ct' ? '' : ' col') }, BAR)); }
+  function barTop(a, b) { return h('div', { cls: 'ct', role: 'status' }, h('b', {}, a), b ? h('span', {}, b) : null); }
+
+  VIEWS.clean = function (r) {
+    var ps = picked(), n = counts(ps), rec = r.files.filter(function (x) { return x.s; }), rc = counts(rec), all = counts(r.files), sz = {}; all.msg = r.messages; r.files.forEach(function (x) { sz[x.c] = (sz[x.c] || 0) + x.z; });
+    if (C.again) { var ids = C.again; C.again = null; r.files.forEach(function (x) { if (ids[x.id]) C.sel[x.id] = x; }); if (picked().length) { C.list = true; setTimeout(function () { goView('cleango'); }, 0); } }
+    var out = [head('ניקוי', placeName())];
+    if (!ps.length) out.push(h('section', { cls: 'rec5' }, h('b', {}, 'ההמלצה שלי'), h('p', {}, rec.length ? andAlso(['img', 'rec'].filter(function (c) { return rc[c]; }).map(function (c) { return many(c, rc[c]); })) + ' מלפני יותר משבוע. אף אחד לא מחכה שם לתשובה, ואין שם לבבות או תגובות. המילים יישארו בחדר.' : 'אין כאן משהו ישן שכדאי לנקות עכשיו. אפשר לבחור לבד מהרשימה.'),
+      rec.length ? act('לבחור את המומלץ, ' + mb(sizeOf5(rec)), function () { rec.forEach(function (x) { C.sel[x.id] = x; }); draw(); }, 'pri') : null));
+    out.push(h('div', { cls: 'ls cats5' }, CATS5.map(function (c) {
+      var k = all[c] || 0; return h('button', { cls: 'lr cat5', 'data-c': c, disabled: k ? null : '', on: function () { goView('cleancat', { id: c }); if (c === 'msg' && !C.msgs) loadMsgs(); } }, h('span', { cls: 'cic' }, ico(CATN[c][2])), h('span', { cls: 'lt' }, h('b', {}, CATN[c][0]), h('small', {}, !k ? 'אין' : c === 'msg' ? (k === 1 ? 'הודעה כתובה אחת' : k + ' הודעות כתובות') : many(c, k) + ', ' + mb(sz[c])), n[c] ? h('em', {}, 'נבחרו ' + n[c]) : null), k ? ico(G.go) : null);
+    })));
+    if (r.more) out.push(h('p', { cls: 'note' }, 'יש כאן הרבה קבצים. מוצגים החדשים, ואחרי הניקוי יוצגו גם השאר.'));
+    if (ps.length) { out.push(h('p', { cls: 'note' }, 'אפשר להוסיף ולהוריד בכל אחת מהקבוצות.'), act('חזרה לשיחה', backView, 'quiet')); cbar(barTop('נבחרו ' + things(ps.length), sizeOf5(ps) ? mb(sizeOf5(ps)) : ''), act('להמשיך', function () { C.list = false; goView('cleango'); }, 'send')); }
+    return out;
+  };
+  BACK.clean = function () { if (C.pair) { goView('pair', C.pair); return; } switchRoom(S.room); };
+  BACK.cleanrun = BACK.clean; BACKT.cleanrun = 'חזרה לשיחה'; // finished: straight to the conversation
+
+  function catItems(c) {
+    var f = C.flt[c] || '', now = Date.now(), a = c === 'msg' ? (C.msgs && C.msgs.items) || [] : (DATA['clean|' + C.place] || { files: [] }).files.filter(function (x) { return x.c === c; });
+    return c === 'msg' ? a : a.filter(function (x) { return !f || now - Date.parse(x.ts) > (f === 'week' ? 7 : 30) * 864e5; });
+  }
+  function loadMsgs(more) {
+    var f = C.flt.msg || '', me = C, m = more ? C.msgs : (C.msgs = { items: [], next: '' }); m.busy = true; m.err = false; if (S.view === 'cleancat') draw();
+    ask2('CleanMsgs', [C.place, { filter: f, next: more ? m.next : '' }], function (r) { if (C !== me || C.msgs !== m) return; m.busy = false; r.items.forEach(function (x) { x.w = novaText(x.id, x.w); }); m.items = m.items.concat(r.items); m.next = r.next; if (!m.items.length && m.next) { loadMsgs(true); return; } if (S.view === 'cleancat') draw(); },
+      function (e) { if (e && e.message === 'denied') return denied(); m.busy = false; m.err = true; if (S.view === 'cleancat') draw(); });
+  }
+  function pickBar(c) { var a = picked().filter(function (x) { return x.c === c; }); BAR = null; barOff(); if (a.length) cbar(barTop('נבחרו ' + (a.length === 1 ? CATN[c][1] : a.length + ' ' + CATN[c][0]), c === 'msg' ? '' : mb(sizeOf5(a))), act('סיום', toClean, 'pri')); }
+  function toggle(x, b, c) { if (C.sel[x.id]) delete C.sel[x.id]; else C.sel[x.id] = x; var on = !!C.sel[x.id]; b.setAttribute('aria-pressed', on); b.parentNode.classList.toggle('on', on); b.querySelector('.cb').replaceWith(box5(on)); pickBar(c); }
+  function whyLine(x) { var k = x.f.replace(/[^mnwhtrx]/g, '').split('').sort(function (a, b) { return 'mwhtrnx'.indexOf(a) - 'mwhtrnx'.indexOf(b); })[0]; return k ? WHYNOT[k] : ''; }
+  var eye5 = null;
+  function thumb5(x) { // a picture is asked for only when its place is on the screen
+    var im = h('img', { alt: '' }), sp = h('span', { cls: 'th' }, im), room = C.pair ? 'pair' : C.place;
+    im.go = function () { loadMedia(room, x.id, 'image', 'thumb', function (e) { im.src = e.url; }, function () { sp.classList.add('no'); }); };
+    if (!eye5 && window.IntersectionObserver) eye5 = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { eye5.unobserve(e.target); e.target.go(); } }); }, { root: L, rootMargin: '300px 0px' });
+    if (eye5) eye5.observe(im); else im.go(); return sp;
+  }
+  function look5(x, b, c) {
+    var room = C.pair ? 'pair' : C.place, a = { kind: x.k, name: x.n || '', size: x.z, dur: x.d || 0 }; if (c === 'img') { openViewer(room, { id: x.id }, a); return; }
+    open('הודעה', h('div', { cls: 'gh' }, tok(x.a), nm(x.a) + ', ' + shortDay(x.ts)), c === 'rec' ? audioEl({ id: x.id, author: x.a, text: '', transcript: x.w }, a, room) : null, x.n ? h('p', { cls: 'pv5', dir: 'auto' }, x.n) : null, x.w ? h('p', { cls: 'pv5', dir: 'auto' }, x.w + (x.w.length >= 400 ? '…' : '')) : null,
+      c === 'vid' || c === 'file' ? act('לפתוח את הקובץ', function () { toast('פותח את הקובץ'); loadMedia(room, x.id, 'file', 'full', function (e) { hideToast(); var l = h('a', { href: e.url, download: x.n || 'file', rel: 'noopener' }); document.body.append(l); l.click(); l.remove(); }, function () { toast('הקובץ לא נטען'); }); }, '') : null,
+      act(C.sel[x.id] ? 'להוריד מהבחירה' : 'לבחור לניקוי', function () { close(); toggle(x, b, c); }, 'pri'), act('סגור', close, 'quiet'));
+  }
+  function item5(x, c) {
+    var on = !!C.sel[x.id], why = whyLine(x), b, more = h('button', { cls: 'see5', 'aria-label': c === 'img' ? 'להגדיל' : c === 'rec' ? 'לשמוע' : 'לפתוח', on: function () { look5(x, b, c); } }, ico(c === 'img' ? G.search : c === 'rec' ? '<path d="M8 5.500 18.500 12 8 18.500z"/>' : G.go));
+    var small = why || x.w || x.n || (c === 'img' ? 'בלי מילים' : '');
+    b = c === 'img' ? h('button', { cls: 'pc', 'aria-pressed': on, on: function () { toggle(x, b, c); } }, thumb5(x), box5(on), h('b', {}, nm(x.a)), h('i', {}, shortDay(x.ts)), h('small', { cls: why ? 'why' : '', dir: 'auto' }, small))
+      : h('button', { cls: 'r5', 'aria-pressed': on, on: function () { toggle(x, b, c); } }, box5(on), h('span', { cls: 'lt' }, h('b', {}, nm(x.a), h('i', {}, shortDay(x.ts))), h('small', { dir: 'auto' }, x.w || x.n || 'בלי מילים'), h('em', { cls: why ? 'why' : '' }, [c === 'msg' ? '' : mb(x.z), x.d ? '\u2066' + Math.floor(x.d / 60) + ':' + ('0' + Math.round(x.d % 60)).slice(-2) + '\u2069' : '', why].filter(Boolean).join(', '))));
+    return h('div', { cls: (c === 'img' ? 'c5' : 'l5') + (on ? ' on' : ''), 'data-id': x.id }, b, more);
+  }
+  VIEWS.cleancat = function () {
+    var c = ARG.id, a = catItems(c), f = C.flt[c] || '', m = C.msgs || {}, out = [h('div', { cls: 'pt' }, h('h1', {}, CATN[c][0]), h('button', { cls: 'flt' + (f ? ' on' : ''), on: function () {
+      open('מה להציג', h('h2', {}, 'מה להציג'), h('div', {}, ['', 'week', 'month'].concat(c === 'msg' ? 'tech' : []).map(function (k) { return h('button', { cls: 'act pk', 'aria-pressed': k === f, on: function () { C.flt[c] = k; close(); if (c === 'msg') loadMsgs(); else draw(); } }, FLT[k]); })), act('סגור', close, 'quiet'));
+    } }, ico('<path d="M4 7h16M7 12h10M10 17h4"/>'), h('span', {}, 'מציג '), h('b', {}, FLT[f])))];
+    if (a.length) out.push(h('div', { cls: 'two five' }, act('לבחור הכול', function () { a.forEach(function (x) { C.sel[x.id] = x; }); draw(); }), act('לנקות בחירה', function () { a.forEach(function (x) { delete C.sel[x.id]; }); draw(); })));
+    out.push(h('div', { cls: c === 'img' ? 'pg5' : 'rs5' }, a.map(function (x) { return item5(x, c); })));
+    if (c === 'msg' && m.busy) out.push(h('p', { cls: 'note mid', role: 'status' }, 'טוען'));
+    else if (c === 'msg' && m.err) out.push(act('לא נטען. לנסות שוב', function () { loadMsgs(!!m.items.length); }));
+    else if (c === 'msg' && m.next) out.push(act('להציג עוד ישנות', function () { loadMsgs(true); }));
+    else if (!a.length) out.push(h('div', { cls: 'empty slim' }, h('p', {}, 'אין כאן מה להציג.')));
+    pickBar(c); return out;
+  };
+
+  VIEWS.cleango = function () {
+    var a = picked(), n = counts(a), files = a.filter(function (x) { return x.c !== 'msg'; }), txt = n.msg || 0, whole = C.mode === 'all', F = files.length, w = {}, warn = [];
+    if (!a.length) { setTimeout(toClean, 0); return []; }
+    a.forEach(function (x) { x.f.split('').forEach(function (k) { w[k] = (w[k] || 0) + 1; }); });
+    [['m', 'שכתבת', 'שכתבת'], ['w', 'שמחכה לתשובה', 'שמחכות לתשובה'], ['h', 'עם לב', 'עם לב'], ['t', 'של משימה פתוחה', 'של משימות פתוחות'], ['n', 'מהיומיים האחרונים', 'מהיומיים האחרונים']].forEach(function (k) { if (w[k[0]]) warn.push(w[k[0]] === 1 ? 'אחת ' + k[1] : w[k[0]] + ' ' + k[2]); });
+    if (!whole && w.x) warn.push(w.x === 1 ? 'הקלטה אחת בלי תמליל' : w.x + ' הקלטות בלי תמליל');
+    var fw = andAlso(CATS5.filter(function (c) { return c !== 'msg' && n[c]; }).map(function (c) { return many(c, n[c]); })), lost = txt + (whole ? F : 0);
+    var out = [head('למחוק ' + (a.length === 1 ? 'פריט אחד?' : a.length + ' פריטים?'), (C.pair ? 'בשיחה של ' + placeName() : C.place === 'team' ? 'בחדר הצוות' : 'בפרטי') + (F ? ', ' + mb(sizeOf5(files)) : '')), h('div', { cls: 'cf' },
+      F ? [h('h2', {}, txt ? 'מה נמחק מהקבצים' : 'מה נמחק'), h('div', { role: 'radiogroup' }, [['file', 'רק הקובץ', 'המילים והתמלול נשארים בחדר'], ['all', 'כל ההודעה', 'גם המילים נמחקות לתמיד']].map(function (o) { return h('button', { cls: 'opt', role: 'radio', 'aria-checked': C.mode === o[0], on: function () { C.mode = o[0]; draw(); } }, h('i', { cls: 'rd' }), h('span', { cls: 'lt' }, h('b', {}, o[1]), h('small', {}, o[2]))); }))] : null,
+      h('h2', {}, 'מה קורה אחרי'), F ? h('div', { cls: 'af' }, ico(G.bin), h('p', {}, h('b', {}, fw), (F === 1 ? ' לסל של הדרייב.' : ' עוברים לסל של הדרייב.') + ' במשך 30 יום אפשר להוציא משם את הקבצים, אבל לחדר הם לא חוזרים. אחרי 30 יום המקום מתפנה.')) : null,
+      h('div', { cls: 'af' + (lost ? ' hard' : '') }, ico(G.msg), h('p', {}, lost ? [h('b', {}, lost === 1 ? 'הודעה אחת נמחקת לתמיד.' : lost + ' הודעות נמחקות לתמיד.'), ' אי אפשר להחזיר אותן.'] : [h('b', {}, 'שום הודעה לא נמחקת לתמיד.'), ' המילים נשארות בחדר, בלי הקובץ.'])),
+      warn.length ? h('div', { cls: 'af hard' }, ico(G.warn), h('p', {}, h('b', {}, 'שים לב, בחרת גם: '), andAlso(warn) + '.')) : null),
+      act(C.list ? 'להסתיר את הרשימה' : 'לראות את הרשימה המלאה', function () { C.list = !C.list; draw(); }, 'quiet')];
+    if (C.list) out.push(h('div', { cls: 'full5' }, a.sort(function (x, y) { return x.ts < y.ts ? 1 : -1; }).map(function (x) { return h('p', { 'data-id': x.id }, h('b', {}, CATN[x.c][1].split(' ')[0] + ' של ' + nm(x.a)), ' ' + shortDay(x.ts), h('span', { dir: 'auto' }, (x.w || x.n || 'בלי מילים').slice(0, 90))); })));
+    cbar(act('למחוק', startClean, 'send'), act('חזרה', backView, 'quiet')); return out;
+  };
+
+  function startClean() {
+    if (C.run && C.run.busy) return; // a second tap
+    var whole = C.mode === 'all', q = picked().map(function (x) { return { x: x, i: x.c === 'msg' || whole ? { id: x.id, h: x.h, f: x.f, all: true } : { id: x.id, h: x.h, f: x.f } }; });
+    q.sort(function (a, b) { return (a.x.c === 'msg') - (b.x.c === 'msg'); });
+    C.run = { q: q, n: q.length, done: [], failed: [], changed: [], busy: false, tries: 0 }; goView('cleanrun'); step5();
+  }
+  function step5() {
+    var R = C.run, me = C; if (R.busy) return; if (!R.q.length || R.stop) { end5(); return; } R.busy = true; R.err = false;
+    var b = R.q.slice(0, R.q[0].x.c === 'msg' ? 40 : 10); draw5();
+    ask2('CleanDelete', [C.place, b.map(function (y) { return y.i; })], function (r) {
+      if (C !== me) return; var is = {}; ['done', 'failed', 'changed'].forEach(function (k) { (r[k] || []).forEach(function (id) { is[id] = k; }); });
+      R.busy = false; R.tries = 0; R.q = R.q.filter(function (y) { var k = is[y.x.id]; if (k) { R[k].push(y); if (k === 'done') delete C.sel[y.x.id]; } return !k; }); step5();
+    }, function (e) {
+      if (C !== me) return; R.busy = false; if (e && e.message === 'denied') return denied();
+      if (e && e.message === 'busy' && R.tries++ < 6) { R.busy = true; setTimeout(function () { R.busy = false; step5(); }, 1500); return; }
+      R.err = true; R.maybe = b.length; end5(); // what this call did is not known here. The same call again is safe
+    });
+  }
+  function end5() {
+    var R = C.run, mine = 0; if (R.done.length) {
+      R.done.forEach(function (y) { if (y.x.a === S.me) mine = Math.max(mine, Date.parse(y.x.ts) || 0); }); if (mine && !C.pair) cleanMine(C.place, mine);
+      delete DATA['clean|' + C.place]; C.msgs = null; if (C.pair) delete DATA['pair' + C.pair.id];
+    } draw5(); if (S.lastOk && !C.pair) poll();
+  }
+  function draw5() { if (S.view === 'cleanrun') draw(); }
+  HOLD.push(function () { if (S.view !== 'cleanrun' || !C.run.busy) return false; C.run.stop = true; draw5(); return true; });
+  DATA.cleanrun = DATA.cleango = {}; CATS5.forEach(function (c) { DATA['cleancat' + c] = {}; }); // drawn from C, nothing to load
+  VIEWS.cleanrun = function () {
+    var R = C.run, d = R.done.length, f = R.done.filter(function (y) { return y.x.c !== 'msg'; }).map(function (y) { return y.x; }), out;
+    if (R.busy) { cbar(act(R.stop ? 'עוצר' : 'לעצור', function () { R.stop = true; draw5(); }, 'quiet')); return [h('div', { cls: 'empty slim', role: 'status' }, h('h2', {}, 'מוחק'), h('p', {}, d + ' מתוך ' + R.n), h('progress', { max: R.n, value: String(d) }))]; }
+    var bad = R.failed.length + R.changed.length + R.q.length; BAR = null; barOff();
+    out = [head(d === 0 ? R.err ? 'החיבור נפסק' : 'שום דבר לא נמחק' : d === 1 ? 'נמחק פריט אחד' : 'נמחקו ' + d + ' פריטים', bad ? 'מתוך ' + R.n + ' שבחרת' : f.length ? mb(sizeOf5(f)) + ' עברו לסל של הדרייב' : '')];
+    if (bad && f.length) out.push(h('p', { cls: 'note' }, mb(sizeOf5(f)) + ' עברו לסל של הדרייב.'));
+    if (R.q.length) out.push(sec5(R.err ? 'לא בטוח שנמחקו' : 'עצרת באמצע', R.err ? (R.maybe === 1 ? 'פריט אחד אולי כבר נמחק' : R.maybe + ' מהם אולי כבר נמחקו') + '. אפשר להמשיך, שום דבר לא יימחק פעמיים.' : 'אלה עוד לא נמחקו.', R.q, 'להמשיך', function () { R.stop = false; step5(); }));
+    if (R.failed.length) out.push(sec5('לא הצלחתי למחוק', 'הקבצים וההודעות האלה נשארו כמו שהיו.', R.failed, 'לנסות שוב', function () { R.q = R.failed.concat(R.q); R.failed = []; R.stop = false; step5(); }));
+    if (R.changed.length) out.push(sec5('השתנו בינתיים', 'מישהו ענה, הגיב או שינה אותן אחרי שהסתכלת, ולכן לא נגעתי בהן.', R.changed, 'להסתכל עליהן שוב', function () { var o = {}; R.changed.forEach(function (y) { o[y.x.id] = true; }); cleanAt(C.place, C.pair, o); }));
+    out.push(act('לנקות עוד', function () { cleanAt(C.place, C.pair); }, bad ? 'quiet' : 'pri')); return out;
+  };
+  function sec5(t, sub, l, b, f) { return h('section', { cls: 'rec5' }, h('b', {}, t + ', ' + l.length), h('p', {}, sub), h('div', { cls: 'full5' }, l.slice(0, 40).map(function (y) { return h('p', {}, h('b', {}, CATN[y.x.c][1].split(' ')[0] + ' של ' + nm(y.x.a)), ' ' + shortDay(y.x.ts), h('span', { dir: 'auto' }, (y.x.w || y.x.n || 'בלי מילים').slice(0, 90))); })), l.length > 40 ? h('p', {}, 'ועוד ' + (l.length - 40)) : null, act(b, f, 'pri')); }
+
+  /* ---------- what is happening now: only what each agent wrote about itself, with the time it was written ---------- */
+  function nowLate(x) { var n = Date.now(); return !x.done && (n - Date.parse(x.at) > 72e5 || !!x.due && n > Date.parse(x.due)); }
+  function nowClock(ts) { var k = dayKey(ts), n = Date.now(); return (k === dayKey(n) ? '' : k === dayKey(n - 864e5) ? 'אתמול ' : k === dayKey(n + 864e5) ? 'מחר ' : shortDay(ts) + ' ') + (/^\d\d?:/.test(fmtTime(ts)) ? fmtTime(ts) : ''); }
+  function nowAgo(ts) { var m = Math.max(0, Math.round((Date.now() - Date.parse(ts)) / 6e4)); return m < 1 ? 'עודכן עכשיו' : m === 1 ? 'עודכן לפני דקה' : m < 60 ? 'עודכן לפני ' + m + ' דקות' : 'עודכן ב' + nowClock(ts); }
+  /** One line under the head: the last one who is at work. A question that waits for him takes its place. */
+  function paintNow() {
+    var l = S.now || [], x = l.filter(function (y) { return !y.done && !nowLate(y); })[0] || l.filter(function (y) { return !y.done; })[0] || l[0], b = $('nowl');
+    var on = !!x && !S.view && !S.noAccess && $('strip').hidden, h0 = L.scrollHeight, was = document.body.classList.contains('has-now');
+    if (!b) { if (!on) return; b = h('button', { id: 'nowl', on: nowSheet }); $('strip').after(b); }
+    b.hidden = !on; if (on !== was) { document.body.classList.toggle('has-now', on); if (L.scrollTop > 0) L.scrollTop += L.scrollHeight - h0; } if (!on) return;
+    var late = nowLate(x), t = x.done ? ['הסתיים', x.text] : late ? ['לא עודכן מאז ' + nowClock(x.at), x.text] : ['עכשיו', x.text + (x.due ? ', עד ' + nowClock(x.due) : '')], k = JSON.stringify([x.agent, t]);
+    if (b.dataset.k === k) return; b.dataset.k = k; b.className = late ? 'late' : ''; b.setAttribute('aria-label', 'מה קורה עכשיו. ' + nm(x.agent) + ', ' + t.join(' ')); b.replaceChildren(tok(x.agent), h('span', {}, h('b', {}, t[0]), ' ' + t[1]), ico(G.go));
+  }
+  function nowSheet() {
+    open('מה קורה עכשיו', h('h2', {}, 'מה קורה עכשיו'), h('div', { cls: 'nws' }, (S.now || []).map(function (x) {
+      var late = nowLate(x), due = x.due ? (Date.parse(x.due) < Date.now() ? 'היה אמור להיות מוכן עד ' : 'מוכן עד ') + nowClock(x.due) : 'בלי שעת סיום';
+      return h('div', { cls: 'nw' + (late ? ' late' : ''), 'data-who': x.agent }, tok(x.agent), h('div', { cls: 'lt' }, h('b', { dir: 'auto' }, x.text), h('small', {}, nm(x.agent) + ', ' + (x.done ? 'הסתיים ב' + nowClock(x.at) : due + (late ? '' : ', ' + nowAgo(x.at)))), late ? h('em', {}, 'לא עודכן מאז ' + nowClock(x.at)) : null));
+    })), h('p', { cls: 'note' }, 'מוצג כאן רק מה שכל אחד כתב על עצמו.'), act('סגור', close, 'quiet'));
+  }
+
+  /* ---------- a question he has looked at leaves the notice. Kept here and on the server, so the phone and the PC agree. The question itself stays open for the agents ---------- */
+  var VQ = null, VQT = 0, VQS = {}, VQOFF = false, VQSEND = 0, HERE = Date.now(), VQMS = 600; // id -> [when, sent]; since when each one is on the screen
+  function vqAll() {
+    if (VQ) return VQ; VQ = {};
+    try { var o = JSON.parse(store('viewedQ') || '{}'), from = Date.now() - 4 * 864e5; Object.keys(o).forEach(function (k) { if (Array.isArray(o[k]) && o[k][0] > from) VQ[k] = o[k]; }); } catch (_) {}
+    return VQ;
+  }
+  function vqSeen(id) { return !!vqAll()[id]; }
+  function vqKeep() { store('viewedQ', JSON.stringify(VQ)); }
+  /** What the server knows, also from the other device. What it does not know yet is sent again. */
+  function vqTake(l) {
+    if (!Array.isArray(l)) return; var a = vqAll(), n = 0; l.forEach(function (i) { if (!a[i] || !a[i][1]) { a[i] = [Date.now(), 1]; n++; } });
+    if (n) { vqKeep(); chrome(); } vqSend();
+  }
+  function vqSend() {
+    var a = vqAll(), ids = Object.keys(a).filter(function (i) { return !a[i][1]; }).slice(0, 20); if (!ids.length || VQOFF || S.noAccess || Date.now() - VQSEND < 3000) return; VQSEND = Date.now();
+    RUN().withSuccessHandler(function () { ids.forEach(function (i) { if (a[i]) a[i][1] = 1; }); vqKeep(); VQSEND = 0; vqSend(); })
+      .withFailureHandler(function (e) { if (e && e.message === 'bad_request') VQOFF = true; }).uiViewed(ids); // a server from before this: only this device remembers
+  }
+  function vqDone(id) {
+    var w = waiting(S.room), i = w.map(function (m) { return m.id; }).indexOf(id); if (i < 0) return;
+    if (i < S.wi) S.wi--; delete VQS[id]; vqAll()[id] = [Date.now(), 0]; vqKeep(); chrome(); vqSend();
+  }
+  /** Really on the screen: more than half of it, or half of the open space for a long one, not under the head, the notice, the composer or the keyboard. */
+  function vqOn(id, top, end) {
+    var a = BOX.querySelector('article[data-id="' + id + '"]'); if (!a) return false;
+    var r = a.getBoundingClientRect(), see = Math.min(r.bottom, end) - Math.max(r.top, top); return r.height > 0 && see >= Math.min(r.height * .6, (end - top) / 2);
+  }
+  function vqLook() {
+    VQT = 0; var w = S.view || S.noAccess || document.hidden || sh.open || $('viewer').open || Date.now() - HERE > 6e4 ? [] : waiting(S.room), now = Date.now(), was = VQS, any = false; VQS = {}; if (!w.length) return;
+    var v = window.visualViewport, s = $('strip'), top = Math.max(L.getBoundingClientRect().top, $('head').getBoundingClientRect().bottom, s.hidden ? 0 : s.getBoundingClientRect().bottom);
+    var end = Math.min(L.getBoundingClientRect().bottom, $('foot').hidden ? 1e9 : $('foot').getBoundingClientRect().top, v ? v.offsetTop + v.height : 1e9), done = [];
+    w.forEach(function (m) { if (!vqOn(m.id, top, end)) return; any = true; VQS[m.id] = was[m.id] || now; if (now - VQS[m.id] >= VQMS) done.push(m.id); });
+    done.forEach(vqDone); if (any) vqArm();
+  }
+  function vqArm() { if (!VQT && !S.view && !document.hidden) VQT = setTimeout(vqLook, 150); }
+  L.addEventListener('scroll', vqArm, { passive: true });
+  // a page that is only left open somewhere is not him looking: a sign of him in the last minute is needed
+  ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'focus'].forEach(function (n) { window.addEventListener(n, function () { HERE = Date.now(); vqArm(); }, { passive: true, capture: true }); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) VQS = {}; else { HERE = Date.now(); vqArm(); } });
+  sh.addEventListener('close', vqArm); $('viewer').addEventListener('close', vqArm);
+
+  /* ---------- נובה: the name that is shown. The stored name stays, so old messages, signatures and an older server all fit ---------- */
+  function nm(n) { return n === 'הפנומן' ? 'נובה' : n; }
+  function allShe(l) { return l.length > 0 && l.every(function (n) { return SHE[n]; }); }
+  /** The lines the room writes by itself, by their id. Every other text stays as it was written. */
+  function novaText(id, t) {
+    if (typeof t !== 'string') return t; if (/^voice-ask-/.test(id)) return t.replace(/(הקלטה של )הפנומן(?= )/g, '$1נובה').replace(/(בשיחה של (?:[^,"\n]*? ו)?)הפנומן(?=,| ו)/g, '$1נובה'); if (!/^auto-/.test(id)) return t;
+    return t.replace('הפנומן. הוא קיבל צלצול', 'נובה. היא קיבלה צלצול').replace('במדידות התשובה שלו', 'במדידות התשובה שלה').replace('ולפעמים הריצה שלו', 'ולפעמים הריצה שלה').replace('והפנומן עדיין לא ענה.', 'ונובה עדיין לא ענתה.').replace(/הפנומן/g, 'נובה');
+  }
+  function novaAuto(m) { if (m && m.text) m.text = novaText(m.id, m.text); return m; }
+  function novaQuotes(pv) { Object.keys(pv || {}).forEach(function (id) { if (pv[id] && pv[id].text) pv[id].text = novaText(id, pv[id].text); }); return pv; }
+  function novaHit(x) { var p = novaText(x.id, x.line.a + '\u0001' + x.line.m + '\u0001' + x.line.z).split('\u0001'); if (p.length === 3) x.line = { a: p[0], m: p[1], z: p[2] }; return x; }
 
   /* ringing: a tap on the notification opens the right place (ring.js sends this event) */
   window.addEventListener('ring-open', function (e) {
