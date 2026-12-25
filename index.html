@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-ivxMJCfFnCsf8FzZz1sljT6dZ15Ag8I9QnX9BTV1o8E=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-EuDMmFpSz8FwwUFb8BV4jz/wnHbSXUAY0uRk9xp57Uk=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-VIHGSOZOD7daabPlA/ux/JZv7afTiWjlP7wA3isHM1s='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-ivxMJCfFnCsf8FzZz1sljT6dZ15Ag8I9QnX9BTV1o8E=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-5GGLg4NnmB2b9hCFTK1kzIoPPvqORhk9s5yx476UsZw=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-46r4Tn2W2vY7Qwv+r2wLw4dwn9BIHIXfiD3e3w5yCyc='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -358,7 +358,9 @@ main.sw > * { animation: none; } main.sw #msgs { animation: sw 260ms var(--out);
 #net { position: absolute; z-index: 5; inset-inline: 12px; top: calc(var(--head-h) + var(--safe-t) + 8px); padding: 12px 18px; border-radius: 16px; background: var(--card); color: var(--ink); font-size: calc(17px * var(--k)); line-height: 1.3; box-shadow: var(--lift-2); pointer-events: none; } #net:empty { display: none; } body.has-strip #net { top: calc(var(--head-h) + var(--safe-t) + 74px); }
 .tlink { position: relative; z-index: 2; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .text + .transcript { margin-top: 8px; } .att-name { font: 600 calc(17px * var(--k))/1.3 var(--display); margin-bottom: 6px; } .vplayer .tok { width: 32px; height: 32px; margin-inline-end: -4px; }
-.pic.loading, .fl.busy, .pl.loading { opacity: .55; } .pic.failed::after { content: "הקשה לטעינה חוזרת"; position: absolute; inset: 0; display: grid; place-items: center; color: #F5F1EA; font: 600 calc(18px * var(--k))/1 var(--display); } .pic.failed img, .pic.loading img, .pic img:not([src]) { visibility: hidden; }
+.pic.loading, .fl.busy, .pl.loading { opacity: .55; }
+.fbox { display: block; position: relative; z-index: 1; } .fbox .fl { overflow: hidden; } .fbar { position: absolute; inset-inline-start: 0; bottom: 0; height: 5px; background: var(--coral, #FF6A3D); transition: width .3s; } .fbar[hidden], .fgos[hidden], .fgo[hidden] { display: none; }
+.fgos { display: flex; gap: 8px; margin: 4px 0 8px; } .fgo { flex: 1; min-height: 52px; padding: 0 12px; border-radius: 14px; background: #FF6A3D; color: #14100D; font: 600 calc(18px * var(--k))/1.1 var(--display); } .fgo.two2 { background: rgb(127 140 170 / .22); color: inherit; } .pic.failed::after { content: "הקשה לטעינה חוזרת"; position: absolute; inset: 0; display: grid; place-items: center; color: #F5F1EA; font: 600 calc(18px * var(--k))/1 var(--display); } .pic.failed img, .pic.loading img, .pic img:not([src]) { visibility: hidden; }
 .mt { flex-wrap: wrap; justify-content: flex-end; } .to { font-weight: 600; } .ask.warn { color: var(--danger); }
 .rx { position: relative; z-index: 1; } .rx::after { content: ""; position: absolute; inset: -6px -3px -10px; } .rx-e { display: grid; place-items: center; }
 #down .badge { position: absolute; top: -6px; inset-inline-start: -4px; }
@@ -1316,9 +1318,20 @@ var Tri3D = (function () {
   function blobType(mime, kind) {
     if (kind === 'image' && IMAGE_MIMES.indexOf(mime) >= 0) return mime;
     if ((kind === 'voice' || kind === 'audio') && /^audio\//.test(mime)) return mime;
+    if (/^video\/(mp4|webm|quicktime)$/.test(mime)) return mime;
     return 'application/octet-stream'; // never let a file render as a page
   }
   function b64ToBytes(b64) { var bin = atob(b64), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+
+  var PROG = {}; // what is arriving now: key -> {got, size}
+  function saveNow(e, name) { var a = h('a', { href: e.url, download: name || 'file', rel: 'noopener' }); document.body.append(a); a.click(); a.remove(); }
+  /** A browser saves a file only close to a tap. When the file took longer than that, the person taps once more, on a clear button. */
+  var tapT = 0, SAVED = {}; document.addEventListener('click', function () { tapT = Date.now(); }, true);
+  function tapLives() { var u = navigator.userActivation; return !!(u && u.isActive) && Date.now() - tapT < 3000; }
+  function shareFile(e, name) { try { var f = new File([e.blob], name || 'file', { type: e.mime }); return navigator.canShare && navigator.canShare({ files: [f] }) ? f : null; } catch (_) { return null; } }
+  function getFile(room, id, name, size) {
+    var x = fileEl({ id: id }, { kind: 'file', name: name || 'קובץ', size: size || 0 }, room); hideToast(); open('הורדת קובץ', x, act('סגור', close, 'quiet')); x.querySelector('.att-file').click();
+  }
 
   /** Downloads a message's file through the script (chunked, base64) into a blob URL. */
   function loadMedia(room, id, kind, mode, cb, fail) {
@@ -1326,27 +1339,42 @@ var Tri3D = (function () {
     var k = mkey(room, id, mode);
     if (S.loading[k]) { S.loading[k].push([cb, fail]); return; }
     S.loading[k] = [[cb, fail]]; delete S.failed[k];
-    var parts = [];
+    var parts = [], over = false;
     function done(entry, err) {
+      if (over) return; over = true; delete PROG[k];
       var cbs = S.loading[k] || []; delete S.loading[k]; if (err) S.failed[k] = true;
       cbs.forEach(function (p) { try { if (err) { if (p[1]) p[1](); } else p[0](entry); } catch (_) {} });
     }
-    (function step(off) {
+    var got = 0, wait = [], size = 0, chunk = 0, t0 = Date.now(), end = 0;
+    function finish(r) {
+      var type = r.thumb ? 'image/png' : blobType(r.mime, kind), blob = new Blob(parts, { type: type });
+      if (!r.thumb && blob.size !== r.size) { done(null, true); return; }
+      var entry = { url: URL.createObjectURL(blob), blob: blob, mime: type, name: r.name, thumb: !!r.thumb };
+      S.media[k] = entry; if (!r.thumb) S.media[mkey(room, id, 'full')] = entry;
+      done(entry, false);
+    }
+    function ask(i, again) { // one piece. A piece that did not come is asked for once more
       RUN()
         .withSuccessHandler(function (r) {
-          if (!r || typeof r.b64 !== 'string') { done(null, true); return; }
-          parts.push(b64ToBytes(r.b64));
-          if (!r.thumb && r.next !== null && r.next !== undefined) { step(r.next); return; }
-          var type = r.thumb ? 'image/png' : blobType(r.mime, kind);
-          var entry = { url: URL.createObjectURL(new Blob(parts, { type: type })), mime: type, name: r.name, thumb: !!r.thumb };
-          S.media[k] = entry; if (!r.thumb) S.media[mkey(room, id, 'full')] = entry;
-          done(entry, false);
+          if (over) return;
+          var b = r && typeof r.b64 === 'string' ? b64ToBytes(r.b64) : null;
+          if (!b || (i && (r.size !== size || r.offset !== i * chunk || b.length !== Math.min(chunk, size - i * chunk)))) { if (!again) ask(i, true); else done(null, true); return; }
+          parts[i] = b; got += b.length; if (!i) end = Date.now() + Math.ceil((Math.ceil(r.size / (r.next || r.size)) - 1) / 4) * (Date.now() - t0); PROG[k] = { got: got, size: r.size, end: end }; if (S.onProg) S.onProg(k);
+          if (!i && !r.thumb && r.next !== null && r.next !== undefined) {
+            size = r.size; chunk = r.next; for (var j = 1; j * chunk < size; j++) wait.push(j);
+            for (var n = 0; n < 4 && wait.length; n++) ask(wait.shift());
+            return;
+          }
+          if (i && wait.length) { ask(wait.shift()); return; }
+          if (!i || got === size) finish(r);
         })
-        .withFailureHandler(function () { done(null, true); })
-        .uiMedia(room, id, off, mode);
-    })(0);
+        .withFailureHandler(function () { if (over) return; if (!again) ask(i, true); else done(null, true); })
+        .uiMedia(room, id, i * chunk, mode);
+    }
+    ask(0);
   }
 
+  S.onProg = function (k) { document.querySelectorAll('.fbox').forEach(function (x) { if (x.dataset.fk === k && x.paint) x.paint(); }); };
   function attEl(m, att) {
     if (att.gone && att.kind !== 'voice' && att.kind !== 'audio') return goneEl(m, att);
     var room = S.room;
@@ -1358,15 +1386,26 @@ var Tri3D = (function () {
   /** A file is only ever saved to the device, never opened here: blobType gives it a type that no browser shows as a page. */
   function fileEl(m, att, room) {
     if (att.gone) return goneEl(m, att);
-    var b = h('button', { cls: 'fl att-file' }, ico(X.file), h('span', { cls: 'fi' }, h('b', { cls: 'fn', dir: 'auto' }, att.name || 'קובץ'), h('small', { cls: 'fs' }, '\u2066' + fmtSize(att.size) + '\u2069')));
-    b.addEventListener('click', function () {
-      b.classList.add('busy');
-      loadMedia(room, m.id, att.kind, 'full', function (e) {
-        b.classList.remove('busy');
-        var a = h('a', { href: e.url, download: att.name || 'file', rel: 'noopener' }); document.body.append(a); a.click(); a.remove();
-      }, function () { b.classList.remove('busy'); setNet('הקובץ לא נטען, אפשר לנסות שוב'); });
-    });
-    return b;
+    var k = mkey(room, m.id, 'full'), line = h('small', { cls: 'fs', role: 'status' }), bar = h('i', { cls: 'fbar', hidden: true }), bad = false, name = att.name || 'קובץ';
+    var b = h('button', { cls: 'fl att-file' }, ico(X.file), h('span', { cls: 'fi' }, h('b', { cls: 'fn', dir: 'auto' }, name), line), bar);
+    var keepB = h('button', { cls: 'fgo', on: function () { var e = haveMedia(room, m.id, 'full'); if (e) { saveNow(e, name); SAVED[k] = true; paint(); } } }, 'שמירה למכשיר');
+    var give = h('button', { cls: 'fgo two2', on: function () { var e = haveMedia(room, m.id, 'full'), f = e && shareFile(e, name); if (f) navigator.share({ files: [f] }).catch(function () {}); } }, 'שיתוף');
+    var row = h('span', { cls: 'fgos', hidden: true }, keepB, give), box = h('span', { cls: 'fbox' }, b, row);
+    function left(p) { var s = Math.round((p.end - Date.now()) / 1000); return s > 1 ? 'עוד כ-' + s + ' שניות' : 'עוד רגע'; }
+    function paint() {
+      var e = haveMedia(room, m.id, 'full'), on = !!S.loading[k], p = PROG[k], pc = p && p.size ? Math.min(99, Math.floor(p.got * 100 / p.size)) : 0;
+      line.textContent = on ? (pc ? 'מוריד, \u2066' + pc + '%\u2069 מתוך \u2066' + fmtSize(att.size) + '\u2069, ' + left(p) : 'מתחיל להוריד, \u2066' + fmtSize(att.size) + '\u2069') : e ? (SAVED[k] ? 'נשלח להורדות של המכשיר' : 'הקובץ מוכן לשמירה') : bad ? 'ההורדה נעצרה. הקשה לניסיון נוסף' : '\u2066' + fmtSize(att.size) + '\u2069, הקשה להורדה';
+      bar.hidden = !on; bar.style.width = Math.max(4, pc) + '%'; b.classList.toggle('going', on); row.hidden = !e || on; give.hidden = !(e && e.blob && shareFile(e, name));
+    }
+    function go() {
+      var e = haveMedia(room, m.id, 'full'); if (e) { saveNow(e, name); SAVED[k] = true; paint(); return; }
+      if (S.loading[k]) return;
+      bad = false; loadMedia(room, m.id, att.kind, 'full', function (x) { if (tapLives()) { saveNow(x, name); SAVED[k] = true; } paint(); }, function () { bad = true; paint(); }); paint();
+      var tick = setInterval(function () { if (S.loading[k]) S.onProg(k); else clearInterval(tick); }, 1000);
+    }
+    b.addEventListener('click', go); box.paint = paint; box.dataset.fk = k; paint();
+    if (S.loading[k]) S.loading[k].push([paint, function () { bad = true; paint(); }]); // drawn again in the middle of a download
+    return box;
   }
   var picEye = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.target.near) { picEye.unobserve(e.target); e.target.near(); e.target.near = null; } }); }, { root: L, rootMargin: '900px 0px' }) : null;
   function imageEl(m, att, room) {
@@ -2093,7 +2132,7 @@ var Tri3D = (function () {
   };
   function openItem(x) {
     if (x.kind === 'image') { openViewer('library', { id: x.id }, { kind: 'image', name: x.name }); return; }
-    toast('פותח את הקובץ'); loadMedia('library', x.id, 'file', 'full', function (e) { hideToast(); var a = h('a', { href: e.url, download: x.name, rel: 'noopener' }); document.body.append(a); a.click(); a.remove(); }, function () { toast('הקובץ לא נטען'); });
+    getFile('library', x.id, x.name, x.size);
   }
   function whenShort(ts) { var k = dayKey(ts); return k === dayKey(Date.now()) ? fmtTime(ts) : k === dayKey(Date.now() - 864e5) ? 'אתמול' : new Date(ts).toLocaleDateString('he-IL', { weekday: 'long', timeZone: TZ }); }
 
@@ -2382,7 +2421,7 @@ var Tri3D = (function () {
   function look5(x, b, c) {
     var room = C.pair ? 'pair' : C.place, a = { kind: x.k, name: x.n || '', size: x.z, dur: x.d || 0 }; if (c === 'img') { openViewer(room, { id: x.id }, a); return; }
     open('הודעה', h('div', { cls: 'gh' }, tok(x.a), nm(x.a) + ', ' + shortDay(x.ts)), c === 'rec' ? audioEl({ id: x.id, author: x.a, text: '', transcript: x.w }, a, room) : null, x.n ? h('p', { cls: 'pv5', dir: 'auto' }, x.n) : null, x.w ? h('p', { cls: 'pv5', dir: 'auto' }, x.w + (x.w.length >= 400 ? '…' : '')) : null,
-      c === 'vid' || c === 'file' ? act('לפתוח את הקובץ', function () { toast('פותח את הקובץ'); loadMedia(room, x.id, 'file', 'full', function (e) { hideToast(); var l = h('a', { href: e.url, download: x.n || 'file', rel: 'noopener' }); document.body.append(l); l.click(); l.remove(); }, function () { toast('הקובץ לא נטען'); }); }, '') : null,
+      c === 'vid' || c === 'file' ? act('לפתוח את הקובץ', function () { getFile(room, x.id, x.n || 'file', x.z); }, '') : null,
       act(C.sel[x.id] ? 'להוריד מהבחירה' : 'לבחור לניקוי', function () { close(); toggle(x, b, c); }, 'pri'), act('סגור', close, 'quiet'));
   }
   function item5(x, c) {
