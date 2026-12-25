@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-ivxMJCfFnCsf8FzZz1sljT6dZ15Ag8I9QnX9BTV1o8E=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-5GGLg4NnmB2b9hCFTK1kzIoPPvqORhk9s5yx476UsZw=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-46r4Tn2W2vY7Qwv+r2wLw4dwn9BIHIXfiD3e3w5yCyc='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-MFGVlEpBggOSOkQJTXaYCqY9PlU32cQXvp6l8HeKqyQ=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-Hw0Avgad2Z5yAHDIwokPDJnXsC4C365Q6/RT4Kkdqn4=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-utXHvY6mGYNsKd+Vb66DEi4ZjArididWoxQNtiy5iLE='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -472,6 +472,12 @@ body:has(.cbar) #back { display: none; }
 .hit { align-items: flex-start; padding-block: 16px; width: 100%; } .hw { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; } .hit .hw b { display: block; } .hw i { font: 400 calc(16px * var(--k))/1.4 var(--body); color: var(--ink-2); flex: none; } .hit .lt small { display: block; -webkit-line-clamp: none; white-space: normal; font-size: calc(19px * var(--k)); line-height: 1.4; color: var(--ink); margin: 2px 0; overflow-wrap: anywhere; } .hit mark { background: var(--accent-soft); color: #101E39; border-radius: 5px; } .hit em { display: block; font: 500 calc(16px * var(--k))/1.4 var(--display); color: var(--ink-2); }
 .rec5 { padding: 18px 20px 20px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); margin-bottom: 8px; } .rec5 > b { font: 600 calc(22px * var(--k))/1.2 var(--display); } .rec5 p { margin: 6px 0 10px; font-size: calc(19px * var(--k)); line-height: 1.45; } .rec5 .act { height: auto; }
 .cic { width: 48px; height: 48px; border-radius: 16px; background: var(--card); display: grid; place-items: center; flex: none; } .cic .i { width: 26px; height: 26px; }
+.mc { display: block; position: relative; z-index: 2; } .mct { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; text-align: start; color: inherit; text-decoration: none; } .mct:active { opacity: .75; } .mct > .i { color: var(--ink-2); } .mct .lt b { overflow-wrap: anywhere; } .mct .lt small { white-space: normal; }
+.mci { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--paper-2); } .mci .i { width: 28px; height: 28px; stroke-width: 1.8; }
+.mcs { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font: 500 calc(17px * var(--k))/1.3 var(--display); color: var(--ink-2); } .mcs .i { flex: none; width: 24px; height: 24px; stroke-width: 3; } .mcs.ok { color: var(--phen); } .mcs.ask4 { color: var(--accent-text); } .mcs.ask4 .big3 { color: inherit; }
+.mcb { display: flex; gap: 8px; margin-top: 10px; } .mcb .act { flex: 1; margin: 0; min-height: 56px; } .mcb .act.send { flex: 1.6; min-height: 60px; } .big4 { padding: 14px 16px 16px; margin-bottom: 12px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); } .mcw { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: calc(17px * var(--k)); color: var(--ink-2); } .mcw .tok { width: 28px; height: 28px; }
+.b.msg:has(> .mc) { width: 94%; max-width: none; } .b .mc { padding: 4px 0 6px; } .b .mc .act { background: var(--paper-2); } .b .mc .act.send { background: var(--accent); } .old4 { opacity: .8; } .mcf { display: flex; align-items: center; gap: 8px; margin-top: 4px; } .mcf .mcs { flex: 1; min-width: 0; margin: 0; } .mcf .act { flex: none; width: auto; margin: 0; min-height: 48px; padding: 4px 18px; font-size: calc(17px * var(--k)); } .small4 { padding-block: 10px 12px; } .small4 .mct { min-height: 52px; } .small4 .mci { width: 44px; height: 44px; }
+.mcn { margin-top: 16px; } .mcm { margin: 16px 0 8px; } .mcm:empty { display: none; } .mcc h2, .mch h2 { margin: 20px 0 6px; font-size: calc(19px * var(--k)); } .mcc .it { margin: 0; } .mch p { margin: 4px 0; font-size: calc(17px * var(--k)); color: var(--ink-2); } .mch b { color: var(--ink); } a.act { text-decoration: none; }
 .cat5 { min-height: 84px; width: 100%; } .cat5[disabled] { opacity: .5; } .cat5 em { display: block; font: 600 calc(16px * var(--k))/1.4 var(--display); color: var(--accent-text); } .cat5 small { white-space: normal; }
 .pt { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 2px; } .pt h1 { margin: 0; font: 600 calc(30px * var(--kh))/1.15 var(--display); } .pt .flt { margin: 0; } #msgs > .two.five { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; } #msgs > .two.five .act { background: var(--card); min-height: 56px; font-size: calc(18px * var(--k)); }
 .pg5 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; } .c5 { position: relative; min-width: 0; } .pc { position: relative; display: block; width: 100%; text-align: start; } .pc .th { display: block; aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; margin-bottom: 8px; background: var(--card); } .th img { width: 100%; height: 100%; object-fit: cover; display: block; } .th img:not([src]) { visibility: hidden; } .c5.on .th { box-shadow: 0 0 0 4px var(--accent); } .pc b { display: block; font: 600 calc(18px * var(--k))/1.3 var(--display); padding: 0 4px; } .pc i:not(.cb) { display: block; font: 400 calc(16px * var(--k))/1.3 var(--body); color: var(--ink-2); padding: 0 4px; } .pc small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(16px * var(--k)); color: var(--ink-2); padding: 0 4px; line-height: 1.3; }
@@ -531,7 +537,7 @@ body:has(.cbar) #back { display: none; }
       withSuccessHandler: function (f) { return runner(f, fail); },
       withFailureHandler: function (f) { return runner(ok, f); }
     };
-    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker"].forEach(function (fn) {
+    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker", "kCards", "kCardDecide"].forEach(function (fn) {
       o[fn] = function () {
         var args = Array.prototype.slice.call(arguments);
         var stop = window.AbortController ? new AbortController() : null, big = fn === 'kMedia' || JSON.stringify(args).length > 200000, tm = setTimeout(function () { if (stop) stop.abort(); }, big ? 180000 : 40000);
@@ -753,7 +759,7 @@ var Tri3D = (function () {
     var r = google.script.run, o = {};
     o.withSuccessHandler = function (f) { r = r.withSuccessHandler(f); return o; };
     o.withFailureHandler = function (f) { r = r.withFailureHandler(f); return o; };
-    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker"].forEach(function (n) {
+    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker", "Cards", "CardDecide"].forEach(function (n) {
       o['ui' + n] = function () {
         var a = Array.prototype.slice.call(arguments);
         return MODE === 'owner' ? r['ui' + n].apply(r, a) : r['k' + n].apply(r, [KEY].concat(a));
@@ -963,14 +969,15 @@ var Tri3D = (function () {
     }
     if (att) b.append(attEl(m, att));
     var own = typed(m), words = own ? pt.text : '', said = own || !pt.sum ? m.transcript || (own ? '' : m.text) : pt.text; // the card replaces the closing words, never the rest
-    if (words) b.append(h('p', { cls: 'text' + (onlyEmoji(words) ? ' jumbo' : ''), dir: 'auto' }, linkify(words)));
+    var mc = !p && cardOf(m); if (mc) b.append(cardChat(mc)); // a card says it all, and is always the newest
+    else if (words) b.append(h('p', { cls: 'text' + (onlyEmoji(words) ? ' jumbo' : ''), dir: 'auto' }, linkify(words)));
     if (m.voice === 'wanted' && Date.now() - Date.parse(m.ts) < 864e5) b.append(voiceLine(m)); // after a day nobody makes it any more
     if (audio && said) b.append(h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(said)));
     var only = pt.sum && !pt.text && !att && !m.replyTo; if (only) { b.classList.add('bare'); b.append(sumCard(pt.sum)); }
     var direct = S.room === 'team' && m.to && m.to[0] !== 'all' ? h('span', { cls: 'to' }, m.to.map(toName).join(', ')) : null;
     b.append(h('button', { cls: 'mt', 'aria-label': 'תגובה, השבה ופרטים, ' + nm(m.author) + ' ' + fmtTime(m.ts), on: function () { if (p) { if (p.failed) trySend(p); } else actions(m.id); } },
       me ? h('span', { cls: 'st' + (p && p.failed ? ' bad' : '') }, mark(m, p), statusText(m, p)) : null, direct, h('span', { cls: 'time' }, fmtTime(m.ts)), p ? null : ico(X.dots)));
-    if (!p && !me && own && speech.voice && speakable(m.text)) b.append(sayBtn(m));
+    if (!p && !me && own && !mc && speech.voice && speakable(m.text)) b.append(sayBtn(m));
     if (p && p.failed) b.append(p.net ? h('p', { cls: 'later' }, LATER) : '', h('button', { cls: 'ask warn', on: function () { trySend(p); } }, 'לנסות לשלוח שוב'));
     var rx = reactionsEl(m); if (rx) b.append(rx);
     if (!p) bindPress(b, m.id);
@@ -992,7 +999,7 @@ var Tri3D = (function () {
   var NODES = { team: {}, private: {} }; // id -> {sig, nodes}: an unchanged message keeps its DOM, so pictures never flicker
   function nodesFor(m, p) {
     var pv = m.replyTo ? S.previews[S.room][m.replyTo] || (p && p.pv) : null;
-    var sig = JSON.stringify([m, pv, p ? [p.failed, p.sent, p.net] : 0, speech.voice ? 1 : 0, m.voice === 'wanted' && voiceLate(m)]), c = NODES[S.room][m.id];
+    var sig = JSON.stringify([m, pv, p ? [p.failed, p.sent, p.net] : 0, speech.voice ? 1 : 0, m.voice === 'wanted' && voiceLate(m), p ? 0 : cardSig(m)]), c = NODES[S.room][m.id];
     if (!c || c.sig !== sig || S.pop.indexOf(m.id) === 0) c = NODES[S.room][m.id] = { sig: sig, nodes: msgEl(m, p) };
     return c.nodes;
   }
@@ -2251,10 +2258,12 @@ var Tri3D = (function () {
       }, ''), act('סגור', close, 'quiet'));
   }
   function places() {
+    var cw = ((DATA.cards && DATA.cards.cards) || []).filter(cardWaits).length;
     open('עוד מקומות', toolBar(), h('div', { cls: 'ls' },
       FLAGS.library ? lrow(ico('<path d="M5 4h5v16H5zM10 4h4v16h-4zM15.500 5l3.500-.8 2 15-3.500.8z"/>'), 'ספרייה', S.prop ? WAITS : 'הנהלים והקבצים', S.prop ? h('i', { cls: 'dot' }) : null, function () { goView('lib'); }) : null,
       FLAGS.board ? lrow(ico('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'), 'לוח שבועי', DATA.board && DATA.board.ideas ? 'משימות ורעיונות לשבוע' : 'מי עושה מה השבוע', null, function () { BTAB = 'tasks'; goView('board'); }) : null,
       FLAGS.pairs ? lrow(ico('<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>'), 'שיחות בזוגות', 'גלויות לך', null, function () { goView('pairs'); }) : null,
+      lrow(ico(CK.pack[1]), 'חומרים', cw ? (cw === 1 ? 'כרטיס אחד מחכה' : cw + ' כרטיסים מחכים') + ' לאישור שלך' : 'הגרסה האחרונה של כל סרטון ומצגת', cw ? h('i', { cls: 'dot' }) : null, function () { goView('cards'); }),
       lrow(ico(X.look), 'תצוגה', 'יום או לילה, גודל הטקסט', null, settings),
       KEEP ? lrow(ico('<rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 7.500v6M9.500 11l2.500 2.500 2.500-2.500M10.500 18h3"/>'), 'העותק בטלפון', 'פתיחה מהירה, מחיקה וניקוי אוטומטי', null, copySheet) : null), act('סגור', close, 'quiet'));
   }
@@ -2306,6 +2315,92 @@ var Tri3D = (function () {
   function goneEl(m, att) { return h('p', { cls: 'vgone' }, ico(X.quiet), (att.kind === 'image' ? 'התמונה נמחקה' : 'הקובץ נמחק') + (String(m.text || '').trim() ? ', המילים נשארו' : '')); }
   /** His last word in a room, also after he deleted it: a question he answered does not start to wait again. Only a time is kept. */
   function cleanMine(room, ms) { try { var k = NS + 'mineAt', o = JSON.parse(localStorage.getItem(k) || '{}'); if (ms) { o[room] = Math.max(o[room] || 0, ms); localStorage.setItem(k, JSON.stringify(o)); } return o[room] || 0; } catch (_) { return 0; } }
+
+  /* ---------- material cards: one card for one video, deck, document, picture or package. The newest version, and whether he approved it ---------- */
+  var CK = { video: ['סרטון', G.vid], deck: ['מצגת', '<rect x="3" y="4.500" width="18" height="12" rx="2.500"/><path d="M12 16.500V20M8.500 20.500h7M10.500 8.200v4.600l4-2.300z"/>'], doc: ['מסמך', X.file], image: ['תמונה', X.img], pack: ['חבילה לפרסום', '<path d="M4 8.500 12 4l8 4.500v7.500L12 20.500 4 16z"/><path d="M4 8.500l8 4.500 8-4.500M12 13v7.500"/>'] };
+  var CST = { work: 'בעבודה', check: 'לבדיקה', final: 'סופי' }, OUT = '<path d="M9 6H6.500A2.500 2.500 0 0 0 4 8.500v9A2.500 2.500 0 0 0 6.500 20h9a2.500 2.500 0 0 0 2.500-2.500V15M13 4h7v7M20 4l-9 9"/>';
+  var cardSrc = null, cardMap = {}, cardAsked = {}, cardT = null, cardBad = 0, CBUSY = '', CMOVE = '', cardBack = '';
+  LOAD.cards = ['Cards'];
+  function glink(u) { return /^https:\/\/(?:drive|docs)\.google\.com\/[^\s<>"'\\]*$/.test(u || '') ? u : ''; }
+  function cver(v) { return /^\d/.test(v) ? 'גרסה\u00a0' + v : v; }
+  /** The card of a message of the team room, or null. Only the server says which message belongs to a card: the words of a message never make one. */
+  function cardAt(id) {
+    if (!/^card-/.test(id)) return null;
+    var r = DATA.cards; if (cardSrc !== r) { cardSrc = r; cardMap = {}; ((r && r.cards) || []).forEach(function (c) { c.history.forEach(function (x, i) { cardMap[x.message] = { c: c, v: x.version, now: i === c.history.length - 1 }; }); }); }
+    return cardMap[id] || null;
+  }
+  function cardOf(m) { if (S.room !== 'team' || !/^card-/.test(m.id)) return null; var x = cardAt(m.id); if (!x && !cardAsked[m.id]) cardFetch(m.id); return x; }
+  function cardSig(m) { var x = cardOf(m); return x ? [x.c.rev, x.now, CBUSY === x.c.id] : 0; }
+  function cardFetch(id) { // asked for once for each new message. Until it comes, or if it does not, the message is there in words
+    cardAsked[id] = 1; if (cardT || Date.now() - cardBad < 60000) { if (!cardT) delete cardAsked[id]; return; }
+    cardT = setTimeout(function () { ask2('Cards', [], function (r) { cardT = null; if (S.noAccess) return; DATA.cards = r; cardPaint(); }, function () { cardT = null; cardBad = Date.now(); cardAsked = {}; }); }, 60);
+  }
+  function cardPaint() { if (S.view === 'cards') draw(); else if (!S.view) render(); }
+  /** The card he tapped is seen going small and moving to its new place. Without this in the browser, or when he asked for no motion, it is simply there. */
+  function cardMove(id, change) {
+    if (S.view !== 'cards' || !document.startViewTransition || Tri3D.reduced()) { change(); cardPaint(); return; }
+    CMOVE = id; draw(); var v = document.startViewTransition(function () { change(); draw(); }), end = function () { CMOVE = ''; var e = BOX.querySelector('.big4[data-id="' + id + '"]'); if (e) e.style.removeProperty('view-transition-name'); }; v.ready.catch(function () {}); v.finished.then(end, end);
+  }
+  function cardWaits(c) { return c.state === 'final' && !c.approved; }
+  function cardState(c) {
+    return c.approved ? h('span', { cls: 'mcs ok' }, ico(G.ok), h('span', {}, 'אושר על ידי תמיר, ' + shortDay(c.approved))) : cardWaits(c) ? h('span', { cls: 'mcs ask4' }, st3(1), h('span', {}, 'סופי, מחכה לאישור שלך'))
+      : h('span', { cls: 'mcs' }, st3(c.state === 'check' ? 1 : 0), h('span', {}, c.back ? 'ביקשת תיקון' : CST[c.state] || ''));
+  }
+  /** What a tap opens: the link itself, or the file of the room. */
+  function cardOpen(c, cls, kids) {
+    var u = glink(c.link), f = c.file, say = 'לפתוח את ' + c.title + ', ' + cver(c.version);
+    if (u) return h('a', { cls: cls, href: u, target: '_blank', rel: 'noopener noreferrer', 'aria-label': say }, kids);
+    return h('button', { cls: cls, 'aria-label': say, on: function () { if (!f || f.gone) toast('הקובץ כבר לא בספרייה'); else openItem({ id: f.id, name: f.name, kind: f.kind }); } }, kids);
+  }
+  function cardTop(c, sub) { return cardOpen(c, 'mct', [h('span', { cls: 'mci' }, ico((CK[c.kind] || CK.doc)[1])), h('span', { cls: 'lt' }, h('b', { dir: 'auto' }, c.title), h('small', {}, sub)), ico(OUT)]); }
+  /** What waits for him has large buttons. Everything else is small: the state, and a way to the details. */
+  function cardFoot(c) {
+    var more = act('פרטים', function () { cardSheet(c); }, ''); if (!cardWaits(c)) return h('div', { cls: 'mcf' }, cardState(c), more);
+    var b = act('מאשר', function () { cardDo(c, 'approve'); }, 'send'); if (CBUSY) b.disabled = true;
+    return h('div', {}, cardState(c), h('div', { cls: 'mcb' }, b, more));
+  }
+  function cardChat(x) {
+    var c = x.c, t = (CK[c.kind] || CK.doc)[0];
+    if (!x.now) return h('div', { cls: 'mc old4' }, cardTop(c, x.v === c.version ? 'הכרטיס התעדכן מאז, ' + cver(x.v) : cver(x.v) + ' הוחלפה. נפתחת ' + cver(c.version)));
+    return h('div', { cls: 'mc' }, cardTop(c, t + ', ' + cver(c.version)), cardFoot(c));
+  }
+  VIEWS.cards = function (r) {
+    var all = r.cards || [], w = all.filter(cardWaits), rest = all.filter(function (c) { return !cardWaits(c); });
+    function one(c) { var w4 = cardWaits(c), e = h('section', { cls: 'mc big4' + (w4 ? '' : ' small4'), 'data-id': c.id }, cardTop(c, (CK[c.kind] || CK.doc)[0] + ', ' + cver(c.version)), w4 ? h('p', { cls: 'mcw' }, tok(c.last), nm(c.last) + ', ' + shortDay(c.at)) : null, cardFoot(c)); if (CMOVE === c.id) e.style.setProperty('view-transition-name', 'card4'); return e; }
+    if (!all.length) return [head('חומרים', ''), h('div', { cls: 'empty slim' }, st3(0), h('h2', {}, 'עוד אין כרטיסים'), h('p', {}, 'כשמישהו מהצוות יכין סרטון, מצגת או מסמך, תראה כאן את הגרסה האחרונה.'))];
+    return [head('חומרים', 'הגרסה האחרונה של כל דבר. הקשה פותחת'), w.length ? h('h2', { cls: 'ih' }, w.length === 1 ? 'מחכה לאישור שלך' : w.length + ' מחכים לאישור שלך') : null].concat(w.map(one), w.length && rest.length ? h('h2', { cls: 'ih' }, 'כל השאר') : null, rest.map(one));
+  };
+  function cardSheet(c) {
+    var pack = c.kind === 'pack', miss = pack ? [['caption', 'כיתוב'], ['cover', 'קאבר'], ['platforms', 'פלטפורמות'], ['time', 'שעה']].filter(function (x) { return !c[x[0]]; }).map(function (x) { return x[1]; }) : [];
+    function line(t, v) { return v ? h('div', {}, h('dt', {}, t), h('dd', { dir: 'auto' }, v)) : null; }
+    open('כרטיס חומר', h('div', { cls: 'from' }, tok(c.last), nm(c.last), h('span', { cls: 'cnt' }, shortDay(c.at))), h('p', { cls: 'big', dir: 'auto' }, c.title), h('p', { cls: 'sub' }, (CK[c.kind] || CK.doc)[0] + ', ' + cver(c.version)), cardState(c),
+      cardOpen(c, 'act pri', [ico(OUT), 'לפתוח']), cardWaits(c) ? act('מאשר', function () { cardDo(c, 'approve'); }, 'send') : null, cardWaits(c) || c.state === 'check' ? act('צריך תיקון', function () { cardDo(c, 'back'); }, '') : null,
+      c.note ? h('p', { cls: 'it mcn', dir: 'auto' }, linkify(c.note)) : null,
+      pack ? h('dl', { cls: 'meta2 mcm' }, line('איפה', c.platforms), line('מתי', c.time), miss.length ? line('חסר', miss.join(', ')) : null) : null,
+      pack ? h('p', { cls: 'hint2' }, 'אישור הוא לחומר עצמו. הפרסום רק בשעה שלו, ואחרי הנחיה של צ\'יף.') : null,
+      pack && glink(c.cover) ? h('a', { cls: 'act', href: glink(c.cover), target: '_blank', rel: 'noopener noreferrer' }, ico(X.img), 'לפתוח את הקאבר') : null,
+      pack && c.caption ? h('div', { cls: 'mcc' }, h('h2', {}, 'הכיתוב'), h('p', { cls: 'it', dir: 'auto' }, linkify(c.caption)), act('להעתיק את הכיתוב', function () { copy(c.caption); }, '')) : null,
+      c.history.length > 1 ? h('div', { cls: 'mch' }, h('h2', {}, 'גרסאות קודמות'), c.history.slice(0, -1).reverse().slice(0, 6).map(function (x) { return h('p', { dir: 'auto' }, h('b', {}, cver(x.version)), ', ' + (x.approved ? 'אושרה אז' : CST[x.state] || '') + ', ' + nm(x.by) + ', ' + shortDay(x.at)); })) : null,
+      h('div', { cls: 'two' }, c.approved ? act('לבטל אישור', function () { cardDo(c, 'undo'); }, '') : act('להסיר', function () {
+        open('להסיר כרטיס', h('h2', {}, 'להסיר את הכרטיס?'), h('p', { cls: 'sub', dir: 'auto' }, c.title), h('p', { cls: 'hint2' }, 'הקובץ עצמו נשאר במקום שלו.'), act('כן, להסיר', function () { cardDo(c, 'remove'); }, 'pri'), act('חזרה', function () { cardSheet(c); }, 'quiet'));
+      }, ''), act('סגור', close, '')));
+  }
+  function cardPut(id, n) { var had = (DATA.cards && DATA.cards.cards) || []; DATA.cards = { cards: n ? had.map(function (x) { return x.id === id ? n : x; }) : had.filter(function (x) { return x.id !== id; }) }; }
+  /** His tap. An approval is shown at once and can be taken back for 8 seconds; the server tells the agents only after that. c.rev = the card he saw: another one is never approved. */
+  function cardDo(c, what) {
+    if (CBUSY) return; CBUSY = c.id; cardBack = ''; IDT = Date.now(); close();
+    if (what === 'approve') {
+      cardMove(c.id, function () { var n = {}; Object.keys(c).forEach(function (k) { n[k] = c[k]; }); n.approved = new Date().toISOString(); cardPut(c.id, n); });
+      toast('אושר, ' + cver(c.version), 'ביטול', function () { if (CBUSY === c.id) { cardBack = c.id; return; } var n = ((DATA.cards && DATA.cards.cards) || []).filter(function (x) { return x.id === c.id; })[0]; if (n && n.approved) cardDo(n, 'undo'); });
+    } else cardPaint();
+    ask2('CardDecide', [c.id, c.rev, what], function (r) {
+      CBUSY = ''; if (S.noAccess) return; var n = r && r.card, back = cardBack === c.id; cardBack = '';
+      cardPut(c.id, n); cardPaint(); if (S.view === 'cards') fetchView();
+      if (r && r.changed) toast(n ? what === 'approve' ? 'לא אושר. הכרטיס השתנה, וזאת הגרסה החדשה' : 'הכרטיס השתנה בינתיים, וזאת הגרסה החדשה' : 'הכרטיס כבר הוסר');
+      else if (what !== 'approve') toast(what === 'back' ? 'סומן, צריך תיקון' : what === 'undo' ? 'האישור בוטל' : 'הכרטיס הוסר');
+      else if (back) cardDo(n, 'undo'); else setTimeout(function () { ask2('Cards', [], function (x) { if (!S.noAccess && !CBUSY) { DATA.cards = x; cardPaint(); } }, function () {}); }, 13000); // the first call after the pause writes it for the agents. Any other call does too
+    }, function () { CBUSY = cardBack = ''; cardPut(c.id, c); cardPaint(); toast('לא נשמר, אפשר לנסות שוב'); });
+  }
 
   /* ---------- search: old messages too. The server looks, only when he asks; nothing about it is kept on the phone ---------- */
   var findN = 0, JUMP = null;
