@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-MFGVlEpBggOSOkQJTXaYCqY9PlU32cQXvp6l8HeKqyQ=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-GAbvQo385n2IhrYRwMlfuL5oIgKCh5h+TQ+kq6kq9g8=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-utXHvY6mGYNsKd+Vb66DEi4ZjArididWoxQNtiy5iLE='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-vCqVzRZWRfLXMzYjcPUMGq+ICEAOYdWq45tvO2q2aAE=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-yGCMfC7RGrD28u19zWYcZ/DtezU6/1bT8oq+xh1qNqs=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-3ez71nQiq5Mb05gQxvKoMVSmBpF3ym9pDpaJQhAb0FQ='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -477,6 +477,80 @@ body:has(.cbar) #back { display: none; }
 .mcs { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font: 500 calc(17px * var(--k))/1.3 var(--display); color: var(--ink-2); } .mcs .i { flex: none; width: 24px; height: 24px; stroke-width: 3; } .mcs.ok { color: var(--phen); } .mcs.ask4 { color: var(--accent-text); } .mcs.ask4 .big3 { color: inherit; }
 .mcb { display: flex; gap: 8px; margin-top: 10px; } .mcb .act { flex: 1; margin: 0; min-height: 56px; } .mcb .act.send { flex: 1.6; min-height: 60px; } .big4 { padding: 14px 16px 16px; margin-bottom: 12px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); } .mcw { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: calc(17px * var(--k)); color: var(--ink-2); } .mcw .tok { width: 28px; height: 28px; }
 .b.msg:has(> .mc) { width: 94%; max-width: none; } .b .mc { padding: 4px 0 6px; } .b .mc .act { background: var(--paper-2); } .b .mc .act.send { background: var(--accent); } .old4 { opacity: .8; } .mcf { display: flex; align-items: center; gap: 8px; margin-top: 4px; } .mcf .mcs { flex: 1; min-width: 0; margin: 0; } .mcf .act { flex: none; width: auto; margin: 0; min-height: 48px; padding: 4px 18px; font-size: calc(17px * var(--k)); } .small4 { padding-block: 10px 12px; } .small4 .mct { min-height: 52px; } .small4 .mci { width: 44px; height: 44px; }
+/* פינת הבינה המלאכותית, direction A, final. Room tokens only. Everything starts with ac-, nothing of the room is changed.
+   #msgs gets the class "ac" while the corner is open; the main screen also gets "ac-home", an open part "ac-part". */
+main:has(> #msgs.ac) { padding-bottom: 8px; } #msgs.ac { flex: 1 0 auto; } #msgs.ac > * { flex: none; min-width: 0; overflow-wrap: anywhere; }
+.ac h1:focus { outline: none; }
+.ac-top { margin: 0; padding: 4px 8px 8px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; font: 500 calc(16px * var(--k))/1.3 var(--display); color: var(--ink-2); } .ac-top b { font-weight: 600; font-size: calc(18px * var(--k)); color: var(--ink); }
+
+/* the lit card: one point, whole */
+.ac-card { --glow: #FFE9DF; --soft: var(--ink-2); padding: 14px 16px 16px; border-radius: 26px; display: flex; flex-direction: column; background: linear-gradient(var(--glow), var(--card) 230px) var(--card); box-shadow: var(--lift); }
+[data-theme="night"] .ac-card { --glow: #304A8C; --soft: #C3CADA; box-shadow: inset 0 1px 0 rgb(196 212 255 / .22), var(--lift); }
+#msgs.ac > .ac-card { flex: 1 0 auto; } #msgs.ac-part > .ac-card { flex: 0 0 auto; margin-top: 12px; }
+.ac-art { flex: 1 1 88px; min-height: 88px; max-height: 210px; height: 0; align-self: center; max-width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; } .ac-art > img { display: block; max-width: 100%; height: 100%; object-fit: contain; } .ac-part .ac-art { flex: none; height: 132px; }
+/* a small picture of the room stands on a round light, so it is never blown up */
+.ac-art.ac-sm > img { box-sizing: border-box; flex: none; width: auto; height: min(104px, 100%); aspect-ratio: 1; padding: 15px; border-radius: 50%; background: rgb(127 140 170 / .2); } [data-theme="paper"] .ac-art.ac-sm > img { background: rgb(255 97 59 / .13); }
+.ac-art .tok { width: 62px; height: 62px; }
+.ac-k { margin: 10px 0 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font: 600 calc(17px * var(--k))/1.2 var(--display); color: var(--accent-text); }
+.ac-kn { display: inline-flex; align-items: center; gap: 9px; } [data-theme="night"] .ac-card .ac-k { color: #FFB19B; } .ac-card .ac-k .ac-who { color: inherit; }
+.ac-by { display: inline-flex; align-items: center; gap: 8px; font: 500 calc(16px * var(--k))/1.2 var(--display); color: var(--soft, var(--ink-2)); } .ac-by .tok { width: 28px; height: 28px; } .ac-by .duo { gap: 5px; } .ac-by .duo .tok.ic + .tok.ic { margin: 0; border-radius: 31%; box-shadow: inset 0 0 0 1px rgb(16 30 57 / .16); }
+.ac-card h1, .ac-card h2 { margin: 0; text-wrap: balance; font: 600 calc(28px * var(--kh))/1.17 var(--display); color: var(--ink); } .ac-card.ac-long :is(h1, h2) { font-size: calc(23px * var(--kh)); line-height: 1.22; }
+.ac-card small { display: block; font: 500 calc(20px * var(--kh))/1.3 var(--display); color: var(--soft); }
+.ac-tx { margin: 8px 0 0; font-size: calc(19px * var(--k)); line-height: 1.42; text-wrap: pretty; } .ac-part .ac-tx { font-size: calc(21px * var(--k)); line-height: 1.46; } .ac-tx + .ac-tx { color: var(--soft); } .ac-tx b { color: var(--ink); }
+
+/* reading, per point: the card (or the agent) that is heard has the orange frame and says who reads */
+.ac-live { outline: 3px solid var(--accent); outline-offset: -3px; }
+.ac-who { margin: 0 0 6px; display: inline-flex; align-items: center; gap: 8px; font: 600 calc(16px * var(--k))/1.2 var(--display); color: var(--accent-text); } .ac-eq { display: inline-flex; align-items: center; gap: 3px; height: 18px; } .ac-eq i { width: 4px; height: 100%; border-radius: 2px; background: var(--accent); animation: ac-eq 900ms ease-in-out infinite alternate; } .ac-eq i:nth-child(2) { animation-delay: -500ms; } .ac-eq i:nth-child(3) { animation-delay: -250ms; } @keyframes ac-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } } .ac-k .ac-who { margin: 0; }
+/* optional extra, only when the times of the sentences are known. Weight never changes, so no line jumps */
+.ac [data-s].now { background: rgb(255 97 59 / .24); box-shadow: 0 0 0 4px rgb(255 97 59 / .24); border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; } [data-theme="paper"] .ac [data-s].now { background: #FFD9CC; box-shadow: 0 0 0 4px #FFD9CC; }
+
+/* the one main button. Sticky: with long or large text it waits at the bottom of the screen until its place comes */
+.ac-go { position: sticky; bottom: 0; z-index: 2; flex: none; width: 100%; min-height: 70px; margin-top: 14px; padding: 8px 16px; display: flex; align-items: center; justify-content: center; gap: 12px; overflow: hidden; border-radius: 22px; font: 600 calc(25px * var(--kh))/1.12 var(--display); background: var(--accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -4px 8px rgb(150 30 0 / .22); }
+.ac-part .ac-go { font-size: calc(23px * var(--kh)); min-height: 66px; margin-top: 12px; } .ac-go .i { width: 32px; height: 32px; } .ac-go .ac-bars { stroke-width: 4.5; } .ac-go .ac-fill { fill: currentColor; }
+.ac-go.on { background: var(--key); color: var(--key-ink); box-shadow: none; } .ac-go > i { position: absolute; inset-inline-start: 0; bottom: 0; height: 7px; width: var(--p, 0%); background: var(--accent); } .ac-go:not(.on) > i { background: var(--on-accent); opacity: .55; }
+/* the voice is not ready: said once, and the phone's own voice is a second, quiet choice */
+.ac-wait { position: sticky; bottom: 0; z-index: 2; margin-top: 14px; min-height: 70px; padding: 7px; padding-inline-start: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 22px; background: var(--paper-2); color: var(--ink); } .ac-part .ac-wait { margin-top: 12px; } .ac-wait span { min-width: 0; font: 600 calc(18px * var(--kh))/1.2 var(--display); } .ac-wait button { flex: none; max-width: 54%; min-height: 56px; padding: 6px 14px; border-radius: 17px; background: var(--card); color: var(--ink); font: 500 calc(17px * var(--kh))/1.2 var(--display); box-shadow: inset 0 0 0 1px var(--rule); }
+
+/* the other parts */
+.ac-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; } .ac-tile { min-height: 108px; padding: 9px 5px; border-radius: 20px; background: var(--card); display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; overflow-wrap: anywhere; } .ac-tile img { width: 40px; height: 40px; } .ac-tile b { font: 600 calc(16px * var(--kh))/1.15 var(--display); } .ac-tile small { margin-top: auto; font-size: calc(16px * var(--kh)); line-height: 1.2; color: var(--ink-2); }
+.ac-tile:active, .ac-row:active { transform: scale(.985); } .ac-tile.on { box-shadow: inset 0 0 0 3px var(--accent); } .ac-tile.on small { color: var(--accent-text); font-weight: 700; }
+.ac-foot { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 20px; font: 500 calc(17px * var(--k))/1.25 var(--display); color: var(--ink-2); } .ac-foot:empty { min-height: 0; } .ac-foot button { min-height: 44px; padding: 0 12px; color: var(--ink); } .ac-foot button::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-start: 8px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: rotate(45deg) translate(1px, -1px); }
+
+/* an open part, one point at a time */
+.ac-h { display: flex; align-items: center; gap: 12px; padding: 4px 8px 0; } .ac-h img { width: 46px; height: 46px; flex: none; } .ac-h h1 { flex: 1; min-width: 0; margin: 0; font: 600 calc(28px * var(--kh))/1.15 var(--display); } .ac-h span { flex: none; font: 500 calc(17px * var(--k))/1.2 var(--display); color: var(--ink-2); }
+.ac-faces { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 14px; } .ac-face { --m: var(--chief); min-height: 104px; padding: 10px 2px 8px; border-radius: 22px 22px 0 0; display: grid; justify-items: center; align-content: center; gap: 6px; } .ac-face .tok { width: 54px; height: 54px; } .ac-face b { font: 600 calc(18px * var(--kh))/1.1 var(--display); color: var(--ink-2); }
+:is(.ac-face, .ac-say)[data-a="jinny"] { --m: var(--jinny); } :is(.ac-face, .ac-say)[data-a="phen"] { --m: var(--phen); } :is(.ac-face, .ac-say)[data-a="muse"] { --m: var(--muse); }
+.ac-face, .ac-say { --tint: color-mix(in srgb, var(--m) 10%, #FFFFFF); } [data-theme="night"] :is(.ac-face, .ac-say) { --tint: color-mix(in srgb, var(--m) 14%, var(--card)); } .ac-face[aria-pressed="true"] { background: var(--tint); } .ac-face[aria-pressed="true"] b { color: var(--m); }
+/* five or six: two rows of round cornered faces, the chosen one has a ring */
+.ac-faces.ac-many { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px; } .ac-many .ac-face { min-height: 60px; padding: 8px 4px; border-radius: 18px; } .ac-many .ac-face .tok { width: 36px; height: 36px; } .ac-many .ac-face[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--m); }
+.ac-say { --m: var(--chief); padding: 20px 18px 22px; border-radius: 22px; background: var(--tint); } .ac-say h2 { margin: 0 0 4px; font: 600 calc(18px * var(--k))/1.3 var(--display); color: var(--m); } .ac-say p:not(.ac-who) { margin: 0; font-size: calc(23px * var(--kh)); line-height: 1.4; text-wrap: pretty; } .ac-say p + h2:not(.ac-first) { margin-top: 20px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--m) 30%, transparent); } .ac-say .ac-who { float: inline-end; margin: 0; }
+#back.ac-two { display: flex; gap: 8px; } #back.ac-two .act { flex: 1 1 0; min-width: 0; padding-inline: 8px; } #back .act.ac-next { background: var(--accent); color: var(--on-accent); }
+/* the learned part on the main screen while it is read: the space that is left stays empty above the button */
+#msgs.ac-home > .ac-say { flex: 1 0 auto; } .ac-home .ac-faces { margin-top: 0; } .ac-home .ac-face { min-height: 84px; padding: 8px 2px 6px; gap: 4px; } .ac-home .ac-face .tok { width: 44px; height: 44px; } .ac-home .ac-say { padding: 14px 16px 16px; } .ac-home .ac-say p:not(.ac-who) { font-size: calc(21px * var(--kh)); line-height: 1.36; } .ac-home .ac-say p + h2:not(.ac-first) { margin-top: 12px; padding-top: 11px; } .ac-home > .ac-go { margin-top: 8px; }
+
+/* older editions */
+.ac-list { margin-top: 10px; display: grid; gap: 8px; } .ac-row { width: 100%; min-height: 84px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; border-radius: 20px; background: var(--card); text-align: start; } .ac-row img { width: 48px; height: 48px; object-fit: contain; flex: none; } .ac-row > span { flex: 1; min-width: 0; } .ac-row b { display: block; font: 600 calc(20px * var(--kh))/1.25 var(--display); } .ac-row small { font-size: calc(17px * var(--k)); color: var(--ink-2); }
+.ac-empty { margin: auto; padding: 0 16px; display: grid; justify-items: center; text-align: center; } .ac-empty img { width: min(280px, 80%); margin-bottom: 20px; } .ac-empty h1 { margin: 0; font: 600 calc(28px * var(--kh))/1.2 var(--display); } .ac-empty p { margin: 8px 0 0; max-width: 28ch; color: var(--ink-2); text-wrap: balance; }
+
+/* one short fade when the point changes */
+.ac-in { animation: ac-in 220ms var(--out); } @keyframes ac-in { from { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ac-in, .ac-eq i { animation: none; } .ac-eq i:nth-child(2) { transform: scaleY(.55); } .ac-tile:active, .ac-row:active { transform: none; } }
+
+/* short phones: the picture stands beside the headline */
+@media (max-height: 739px) and (max-width: 699px) {
+  main:has(> #msgs.ac) { padding-top: calc(var(--head-h) + var(--safe-t) + 2px); padding-bottom: 0; } .ac-top { padding: 2px 8px 4px; }
+  .ac-home .ac-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: space-between; padding: 8px 14px 12px; border-radius: 22px; }
+  .ac-home .ac-card > * { grid-column: 1 / -1; } .ac-home .ac-k { order: -3; margin: 0 0 2px; } .ac-home .ac-card h1 { order: -2; grid-column: 1; font-size: calc(23px * var(--kh)); line-height: 1.15; align-self: center; } .ac-home .ac-card.ac-long h1 { font-size: calc(20px * var(--kh)); } .ac-home .ac-art { order: -1; grid-column: 2; height: 78px; min-height: 0; width: 112px; } .ac-home .ac-art.ac-sm > img { width: 78px; height: 78px; padding: 11px; } .ac-home .ac-art .tok { width: 34px; height: 34px; } .ac-home .ac-art.ac-team { flex-wrap: wrap; gap: 6px; }
+  .ac-home .ac-card small { font-size: calc(17px * var(--kh)); } .ac-home .ac-tx { margin-top: 4px; font-size: calc(18px * var(--k)); line-height: 1.36; } .ac-home :is(.ac-go, .ac-wait) { min-height: 60px; margin-top: 8px; border-radius: 18px; } .ac-home .ac-wait { padding: 4px; padding-inline-start: 14px; } .ac-home .ac-wait button { min-height: 52px; border-radius: 15px; }
+  .ac-home > .ac-go { margin-top: 6px; } .ac-tiles { margin-top: 6px; } .ac-tile { min-height: 82px; padding: 6px 4px; gap: 1px; border-radius: 16px; } .ac-tile img { width: 28px; height: 28px; } .ac-part .ac-art { height: 92px; } .ac-part .ac-go { min-height: 60px; } .ac-faces { margin-top: 8px; } .ac-face { min-height: 84px; padding: 6px 2px; gap: 4px; } .ac-face .tok { width: 44px; height: 44px; } .ac-say { padding: 14px 16px 16px; } .ac-say p:not(.ac-who) { font-size: calc(20px * var(--kh)); } .ac-say p + h2:not(.ac-first) { margin-top: 10px; padding-top: 10px; } .ac-home .ac-face { min-height: 48px; padding: 4px 2px; grid-auto-flow: column; justify-content: center; align-items: center; } .ac-home .ac-face .tok { width: 32px; height: 32px; } .ac-home .ac-say { padding: 9px 14px 10px; } .ac-home .ac-say p:not(.ac-who) { font-size: calc(19px * var(--kh)); line-height: 1.32; } .ac-home .ac-say p + h2:not(.ac-first) { margin-top: 7px; padding-top: 7px; } .ac-part .ac-tx { font-size: calc(20px * var(--k)); line-height: 1.4; }
+}
+@media (min-height: 840px) { .ac-home .ac-say p:not(.ac-who) { font-size: calc(23px * var(--kh)); } }
+/* PC: a centred column */
+@media (min-width: 700px) { #msgs.ac { width: 100%; max-width: 620px; margin-inline: auto; } #msgs.ac > .ac-card { flex: none; } .ac-home .ac-art { flex: none; height: 200px; } .ac-card { padding: 20px 26px 24px; } .ac-card h1 { font-size: calc(34px * var(--kh)); } }
+
+/* not from the designer's file: the button "הבא" stands first and the way back stays first for the room's code; the emoji of a page that has no picture files; loading */
+#back.ac-two .ac-next { order: -1; } .ac .emf { font-size: 34px; line-height: 40px; } .ac-art.ac-sm > .emf { flex: none; display: grid; place-items: center; box-sizing: border-box; height: min(104px, 100%); aspect-ratio: 1; border-radius: 50%; background: rgb(127 140 170 / .2); font-size: 58px; line-height: 1; } [data-theme="paper"] .ac-art.ac-sm > .emf { background: rgb(255 97 59 / .13); } .ac .ac-h .em, .ac .ac-tile .em, .ac .ac-row .em, .ac .ac-art .em { vertical-align: 0; }
+.ac-go[aria-busy] .i { opacity: .5; }
+main:has(> #msgs.ac) > #typing { display: none; }
 .mcn { margin-top: 16px; } .mcm { margin: 16px 0 8px; } .mcm:empty { display: none; } .mcc h2, .mch h2 { margin: 20px 0 6px; font-size: calc(19px * var(--k)); } .mcc .it { margin: 0; } .mch p { margin: 4px 0; font-size: calc(17px * var(--k)); color: var(--ink-2); } .mch b { color: var(--ink); } a.act { text-decoration: none; }
 .cat5 { min-height: 84px; width: 100%; } .cat5[disabled] { opacity: .5; } .cat5 em { display: block; font: 600 calc(16px * var(--k))/1.4 var(--display); color: var(--accent-text); } .cat5 small { white-space: normal; }
 .pt { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 2px; } .pt h1 { margin: 0; font: 600 calc(30px * var(--kh))/1.15 var(--display); } .pt .flt { margin: 0; } #msgs > .two.five { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; } #msgs > .two.five .act { background: var(--card); min-height: 56px; font-size: calc(18px * var(--k)); }
@@ -537,7 +611,7 @@ body:has(.cbar) #back { display: none; }
       withSuccessHandler: function (f) { return runner(f, fail); },
       withFailureHandler: function (f) { return runner(ok, f); }
     };
-    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker", "kCards", "kCardDecide"].forEach(function (fn) {
+    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker", "kCards", "kCardDecide", "kCorner"].forEach(function (fn) {
       o[fn] = function () {
         var args = Array.prototype.slice.call(arguments);
         var stop = window.AbortController ? new AbortController() : null, big = fn === 'kMedia' || JSON.stringify(args).length > 200000, tm = setTimeout(function () { if (stop) stop.abort(); }, big ? 180000 : 40000);
@@ -759,7 +833,7 @@ var Tri3D = (function () {
     var r = google.script.run, o = {};
     o.withSuccessHandler = function (f) { r = r.withSuccessHandler(f); return o; };
     o.withFailureHandler = function (f) { r = r.withFailureHandler(f); return o; };
-    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker", "Cards", "CardDecide"].forEach(function (n) {
+    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker", "Cards", "CardDecide", "Corner"].forEach(function (n) {
       o['ui' + n] = function () {
         var a = Array.prototype.slice.call(arguments);
         return MODE === 'owner' ? r['ui' + n].apply(r, a) : r['k' + n].apply(r, [KEY].concat(a));
@@ -2260,6 +2334,7 @@ var Tri3D = (function () {
   function places() {
     var cw = ((DATA.cards && DATA.cards.cards) || []).filter(cardWaits).length;
     open('עוד מקומות', toolBar(), h('div', { cls: 'ls' },
+      lrow(ico('<path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900zM19 16v5M16.500 18.500h5"/>'), 'פינת הבינה המלאכותית', 'מושג השבוע, כלים ומה למדנו', null, acEnter),
       FLAGS.library ? lrow(ico('<path d="M5 4h5v16H5zM10 4h4v16h-4zM15.500 5l3.500-.8 2 15-3.500.8z"/>'), 'ספרייה', S.prop ? WAITS : 'הנהלים והקבצים', S.prop ? h('i', { cls: 'dot' }) : null, function () { goView('lib'); }) : null,
       FLAGS.board ? lrow(ico('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'), 'לוח שבועי', DATA.board && DATA.board.ideas ? 'משימות ורעיונות לשבוע' : 'מי עושה מה השבוע', null, function () { BTAB = 'tasks'; goView('board'); }) : null,
       FLAGS.pairs ? lrow(ico('<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>'), 'שיחות בזוגות', 'גלויות לך', null, function () { goView('pairs'); }) : null,
@@ -2401,6 +2476,188 @@ var Tri3D = (function () {
       else if (back) cardDo(n, 'undo'); else setTimeout(function () { ask2('Cards', [], function (x) { if (!S.noAccess && !CBUSY) { DATA.cards = x; cardPaint(); } }, function () {}); }, 13000); // the first call after the pause writes it for the agents. Any other call does too
     }, function () { CBUSY = cardBack = ''; cardPut(c.id, c); cardPaint(); toast('לא נשמר, אפשר לנסות שוב'); });
   }
+
+  /* ---------- פינת הבינה המלאכותית (direction A): one edition a week, one point at a time. Written by the agents, he reads or listens ----------
+     AC: where he is (ed: 0 = the edition on top, 1.. = an earlier one, list: the list of the earlier ones, part + at: an open part and the point in it)
+     whole / one: what is played, the whole edition or one part {ed, key, list, i, st: load|play|pause|end|bad, phone, frac}. Only one of them plays. */
+  LOAD.corner = ['Corner'];
+  var AC = { ed: 0, list: false, part: '', at: 0, whole: null, one: null, seen: '', fresh: true, back: '' }, acAu = null, acLive = h('p', { cls: 'sr', role: 'status' });
+  var AC_PARTS = { concept: ['מושג השבוע', '💡', 'נורה'], tool: ['כלים וחידושים', '🧰', 'מסך'], behind: ['מאחורי הקלעים', '🎬', 'צוות'], learned: ['למדנו השבוע', '🎓', ''] };
+  /** The one list of the pictures, the same names as on the server. A word = a drawing made for the corner, otherwise a picture the room already has. */
+  var AC_PICS = { 'שולחן': 'desk', 'מסך': 'screen', 'צוות': 'team', 'נורה': '💡', 'פאזל': '🧩', 'זכוכית מגדלת': '🔍', 'ספרים': '📚', 'אוזניות': '🎧', 'מטרה': '🎯', 'מנעול': '🔒', 'פעמון': '🔔', 'שיחה': '💬' }, AC_ART = {"desk": "emoji/ac-desk.webp", "screen": "emoji/ac-screen.webp"};
+  document.body.append(acLive);
+
+  /** The page is RTL, so no dir=auto: a sentence that opens with an English name would turn around. And the ו- of "ו-Meta" stays with its word. */
+  function cornT(s) { return String(s).replace(/([א-ת]-)(?=[A-Za-z])/g, '$1\u2060'); }
+  /** "name: what can be done with it": the name goes on the small line above, without the colon. */
+  function cornTitle(t) { var m = /^([^:]{2,24}):\s+(.+)$/.exec(t); return m ? [h('small', {}, cornT(m[1])), cornT(m[2])] : [cornT(t)]; }
+  function acPic(e) { var i = em(e); i.alt = ''; return i; }
+  function acArt(x) {
+    var p = AC_PICS[x.pic] || AC_PICS[AC_PARTS[x.kind][2]];
+    if (p === 'team') return h('div', { cls: 'ac-art ac-team', 'aria-hidden': 'true' }, ["צ'יף", 'הפנומן', "ג'יני", 'מיוז'].map(tok));
+    return h('div', { cls: 'ac-art' + (AC_ART[p] ? '' : ' ac-sm'), 'aria-hidden': 'true' }, AC_ART[p] ? h('img', { src: AC_ART[p], alt: '' }) : acPic(p));
+  }
+  function acEds() { var r = DATA.corner || {}; return [{ id: 'now', date: r.date || r.week, items: r.items || [] }].concat(r.past || []); }
+  function acEd() { return acEds()[AC.ed] || acEds()[0]; }
+  function acOf(ed, k) { return ed.items.filter(function (x) { return x.kind === k; }); }
+  function acReady(ed) { return ed.items.every(function (x) { return x.voice && x.voice.id; }); }
+  /** What is being heard on this screen, if anything. */
+  function acQ() { var q = AC.part ? AC.one : AC.whole; return q && q.ed === acEd().id && (!AC.part || q.key === AC.part) ? q : null; }
+  function acOn(q) { return !!q && (q.st === 'play' || q.st === 'load'); }
+
+  /* ---- drawing ---- */
+  function acBtn(cls, f, k) { return h('button', { cls: cls, on: f, 'data-f': k }, [].slice.call(arguments, 3)); }
+  function acEq() { return h('span', { cls: 'ac-eq', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')); }
+  function acReads(q) { return h('span', { cls: 'ac-who' }, acEq(), q.phone ? 'הקול של הטלפון קורא' : "ג'יני קוראת"); }
+  function acCard(x, q) {
+    var on = acOn(q), part = !!AC.part, t = AC_PARTS[x.kind][0], new1 = AC.seen && AC.seen !== x.id;
+    return h('section', { cls: 'ac-card' + (String(x.title).length > 46 ? ' ac-long' : '') + (on ? ' ac-live' : '') + (new1 ? ' ac-in' : ''), 'data-id': x.id }, acArt(x),
+      h('div', { cls: 'ac-k' }, part ? on ? acReads(q) : null : h('span', { cls: 'ac-kn' }, t, on ? acEq() : null), h('span', { cls: 'ac-by' }, h('span', { cls: 'duo' }, x.from.map(tok)), h('span', {}, andList(x.from)))),
+      h(part ? 'h2' : 'h1', { tabindex: '-1' }, cornTitle(x.title)), h('p', { cls: 'ac-tx' }, cornT(x.text)), x.why ? h('p', { cls: 'ac-tx' }, h('b', {}, 'למה זה מעניין.'), ' ', cornT(x.why)) : null);
+  }
+  function acFaces(l, x) {
+    return h('div', { cls: 'ac-faces' + (l.length > 4 ? ' ac-many' : ''), role: 'group', 'aria-label': 'בחירת סוכן' }, l.map(function (y, i) {
+      return h('button', { cls: 'ac-face', 'data-a': CODE[y.from[0]], 'aria-pressed': y === x, 'data-f': 'face' + i, on: function () { acGo(y); } }, tok(y.from[0]), h('b', {}, nm(y.from[0])));
+    }));
+  }
+  function acSay(x, q) {
+    return h('section', { cls: 'ac-say' + (acOn(q) ? ' ac-live' : '') + (AC.seen && AC.seen !== x.id ? ' ac-in' : ''), 'data-a': CODE[x.from[0]], 'data-id': x.id, 'aria-label': nm(x.from[0]) }, acOn(q) ? acReads(q) : null,
+      h('h2', { cls: 'ac-first' }, 'מה למדתי'), h('p', {}, cornT(x.text)), h('h2', {}, 'מה אשפר'), h('p', {}, cornT(x.better)));
+  }
+  /** The one button, or the quiet line when the recordings are not there yet. */
+  function acButton(q) {
+    var ed = acEd(), st = q && q.st;
+    if (!acReady(ed) && !(q && q.phone && (acOn(q) || st === 'pause'))) return h('div', { cls: 'ac-wait' }, h('span', { role: 'status' }, speech.voice ? 'ההקראה בהכנה' : 'ההקראה בהכנה, אפשר לקרוא הכול כאן'), speech.voice ? acBtn('', function () { acPlay(true); }, 'phone', 'להקשיב בקול של הטלפון') : null);
+    var on = acOn(q), slow = st === 'load' && q.slow, words = slow ? 'רגע, טוען' : on ? 'להשהות' : st === 'pause' ? 'להמשיך' : st === 'bad' ? 'לא נטען, לנסות שוב' : st === 'end' ? 'להשמיע שוב' : AC.part ? 'להשמיע את החלק הזה' : 'להשמיע לי';
+    var b = h('button', { cls: 'ac-go' + (on ? ' on' : ''), 'data-f': 'go', 'aria-busy': slow ? 'true' : null, on: function () { if (acOn(q)) acPause(); else if (st === 'pause' || st === 'bad') acResume(q); else acPlay(false); } },
+      on ? svg('0 0 24 24', '<path d="M8.5 6v12M15.5 6v12"/>', 'i ac-bars') : st === 'pause' ? svg('0 0 24 24', '<path d="M8 5.5v13l10.5-6.5z"/>', 'i ac-fill') : ico('<path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'), h('span', {}, words), on || st === 'pause' ? h('i') : null);
+    if (on || st === 'pause') b.style.setProperty('--p', acShare(q) + '%'); return b;
+  }
+  function acTiles(ed, q, x) {
+    var l = ['tool', 'behind', 'learned'].map(function (k) {
+      var n = acOf(ed, k), here = q && x && x.kind === k && (acOn(q) || q.st === 'pause'), who = {}; if (!n.length) return null;
+      n.forEach(function (y) { who[y.from[0]] = 1; }); var a = Object.keys(who).length;
+      return h('button', { cls: 'ac-tile' + (here ? ' on' : ''), 'aria-current': here ? 'true' : null, 'data-f': 'tile-' + k, on: function () { acOpen(k); } }, acPic(AC_PARTS[k][1]), h('b', {}, AC_PARTS[k][0]),
+        h('small', {}, here ? acOn(q) ? 'עכשיו' : 'כאן עצרנו' : k === 'learned' ? a === 1 ? 'סוכן אחד' : a + ' סוכנים' : n.length === 1 ? 'דבר אחד' : n.length + ' דברים'));
+    }).filter(Boolean);
+    return l.length ? h('div', { cls: 'ac-tiles' }, l) : null;
+  }
+  function acTop(t) { return h('p', { cls: 'ac-top' }, h('b', {}, 'פינת הבינה המלאכותית'), h('span', {}, t || '')); }
+  function acHead(t, pic, end) { return h('div', { cls: 'ac-h' }, pic ? acPic(pic) : null, h('h1', { tabindex: '-1' }, t), end ? h('span', {}, end) : null); }
+  VIEWS.corner = function (r) {
+    acTidy(); if (AC.fresh) { AC.fresh = false; (function f(n) { setTimeout(function () { if (S.view !== 'corner' || !n) return; if (sh.open) return f(n - 1); var e = BOX.querySelector('h1'); if (e) e.focus({ preventScroll: true }); }, 40); })(25); } // he came in: the name of the screen is read first
+    var past = r.past || [], ed = acEd(), q = acQ(), out, x;
+    if (AC.list) { BOX.className = 'ac ac-old'; return [acHead('גיליונות קודמים'), h('div', { cls: 'ac-list' }, past.map(function (p, i) { var c = p.items[0], n = cornTitle(c.title)[0], s = AC_PICS[c.pic] || '💡'; return h('button', { cls: 'ac-row', 'data-f': 'row' + i, on: function () { AC.list = false; AC.ed = i + 1; acMove(); } }, AC_ART[s] ? h('img', { src: AC_ART[s], alt: '' }) : acPic(s === 'team' ? '💬' : s), h('span', {}, h('b', {}, n.textContent || n), h('small', {}, p.date || p.week))); }))]; }
+    if (!ed.items.length) { BOX.className = 'ac ac-void'; return [acTop(''), h('section', { cls: 'ac-empty' }, h('img', { src: AC_ART.desk, alt: '' }), h('h1', { tabindex: '-1' }, 'הגיליון הראשון בדרך'), h('p', {}, 'הצוות אוסף מושג, כלים ומה שלמדנו. זה יופיע כאן לבד.'))]; }
+    if (AC.part) {
+      var l = acOf(ed, AC.part); x = l[AC.at]; BOX.className = 'ac ac-part';
+      out = [acHead(AC_PARTS[AC.part][0], AC_PARTS[AC.part][1], l.length > 1 ? (AC.at + 1) + ' מתוך ' + l.length : ''), acButton(q)].concat(AC.part === 'learned' ? [acFaces(l, x), acSay(x, q)] : [acCard(x, q)]);
+    } else {
+      x = q && q.st !== 'end' && q.st !== 'bad' ? q.list[q.i] : ed.items[0]; BOX.className = 'ac ac-home'; out = [acTop(ed.date || ed.week)];
+      if (x.kind === 'learned') out.push(acFaces(acOf(ed, 'learned'), x), acSay(x, q), acButton(q)); else { var c = acCard(x, q); c.append(acButton(q)); out.push(c); }
+      out.push(acTiles(ed, q, x), h('div', { cls: 'ac-foot' }, !AC.ed && r.next ? h('span', {}, 'הגיליון הבא בהכנה') : null, !AC.ed && past.length ? acBtn('', function () { AC.list = true; acMove(); }, 'older', 'גיליונות קודמים') : null));
+    }
+    AC.seen = x.id; return out;
+  };
+  /** The page came again from the server: a part that is gone, a point that changed while it was heard. */
+  function acTidy() {
+    var eds = acEds(); if (!eds[AC.ed]) { AC.ed = 0; AC.part = ''; } if (AC.list && eds.length < 2) AC.list = false;
+    var n = AC.part ? acOf(acEd(), AC.part).length : 0; if (AC.part && !n) AC.part = ''; if (AC.at >= n) AC.at = 0;
+    ['whole', 'one'].forEach(function (k) {
+      var q = AC[k], ed = q && eds.filter(function (e) { return e.id === q.ed; })[0]; if (!q) return;
+      var l = ed ? acList(ed, q.key) : [], same = l.length === q.list.length && l.every(function (x, i) { var y = q.list[i]; return x.id === y.id && x.text === y.text && x.title === y.title && (q.phone || (x.voice && y.voice && x.voice.id === y.voice.id)); });
+      if (same) q.list = l; else { acHush(); AC[k] = null; }
+    });
+  }
+  function acList(ed, key) { return key ? acOf(ed, key) : ed.items; }
+  function acDraw() {
+    if (S.view !== 'corner' || !DATA.corner) return; var a = document.activeElement, k = a && BOX.contains(a) && a.dataset.f; draw();
+    if (k) { a = BOX.querySelector('[data-f="' + k + '"]') || (k === 'phone' && BOX.querySelector('[data-f="go"]')); if (a) a.focus({ preventScroll: true }); }
+  }
+  /** Another screen of the corner: from its top, with the focus on its name, or on the tile he came from. */
+  function acMove(tile) {
+    AC.seen = ''; acDraw(); L.scrollTop = 0; var e = BOX.querySelector(tile ? '[data-f="' + tile + '"]' : 'h1'); if (e) e.focus({ preventScroll: true });
+  }
+  function acOpen(k) {
+    var q = AC.whole, x = q && q.list[q.i], l = acOf(acEd(), k); if (acOn(q)) acPause();
+    AC.one = null; AC.part = k; AC.at = q && q.st === 'pause' && q.ed === acEd().id && x.kind === k ? Math.max(0, l.indexOf(x)) : 0; acMove();
+  }
+  /** Another point of the same part: a face, or "הבא". While it is read, the reading goes on from there. */
+  function acGo(x) {
+    var q = acQ(), l = AC.part ? acOf(acEd(), AC.part) : [], on = acOn(q); if (AC.part) AC.at = l.indexOf(x);
+    if (q && q.st !== 'end' && q.st !== 'bad') { acHush(); q.i = q.list.indexOf(x); q.t = q.frac = 0; q.st = 'pause'; if (on) { acResume(q); return; } } else if (AC.part) AC.one = null;
+    acDraw();
+  }
+  function acNext() { var l = acOf(acEd(), AC.part), x = l[(AC.at + 1) % l.length]; acGo(x); acShow(); acLive.textContent = (AC.at + 1) + ' מתוך ' + l.length + ', ' + (x.title || nm(x.from[0])); }
+  BACK.corner = function () {
+    if (AC.part) { var k = AC.part; if (acOn(AC.one)) acPause(); AC.one = null; AC.part = ''; AC.at = 0; acMove('tile-' + k); }
+    else if (AC.list) { AC.list = false; acMove('older'); } else if (AC.ed) { var i = AC.ed - 1; acHush(); AC.whole = null; AC.ed = 0; AC.list = true; acMove('row' + i); } else switchRoom(S.room);
+  };
+  /* The phone's own Back goes one screen at a time here too. */
+  var acDepth0 = depth; depth = function () { return acDepth0() + (S.view === 'corner' ? (AC.part ? 1 : 0) + (AC.list ? 1 : 0) + (AC.ed ? 2 : 0) : 0); };
+  /** The bar at the bottom. It is tidied together with the bars of the other pages, so nothing of it is left behind. */
+  var acBar0 = barOff; barOff = function () {
+    acBar0(); var bar = $('back'), n = bar.querySelector('.ac-next'), c = S.view === 'corner', l = c && AC.part && DATA.corner ? acOf(acEd(), AC.part).length : 0;
+    if (c) bar.firstElementChild.textContent = AC.part || AC.list ? 'חזרה לפינה' : AC.ed ? 'לגיליונות הקודמים' : 'חזרה לשיחה';
+    bar.classList.toggle('ac-two', l > 1); if (l < 2) { if (n) n.remove(); } else { if (!n) bar.append(n = act('', acNext, 'ac-next')); n.textContent = AC.at + 1 < l ? 'הבא' : 'לראשון'; }
+    if (!c && BOX.classList.contains('ac')) BOX.className = '';
+  };
+
+  /* ---- listening: one recording for each point, made on the PC with the voice of ג'יני. The phone's own voice only when he asks for it ---- */
+  function acShare(q) { // played seconds of all the seconds. For the phone's voice: letters
+    function w(x) { return q.phone ? acText(x).length : x.voice.dur || 1; }
+    var all = q.list.reduce(function (a, x) { return a + w(x); }, 0), done = q.list.slice(0, q.i).reduce(function (a, x) { return a + w(x); }, 0); return Math.round(1000 * (done + w(q.list[q.i]) * Math.min(1, q.frac || 0)) / (all || 1)) / 10;
+  }
+  function acPaint(q) { var b = q === acQ() && BOX.querySelector('.ac-go'); if (b) b.style.setProperty('--p', acShare(q) + '%'); }
+  function acText(x) { return (x.kind === 'learned' ? [nm(x.from[0]), 'מה למדתי', x.text, 'מה אשפר', x.better] : [x.title.replace(/^([^:]{2,24}):\s+/, '$1. '), x.text].concat(x.why ? ['למה זה מעניין', x.why] : [])).map(function (s) { return /[.!?]$/.test(s) ? s : s + '.'; }).join(' '); }
+  /** Silence, and nothing that is still on its way may begin. */
+  function acHush() { [AC.whole, AC.one].forEach(function (q) { if (q) q.run = 0; }); clearTimeout(AC.slowT); if (acAu) { acAu.pause(); } if (/^ac-/.test(speech.id)) acSay0(); }
+  function acPause() { var q = acOn(AC.one) ? AC.one : acOn(AC.whole) ? AC.whole : null; acHush(); if (q) { q.st = 'pause'; acDraw(); } }
+  function acPlay(phone) {
+    var ed = acEd(), l = acList(ed, AC.part), q = { ed: ed.id, key: AC.part, list: l, i: AC.part ? AC.at : 0, t: 0, frac: 0, phone: phone, st: 'pause' };
+    acHush(); if (AC.part) AC.one = q; else { AC.whole = q; AC.one = null; } acResume(q);
+  }
+  var acRun = 0;
+  function acResume(q) {
+    acHush(); if (S.player.audio && !S.player.audio.paused) S.player.audio.pause();
+    var x = q.list[q.i], run = q.run = ++acRun, k = q.t || 0, live = function () { return q.run === run; }; q.st = 'load'; q.slow = false;
+    if (q === AC.one) AC.at = q.i;
+    if (q.phone) { q.st = 'play'; q.frac = 0; acDraw(); acShow(); say('ac-' + x.id, acText(x)); q.n = speech.n; if (!speech.id) acEnd(q); return; }
+    AC.slowT = setTimeout(function () { if (live() && q.st === 'load') { q.slow = true; acDraw(); } }, 1000); acDraw(); acShow();
+    function bad() { if (!live()) return; acHush(); q.st = 'bad'; q.t = 0; acDraw(); }
+    loadMedia('corner', x.voice.id, 'voice', 'full', function (e) {
+      if (!live()) return; if (!acAu) { acAu = new Audio(); ['timeupdate', 'ended', 'playing', 'pause', 'error'].forEach(function (n) { acAu.addEventListener(n, function () { if (acAu.on) acAu.on(n); }); }); }
+      acAu.on = function (n) {
+        if (!live()) return; var d = isFinite(acAu.duration) && acAu.duration > 0 ? acAu.duration : x.voice.dur || 1;
+        if (n === 'playing' && q.st !== 'play') { clearTimeout(AC.slowT); q.st = 'play'; q.slow = false; acDraw(); }
+        else if (n === 'timeupdate') { q.t = acAu.currentTime; q.frac = q.t / d; acPaint(q); } else if (n === 'ended') acEnd(q); else if (n === 'error') bad();
+        else if (n === 'pause' && !acAu.ended && q.st === 'play') { q.run = 0; q.st = 'pause'; acDraw(); } // the phone stopped it: a call, or the headphones came out
+      };
+      if (acAu.src !== e.url) acAu.src = e.url; if (Math.abs(acAu.currentTime - k) > .3) acAu.currentTime = k; else if (!k) acAu.currentTime = 0;
+      var p = acAu.play(); if (p) p.catch(function (err) { if (err && err.name !== 'AbortError') bad(); });
+      var y = q.list[q.i + 1]; if (y) loadMedia('corner', y.voice.id, 'voice', 'full', function () {}, function () {}); // the next one is here before this one ends
+    }, bad);
+  }
+  function acEnd(q) {
+    q.run = 0; q.t = q.frac = 0; if (q.i + 1 < q.list.length) { q.i++; acResume(q); return; }
+    q.st = 'end'; q.i = 0; if (q === AC.one) AC.at = 0; acDraw(); acShow();
+  }
+  /** A new point of a long page: its beginning comes to the top. A page that is on the screen whole does not move. */
+  function acShow() { if (S.view !== 'corner' || L.scrollHeight - L.clientHeight < 2) return; var e = BOX.querySelector('.ac-card, .ac-say'), y = e && L.scrollTop + e.getBoundingClientRect().top - L.getBoundingClientRect().top - parseFloat(getComputedStyle(L).paddingTop); if (e) L.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  /* The room's own rules reach here too: whatever stops its sounds (leaving, another room, a recording) stops this one. Our own calls go around it. */
+  var acStop0 = stopPlayer, acSay0 = stopSay, acPaint0 = paintSay;
+  stopPlayer = function () { acHush(); AC.whole = AC.one = null; acStop0(); };
+  stopSay = function () { if (/^ac-/.test(speech.id)) acPause(); acSay0(); };
+  paintSay = function () {
+    acPaint0(); [AC.one, AC.whole].forEach(function (q) {
+      if (!q || !q.phone || q.st !== 'play' || !q.run) return;
+      if (!speech.id) { if (speech.n === q.n) acEnd(q); else { q.run = 0; q.st = 'pause'; acDraw(); } return; }
+      q.frac = (speech.done + (speech.at ? Math.min(speech.len, (Date.now() - speech.at) / 1000 * 13) : 0)) / (speech.total || 1); acPaint(q);
+    });
+  };
+  document.addEventListener('visibilitychange', function () { if (document.hidden && (acOn(AC.whole) || acOn(AC.one))) acPause(); });
+  /** From the menu: always the edition on top, from its beginning. */
+  function acEnter() { AC.ed = AC.at = 0; AC.list = false; AC.part = ''; AC.whole = AC.one = null; AC.seen = ''; AC.fresh = true; goView('corner'); }
 
   /* ---------- search: old messages too. The server looks, only when he asks; nothing about it is kept on the phone ---------- */
   var findN = 0, JUMP = null;
