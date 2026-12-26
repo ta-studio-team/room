@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-aMEC8dUfVAhNTtcJMXapqd5kXukuW1RhuYrL/mnGR1I=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-NAuYnw45qETf18OL/oNEm7jE0FcaMZAzyMO8j6gOTSU=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-3KmViwaoXsRJuOVsYSknjBEkkVBBshZt5hNKmc+GdR0='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-aMEC8dUfVAhNTtcJMXapqd5kXukuW1RhuYrL/mnGR1I=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-cJ7AW2lIYVQ4FI8C+IqczPyM4IO4n/ulJ0DRVTlXPWQ=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-658pmf3Jvod0uCshZaQPChfgB6zkwdGBZ1ufHjphTEs='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -570,6 +570,17 @@ body:has(.cbar) #back { display: none; }
 /* the waiting line with large text: the words wrap, and "לראות" is always whole */
 #strip { height: auto; min-height: 72px; background: linear-gradient(var(--paper) calc(100% - 10px), transparent); } .pill { height: auto; min-height: 58px; padding-block: 6px; } .pill b { white-space: normal; min-width: 0; } .pill b.cue { white-space: nowrap; }
 body.has-strip main { padding-top: calc(var(--head-h) + var(--safe-t) + var(--sh, 72px) + 8px); } body.has-strip #net { top: calc(var(--head-h) + var(--safe-t) + var(--sh, 72px) + 2px); }
+/* from the waiting list to the message, and back */
+.wo { width: 100%; margin-top: 16px; padding: 14px 16px 12px; display: block; text-align: start; border-radius: 22px; background: #1C2A4C; color: var(--ink); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } [data-theme="paper"] .wo { background: #F1EBE0; } .wo:active { transform: scale(.985); }
+.wo > span:not(.rn-by, .wo-go) { display: block; overflow-wrap: anywhere; } #sheet .wo .rn-by { margin: 0 0 10px; } #sheet .wo .rn-dec b { display: block; }
+.wo-go { margin-top: 12px; min-height: 32px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; font: 600 calc(18px * var(--k))/1.2 var(--display); color: var(--accent-text); } .wo-go .rn-go { border-color: currentColor; }
+#wb { position: relative; z-index: 4; flex: none; max-height: 56dvh; display: flex; flex-direction: column; gap: 14px; padding: 14px 12px; border-radius: 22px 22px 0 0; background: var(--card); box-shadow: 0 -8px 24px -12px rgb(var(--shade) / .28); }
+.wb-in { flex: 0 1 auto; min-height: 0; overflow-y: auto; } .wb-in > p:last-child { margin-bottom: 0 !important; }
+#wb p { margin: 0 4px 10px; overflow-wrap: anywhere; } .wb-t { font: 600 calc(19px * var(--k))/1.25 var(--display); } .wb-d, .wb-n { font-size: calc(17px * var(--k)); line-height: 1.35; color: var(--ink-2); } .wb-q { padding-inline-start: 14px; border-inline-start: 4px solid var(--accent); font-size: calc(18px * var(--k)); line-height: 1.4; }
+.wb-a { display: flex; flex-wrap: wrap; gap: 14px; } #wb .wb-a > button { flex: 1 1 calc(130px * var(--k)); width: auto; min-width: 0; min-height: 60px; margin: 0; padding: 8px 10px; }
+#wb .wb-b { flex: none; margin: 0; min-height: 56px; background: var(--key); color: var(--key-ink); } #wb .rn-got { margin: 0; }
+@media (max-height: 600px) { body:has(#text:focus) #wb { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wo:active { transform: none; } }
 /* פינת הבינה המלאכותית, direction A, final. Room tokens only. Everything starts with ac-, nothing of the room is changed.
    #msgs gets the class "ac" while the corner is open; the main screen also gets "ac-home", an open part "ac-part". */
 main:has(> #msgs.ac) { padding-bottom: 8px; } #msgs.ac { flex: 1 0 auto; } #msgs.ac > * { flex: none; min-width: 0; overflow-wrap: anywhere; }
@@ -1367,7 +1378,7 @@ var Tri3D = (function () {
     L.scrollTo({ top: Math.max(0, top), behavior: Tri3D.reduced() ? 'auto' : 'smooth' });
     a.classList.add('sel', 'found'); setTimeout(function () { a.classList.remove('sel', 'found'); }, 1800);
   }
-  $('strip').addEventListener('click', function () { var w = STR.length ? STR : asks(); if (w.length === 1 && w[0].m) askGo(w[0]); else if (w.length) askSheet(w); }); // one question: straight to it, as always
+  $('strip').addEventListener('click', function () { var w = STR.length ? STR : asks(); if (w.length === 1 && w[0].m) waitOne(w[0]); else if (w.length) askSheet(w); }); // one question: straight to it, as always
 
   /* ---------- who is typing: only from the server's `typing` field, never simulated ---------- */
 
@@ -3054,7 +3065,7 @@ var Tri3D = (function () {
     var r = a.getBoundingClientRect(), see = Math.min(r.bottom, end) - Math.max(r.top, top); return r.height > 0 && see >= Math.min(r.height * .6, (end - top) / 2);
   }
   function vqLook() {
-    VQT = 0; var w = S.view || S.noAccess || document.hidden || sh.open || $('viewer').open || Date.now() - HERE > 6e4 ? [] : waiting(S.room).filter(function (m) { return !m.ask; }), now = Date.now(), was = VQS, any = false; VQS = {}; if (!w.length) return;
+    VQT = 0; var w = S.view || S.noAccess || document.hidden || sh.open || WB || $('viewer').open || Date.now() - HERE > 6e4 ? [] : waiting(S.room).filter(function (m) { return !m.ask; }), now = Date.now(), was = VQS, any = false; VQS = {}; if (!w.length) return;
     var v = window.visualViewport, s = $('strip'), top = Math.max(L.getBoundingClientRect().top, $('head').getBoundingClientRect().bottom, s.hidden ? 0 : s.getBoundingClientRect().bottom);
     var end = Math.min(L.getBoundingClientRect().bottom, $('foot').hidden ? 1e9 : $('foot').getBoundingClientRect().top, v ? v.offsetTop + v.height : 1e9), done = [];
     w.forEach(function (m) { if (!vqOn(m.id, top, end)) return; any = true; VQS[m.id] = was[m.id] || now; if (now - VQS[m.id] >= VQMS) done.push(m.id); });
@@ -3084,7 +3095,7 @@ var Tri3D = (function () {
     var id = String((e && e.detail) || ''), n = 0;
     (function go() {
       if (!started) { if (++n < 60) setTimeout(go, 250); return; }
-      if (id === 'private' || id === 'team') { switchRoom(id); return; }
+      if (id === 'private' || id === 'team') { ringGo(id); return; }
       if (!FLAGS.pairs || !/^[a-z]+-[a-z]+$/.test(id)) return;
       ask2('Pairs', [], function (r) { var p = (r.pairs || []).filter(function (x) { return x.id === id; })[0]; if (p) goView('pair', p); else goView('pairs'); }, function () { goView('pairs'); });
     })();
@@ -3230,15 +3241,15 @@ var Tri3D = (function () {
     return ['team', 'private'].map(function (r) { var m = S.cache[r].filter(function (x) { return x.id === k; })[0]; return m && { m: m, room: r }; }).filter(Boolean)[0] || null;
   }
   function waitNext(q) { if (!WL || !sh.open || WL.list[WL.at] !== q) return; WL.last = q; WL.note = ''; WL.at++; waitDraw(true); }
-  function waitDraw(up) {
+  function waitDraw(up) { WP = null;
     while (WL.at < WL.list.length && !waitItem(WL.list[WL.at])) WL.at++;
     var n = WL.list.length, a = WL.at < n ? waitItem(WL.list[WL.at]) : null, last = WL.last && ['team', 'private'].map(function (r) { var m = S.cache[r].filter(function (x) { return x.id === WL.last; })[0]; return m && [m, r]; }).filter(Boolean)[0];
-    var free = function (f) { return function () { if (rnFree()) f(); }; }, who = a && (a.c ? a.c.last : a.prop ? 'תמיר' : a.m.author), el;
+    var free = function (f) { return function () { if (rnFree()) f(); }; }, el;
     if (!a) el = [h('p', { cls: 'rn-t rn-all' }, 'זה הכול, אין עוד דברים שמחכים.')];
-    else if (a.m) el = a.m.ask ? askHead(a.m).concat(askButtons(a.m, a.room)) : [h('p', { cls: 'rn-t' + (askWords(a).length > 90 ? ' rn-long' : ''), dir: 'auto' }, rich(askWords(a))), rnTap(act('לענות', null, 'send rn-one'), free(function () { askOther(a.m, a.room); })), rnTap(h('button', { cls: 'rn-other' }, 'סגרנו'), free(function () { RNB = Date.now() + 1000; topic(a.room, a.m.id, false); WL.last = ''; WL.at++; waitDraw(true); }))];
-    else el = [h('p', { cls: 'rn-t', dir: 'auto' }, askWords(a)), h('p', { cls: 'rn-w' }, 'מחכה לאישור שלך.'), act('לפתוח', free(function () { askGo(a); }), 'send rn-one')];
+    else if (a.m) el = a.m.ask ? [waitRow(a, askHead(a.m))].concat(askButtons(a.m, a.room)) : [waitRow(a, [h('p', { cls: 'rn-t' + (askWords(a).length > 90 ? ' rn-long' : ''), dir: 'auto' }, rich(askWords(a)))]), rnTap(act('לענות', null, 'send rn-one'), free(function () { askOther(a.m, a.room); })), rnTap(h('button', { cls: 'rn-other' }, 'סגרנו'), free(function () { RNB = Date.now() + 1000; topic(a.room, a.m.id, false); WL.last = ''; WL.at++; waitDraw(true); }))];
+    else el = [waitRow(a, [h('p', { cls: 'rn-t', dir: 'auto' }, askWords(a)), h('p', { cls: 'rn-w' }, 'מחכה לאישור שלך.')]), act('לפתוח', free(function () { waitOpen(a); }), 'send rn-one')];
     open('מחכה לך', h('div', { cls: 'rn-top' }, h('h2', {}, 'מחכה לך'), a ? h('span', {}, (WL.at + 1) + ' מתוך ' + n) : null), last && (AN[last[0].id] || last[0].ask && askNow(last[0]).answer) ? askGot(last[0], last[1], true) : null, WL.note ? h('p', { cls: 'rn-w', role: 'status' }, WL.note) : null,
-      h('div', { cls: 'rn-body' + (up ? ' rn-up' : '') }, a ? h('div', { cls: 'rn-by' }, tok(who), h('span', {}, nm(who) + (a.m ? (a.room === 'private' ? ', בחדר הפרטי' : ', בחדר הצוות') : ''))) : null, el),
+      h('div', { cls: 'rn-body' + (up ? ' rn-up' : '') }, el),
       !a && (S.now || []).length ? act('מה קורה עכשיו', nowSheet, 'quiet') : null,
       h('div', { cls: 'rn-end' }, a && WL.at + 1 < n ? act('אחר כך', free(function () { RNB = Date.now() + 1000; delete EDIT[WL.list[WL.at]]; WL.last = ''; WL.note = ''; WL.at++; waitDraw(true); })) : null, act('סגור', free(close), 'quiet')));
   }
@@ -3246,7 +3257,7 @@ var Tri3D = (function () {
 
   /* ---- the line at the top: not while the question itself is on the screen ---- */
   function stripList() {
-    if (S.view) return []; var top = $('head').getBoundingClientRect().bottom, end = $('foot').hidden ? innerHeight : $('foot').getBoundingClientRect().top;
+    if (S.view || WB && WB.on) return []; var top = $('head').getBoundingClientRect().bottom, end = $('foot').hidden ? innerHeight : $('foot').getBoundingClientRect().top;
     return asks().filter(function (a) { return !(a.m && a.m.ask && a.room === S.room && vqOn(a.m.id, top, end)); });
   }
   function stripKey(l) { return l.map(waitKey).join('|'); }
@@ -3361,6 +3372,92 @@ var Tri3D = (function () {
   var backOld1 = BACK.old; BACK.old = function () { if (ARG && ARG.board) goView('board'); else backOld1(); };
   /* The line at the top grows with large text, and the conversation starts under it. */
   if ('ResizeObserver' in window) { var stripH = 72; new ResizeObserver(function () { var n = $('strip').offsetHeight; if (!n || n === stripH) return; var d = n - stripH; stripH = n; document.body.style.setProperty('--sh', n + 'px'); if (L.scrollTop > 0) L.scrollTop += d; }).observe($('strip')); }
+
+  /* ---------- from the waiting list to the message itself, and back ----------
+     The row of an item is one big button. A closing question opens the message the topic began with. While he is there, WB holds the way back
+     {wl, key, m, room, to: the message that was opened, room0, y: where he was, top: the scroll of the list, at, on, note, left}, and the answers stand in #wb, above the composer. */
+  var WB = null, WP = null; // WP: an old message that is on its way
+  /** The message the item is about: of a closing question, what it closes. His own tap or an earlier closing question lead further up. */
+  function waitOrigin(a) {
+    var m = a.m, by = {}, id = m.id, x, n = 0; if (!(m.ask && m.ask.kind === 'close' && m.replyTo)) return id;
+    (S.cache[a.room] || []).forEach(function (y) { by[y.id] = y; }); id = m.replyTo; x = by[id];
+    while (x && x.replyTo && (x.author === S.me || x.ask && x.ask.kind === 'close') && n++ < 20) { id = x.replyTo; x = by[id]; }
+    return id;
+  }
+  function waitRow(a, kids) {
+    var who = a.c ? a.c.last : a.prop ? 'תמיר' : a.m.author, flat = kids.filter(Boolean).map(function (e) { // a link inside would be a button in a button
+      var s = h('span', { cls: e.className, dir: e.getAttribute('dir') }); while (e.firstChild) s.append(e.firstChild); s.querySelectorAll('a').forEach(function (l) { l.replaceWith.apply(l, [].slice.call(l.childNodes)); }); return s; });
+    return rnTap(h('button', { cls: 'wo' }, h('span', { cls: 'rn-by' }, tok(who), h('span', {}, nm(who) + (a.m ? (a.room === 'private' ? ', בחדר הפרטי' : ', בחדר הצוות') : ''))), flat,
+      h('span', { cls: 'wo-go' }, h('span', {}, a.c ? 'לפתיחת הכרטיס' : a.prop ? 'לפתיחת ההצעה' : 'לפתיחת ההודעה'), rnGo())), function () { if (rnFree()) waitOpen(a); });
+  }
+  /** The line at the top with one question: straight to it. A closing question goes to what it closes. */
+  function waitOne(a) { if (a.m && waitOrigin(a) !== a.m.id) { WL = { list: [waitKey(a)], at: 0, last: '', note: '' }; waitOpen(a); } else askGo(a); }
+  function waitOpen(a) {
+    if (WP || S.rec || S.noAccess) return; var k = waitKey(a), now = waitItem(k); if (!now) { WL.note = 'הדבר הזה כבר לא מחכה לך.'; waitDraw(); return; } a = now;
+    var w = { wl: WL, key: k, m: a.m || null, room: a.room || '', to: '', room0: S.room, y: L.scrollTop, top: sh.scrollTop, note: '', left: '', on: false };
+    if (!a.m) { waitGo(w, function () { askGo(a); }); return; }
+    var id = waitOrigin(a), here = function (x) { return S.cache[a.room].some(function (m) { return m.id === x; }); };
+    if (id === a.m.id || here(id)) { waitAt(w, id); return; }
+    var g = sh.querySelector('.wo-go > span'), t = WP = {}; if (g) { g.textContent = 'פותח את ההודעה'; g.setAttribute('role', 'status'); } else toast('פותח את ההודעה');
+    var end = function () { var ok = WP === t && !S.noAccess && !S.rec; if (WP === t) WP = null; clearTimeout(t.tm); return ok; };
+    var bad = function (e) {
+      if (e && e.message === 'denied') { WP = null; clearTimeout(t.tm); denied(); return; } if (!end()) return; var p = (S.previews[a.room] || {})[id], gone = e && e.message === 'not_found';
+      w.note = !gone ? 'ההודעה המקורית לא נטענה. אפשר לנסות שוב מהרשימה.' : p && p.text ? 'ההודעה המקורית כבר לא בחדר. זה מה שנשאר ממנה.' : 'ההודעה המקורית כבר לא בחדר. למעלה מופיעה ההודעה שמחכה לך.';
+      if (p && p.text) w.left = nm(p.author) + ', ' + p.text; hideToast(); waitAt(w, a.m.id);
+    };
+    t.tm = setTimeout(function () { bad(null); }, 15000);
+    ask2('Around', [a.room, id], function (r) {
+      if (!end()) return; hideToast(); w.to = id;
+      waitGo(w, function () { DATA['old|' + a.room + '|' + id] = r; OWN.old = true; old(a.room, id); OWN.old = 'once'; ARG.link = a.room; });
+    }, bad);
+  }
+  function waitAt(w, id) {
+    w.to = id; waitGo(w, function () { close(); if (w.room !== S.room || S.view) switchRoom(w.room); setTimeout(function () { if (WB !== w || S.view) return; waitLand(BOX.querySelector('article[data-id="' + needAt(id) + '"]') ? id : w.m.id); }, 80); });
+  }
+  /** At once and not in a glide: a list that arrives in the middle of a glide stops it half way. */
+  function waitLand(id) {
+    jump(id); var a = BOX.querySelector('article[data-id="' + needAt(id) + '"]'); if (a) L.scrollTo({ top: Math.max(0, L.scrollTop + a.getBoundingClientRect().top - L.getBoundingClientRect().top - parseFloat(getComputedStyle(L).paddingTop) - 8), behavior: 'instant' });
+  }
+  function waitPlace() { return S.room + '|' + (S.view || '') + '|' + (ARG && S.view ? ARG.id : ''); }
+  function waitGo(w, f) { w.on = false; WB = w; f(); w.at = waitPlace(); w.on = true; RNB = Date.now() + 600; chrome(); }
+  function waitEnd() { WB = null; }
+  /** The list again: the same item at the same height, and the room behind it as it was. What he answered is not in it any more. */
+  function waitBack() {
+    var w = WB; if (!w || S.rec) return; WB = null;
+    if (S.view || S.room !== w.room0) switchRoom(w.room0); S.toBottom = false; newMoved(); L.scrollTop = w.y;
+    WL = w.wl; WL.last = ''; WL.note = ''; asks().map(waitKey).forEach(function (k) { if (WL.list.indexOf(k) < 0) WL.list.push(k); });
+    RNB = Date.now() + 600; waitDraw(); chrome(); if (WL.list[WL.at] === w.key) sh.scrollTop = w.top;
+  }
+  HOLD.push(function () { if (!WB || !WB.on) return false; waitBack(); return true; });
+  function waitBar() {
+    var b = $('wb'), w = WB && WB.on ? WB : null, m = w && w.m, x, st, kids = []; if (w && S.view) $('back').firstElementChild.textContent = 'חזרה לרשימה';
+    if (!w || S.view && !m) { if (b) b.remove(); return; }
+    m = (S.cache[w.room] || []).filter(function (y) { return y.id === m.id; })[0] || m; x = m.ask ? askShows(m) : !!waitItem(w.key); st = JSON.stringify([w.key, w.at, w.note, x, askSig(m), m.closed ? 1 : 0]);
+    if (b && b.dataset.k === st) return; if (!b) { b = h('section', { id: 'wb', 'aria-label': 'מהרשימה של מה שמחכה לך' }); $('back').before(b); } b.dataset.k = st;
+    if (w.note) kids.push(h('p', { cls: 'wb-n', role: 'status' }, w.note)); if (w.left) kids.push(h('p', { cls: 'wb-q', dir: 'auto' }, w.left));
+    if (m.ask && w.to !== m.id) { // the question itself is further down, so it is asked here
+      kids.push(h('p', { cls: 'wb-t', dir: 'auto' }, 'לסגור את הנושא, ' + m.ask.topic)); if (m.ask.decision) kids.push(h('p', { cls: 'wb-d', dir: 'auto' }, 'מה הוחלט, ' + m.ask.decision));
+      kids.push(x ? h('div', { cls: 'wb-a' }, askButtons(m, w.room)) : askGot(m, w.room, true));
+    } else if (!m.ask) kids.push(x ? h('div', { cls: 'wb-a' }, rnTap(act('לענות', null, 'send rn-one'), function () { if (rnFree()) askOther(m, w.room); }), rnTap(h('button', { cls: 'rn-other' }, 'סגרנו'), function () { if (!rnFree()) return; RNB = Date.now() + 1000; topic(w.room, m.id, false); }))
+      : h('p', { cls: 'wb-n', role: 'status' }, m.closed ? 'סגרנו.' : 'ענית.'));
+    b.replaceChildren.apply(b, [kids.length ? h('div', { cls: 'wb-in' }, kids) : null, S.view ? null : act('חזרה לרשימה', waitBack, 'wb-b')].filter(Boolean));
+    var box = b.querySelector('.wb-in'), d = b.querySelector('.wb-d'); if (d && box.scrollHeight > box.clientHeight + 1) d.remove(); // very large letters: the answers come before the decision, which stands in the list
+  }
+  var chrome1 = chrome; chrome = function () { if (WB && WB.on && waitPlace() !== WB.at) waitEnd(); chrome1(); waitBar(); }; // he went on by himself: there is no list to go back to
+  var depth1 = depth; depth = function () { return depth1() + (WB && WB.on ? S.view ? 1 : 2 : 0); }; // the phone's Back button leads to the list
+  var askOther1 = askOther; askOther = function (m, room) { var w = WB; if (!w || !w.on) { askOther1(m, room); return; } w.on = false; askOther1(m, room); w.to = m.id; w.at = waitPlace(); w.on = true; chrome(); };
+  sh.addEventListener('close', function () { WP = null; });
+
+  /* A tap on a notification: one new message = that message, several = the line above the first of them, none = the last one. Also when this room was already open. */
+  function ringGo(room) {
+    var t = Date.now(), n = 0; if (S.rec) return; if ($('viewer').open) closeViewer(); close(); if (WB) waitEnd();
+    if (room !== S.room || S.view) switchRoom(room); else { S.toBottom = true; roomOpen(room); render(); poll(true); }
+    (function at() {
+      if (S.room !== room || S.view || S.noAccess || OPN && OPN.moved) return; if (!(S.lastOk > t)) { if (++n < 60) setTimeout(at, 250); return; }
+      var N = NEWL[room], ids = N ? Object.keys(N.ids) : [], l = S.cache[room].filter(function (m) { return m.author !== S.me && !/^auto-/.test(m.id); }), last = l[l.length - 1];
+      if (ids.length > 1) newGo(); else if (ids[0] || last) waitLand(ids[0] || last.id);
+    })();
+  }
 
   /* ---------- wiring ---------- */
 
