@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-aMEC8dUfVAhNTtcJMXapqd5kXukuW1RhuYrL/mnGR1I=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-cJ7AW2lIYVQ4FI8C+IqczPyM4IO4n/ulJ0DRVTlXPWQ=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-658pmf3Jvod0uCshZaQPChfgB6zkwdGBZ1ufHjphTEs='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-aMEC8dUfVAhNTtcJMXapqd5kXukuW1RhuYrL/mnGR1I=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-bCC2gwnevsrLI3Y0YoLuKl0K7gJPG+8bLR/njiQp4ek=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-658pmf3Jvod0uCshZaQPChfgB6zkwdGBZ1ufHjphTEs='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -1124,23 +1124,49 @@ var Tri3D = (function () {
     return out;
   }
 
+  /** The closing line without a regex that can go back and forth: every place is looked at once. Same rule and same result as before. */
+  function sumCut(t) { // where the last "סיכום" that opens a line or a sentence starts, or -1
+    var i = t.length, W = /\s/;
+    while (i > 0 && (i = t.lastIndexOf('סיכום', i - 1)) >= 0) {
+      if (/[א-ת]/.test(t.charAt(i + 5))) continue;
+      var p = i; if (t.slice(Math.max(0, p - 2), p) === '**') p -= 2;
+      var q = p, line = false, flat = true;
+      while (q > 0 && W.test(t.charAt(q - 1))) { q--; if (flat && t.charAt(q) === '\n') line = true; else if (t.charAt(q) !== ' ' && t.charAt(q) !== '\t' && !line) flat = false; }
+      if (line || !q && flat || q && q < p && /[.!?]/.test(t.charAt(q - 1))) return p;
+    }
+    return -1;
+  }
+  function sumParts(t) { // [decision, next step, open] or null
+    var h = /^\*{0,2}סיכום[^\n:,.]{0,24}[:,.]?\*{0,2}\s*\*{0,2}הוחלט/.exec(t); if (!h) return null;
+    var skip = function (i) { // up to two stars, spaces, one : or , and spaces
+      for (var n = 0; n < 2 && t.charAt(i) === '*'; n++) i++;
+      while (/\s/.test(t.charAt(i))) i++; if (/[:,]/.test(t.charAt(i))) i++; while (/\s/.test(t.charAt(i))) i++; return i; };
+    var back = function (from, e, words) { // the part ends before these words, stars and signs. At least one character stays
+      words.forEach(function (g) { for (var k = 0; k < g.length; k++) if (t.slice(Math.max(from, e - g[k].length), e) === g[k]) { e -= g[k].length; break; } });
+      for (var n = 0; n < 2 && e > from && t.charAt(e - 1) === '*'; n++) e--;
+      while (e > from && /[\s.;,|\/]/.test(t.charAt(e - 1))) e--; return Math.max(e, from + 1); };
+    var a = skip(h[0].length), x = t.indexOf('צעד הבא', a + 1); if (x < 0) return null;
+    var b = skip(x + 7), y = t.indexOf('פתוח', b + 1); if (y < 0) return null;
+    var c = skip(y + 4); if (c >= t.length) return null;
+    return [t.slice(a, back(a, x, [['ה']])), t.slice(b, back(b, y, [['עוד ', 'נשאר ', 'עדיין '], ['מה ']])), t.slice(c)];
+  }
+
   /**
    * The closing line of a discussion becomes a card: "סיכום: הוחלט ... הצעד הבא ... אצל <שם>. פתוח ...".
    * All three parts must be there, in this order, at the end of the message. Anything else stays plain text.
    */
   function body(m) { // a closing line sent as a voice message counts too
-    var t = m.text || (m.attachment && m.attachment.kind === 'voice' && m.transcript) || '', cut = -1, re = /(?:^|\n|[.!?]\s+)[ \t]*(?:\*\*)?סיכום(?![א-ת])/g, x;
-    while ((x = re.exec(t))) cut = x.index + x[0].search(/\*{0,2}סיכום/);
+    var t = m.text || (m.attachment && m.attachment.kind === 'voice' && m.transcript) || '', cut = sumCut(t);
     if (cut < 0) return { text: t };
-    var r = /^\*{0,2}סיכום[^\n:,.]{0,24}[:,.]?\*{0,2}\s*\*{0,2}הוחלט\*{0,2}\s*[:,]?\s*([\s\S]+?)[\s.;,|/]*\*{0,2}(?:ה)?צעד הבא\*{0,2}\s*[:,]?\s*([\s\S]+?)[\s.;,|/]*\*{0,2}(?:מה )?(?:עוד |נשאר |עדיין )?פתוח\*{0,2}\s*[:,]?\s*([\s\S]+)$/.exec(t.slice(cut));
-    if (!r || r[1].length > 600 || r[2].length > 600 || r[3].length > 900) return { text: t };
-    var nx = r[2], own = '', names = S.members.team.length ? S.members.team : Object.keys(CODE);
+    var r = sumParts(t.slice(cut, cut + 2400));
+    if (!r || r[0].length > 600 || r[1].length > 600 || r[2].length > 900) return { text: t };
+    var nx = r[1], own = '', names = S.members.team.length ? S.members.team : Object.keys(CODE);
     names.forEach(function (n) {
       if (own || n === 'all') return;
       var e = n === 'הפנומן' ? '(?:הפנומן|נובה)' : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), o = new RegExp('[\\s,]*\\(?(?:אצל|אחראי(?:ת)?|באחריות)\\s*[:,]?\\s*' + e + '\\)?\\s*$').exec(nx);
       if (o) { own = n; nx = nx.slice(0, o.index); }
     });
-    return { text: t.slice(0, cut).trim(), sum: { dec: r[1].trim(), next: nx.trim(), owner: own, open: r[3].trim().replace(/\.$/, '') } };
+    return { text: t.slice(0, cut).trim(), sum: { dec: r[0].trim(), next: nx.trim(), owner: own, open: r[2].trim().replace(/\.$/, '') } };
   }
 
   /* ---------- rendering ---------- */
@@ -3166,6 +3192,8 @@ var Tri3D = (function () {
     return b;
   }
   function rnFree() { return Date.now() >= RNB; }
+  /** After an answer the message gets smaller, so the second tap of a double tap is on something else (the menu, a link). It does nothing there. */
+  document.addEventListener('click', function (e) { if (!rnFree() && e.target.closest && e.target.closest('#msgs, #sheet, #wb')) { e.preventDefault(); e.stopPropagation(); } }, true);
   /** One answer. A close question has one big button and one quiet one. */
   function askButtons(m, room) {
     var a = askNow(m), was = a.answer && EDIT[m.id] ? a.answer.n : 0, yn = a.options.length === 2 && a.options.indexOf('כן') >= 0 && a.options.indexOf('לא') >= 0;
