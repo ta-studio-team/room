@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-8IQmOoRhXsoOph/1WtwwianmnbIdqI91AxolISSEByk=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-KU/SzSu1dsUpWekUEDwcJxEcYs/mOXHV2IozSHuIXV4=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-jgT1bO0g8nxavFOaA8FqhkPk8WFOG3pPoqF7NSlCRSc='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-TXSXpwdFH7scSwcuUuMhhvhpRuyxsgfMm433F7CTOFE=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-l9d2P6cvzEHDLsypSYi0jVGZB3dPC5a7vddx45s39io=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-uxbvAxhRt8Mf2Kp/i6e3aRpULN/q15qWlBxMtbL/qDA='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -595,6 +595,82 @@ body.undoing #list { padding-bottom: 92px; }
 #undo { position: absolute; z-index: 6; inset-inline: 12px; bottom: 100px; min-height: 76px; padding: 8px; padding-inline-start: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 22px; background: var(--key); color: var(--key-ink); font: 600 calc(19px * var(--k))/1.2 var(--display); box-shadow: var(--lift-2); } #undo[hidden] { display: none; }
 #undo button { min-width: 132px; min-height: 60px; padding: 0 18px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font: 600 calc(21px * var(--k))/1.1 var(--display); } #undo button:active { transform: scale(.97); }
 @media (min-width: 760px) { #editbar > div { flex: 1 1 200px; } #editbar button { flex: none; min-width: 150px; } }
+/* סבב דעות, חדר צדדי, הקראה של מה שמחכה, התראה שקטה.
+   Loaded after the room's own styles. Only new names (rd-), the room's tokens and its rn- parts. Orange = the recommended answer only. */
+.rd-card { width: 100%; margin-bottom: 16px; padding: 16px; border-radius: 22px; background: #1C2A4C; color: var(--ink); overflow-wrap: anywhere; } [data-theme="paper"] .rd-card { background: #F7F9FD; }
+.rd-card > :first-child { margin-top: 0; }
+.rd-card h3 { margin: 0; font: 600 calc(23px * var(--kh))/1.26 var(--display); text-wrap: pretty; }
+.rd-k { margin: 0 0 4px; display: flex; align-items: center; gap: 9px; font: 500 calc(17px * var(--k))/1.3 var(--display); color: var(--ink-2); }
+.rd-n { margin: 4px 0 0; font-size: calc(18px * var(--k)); line-height: 1.4; color: var(--ink-2); }
+
+/* who answered: one row each, the short words of the answer, a tap opens all of it */
+.rd-l { margin: 14px 0 0; display: grid; gap: 10px; }
+.rd-p { --m: var(--chief); width: 100%; min-height: 76px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; border-radius: 18px; text-align: start; background: color-mix(in srgb, var(--m) 14%, var(--card)); color: var(--ink); touch-action: manipulation; }
+[data-theme="paper"] .rd-p { background: color-mix(in srgb, var(--m) 10%, #FFFFFF); }
+.rd-card [data-a="jinny"], .rd-d [data-a="jinny"] { --m: var(--jinny); } .rd-card [data-a="phen"], .rd-d [data-a="phen"] { --m: var(--phen); } .rd-card [data-a="muse"], .rd-d [data-a="muse"] { --m: var(--muse); }
+.rd-p .tok { width: 40px; height: 40px; align-self: flex-start; } .rd-p > span:nth-of-type(2) { flex: 1; min-width: 0; }
+.rd-p b, .rd-c b { display: block; font: 600 calc(17px * var(--k))/1.25 var(--display); color: var(--m); }
+.rd-p i.rn-go { transition: transform 160ms var(--out); } .rd-p[aria-expanded="true"] i.rn-go { transform: rotate(-45deg); }
+.rd-p[aria-expanded="true"] { border-radius: 18px 18px 0 0; }
+.rd-o { --m: var(--chief); margin-top: -10px; padding: 2px 14px 14px; border-radius: 0 0 18px 18px; background: color-mix(in srgb, var(--m) 14%, var(--card)); } [data-theme="paper"] .rd-o { background: color-mix(in srgb, var(--m) 10%, #FFFFFF); }
+.rd-o > p { margin: 0; }
+.rd-c { --m: var(--chief); margin-top: 12px; padding-inline-start: 12px; display: flex; gap: 10px; border-inline-start: 4px solid var(--m); } .rd-c .tok { width: 30px; height: 30px; } .rd-c p { margin: 0; font-size: calc(18px * var(--k)); line-height: 1.38; }
+/* who has not answered yet: the whole face, with an empty ring in the place of the check */
+.rd-w { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 calc(18px * var(--k))/1.3 var(--display); color: var(--ink-2); } .rd-w > span:last-child { flex: 1 1 calc(150px * var(--k)); min-width: 0; }
+.rd-w .tok { width: 34px; height: 34px; } .rd-f { display: flex; gap: 6px; } 
+.rd-two { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; } .rd-two .rn-other { flex: 1 1 calc(120px * var(--k)); width: auto; margin: 0; }
+.rd-p.rd-me, [data-theme="paper"] .rd-p.rd-me { background: var(--own); color: var(--own-ink); } .rd-p.rd-me b { color: inherit; }
+.rd-yes .rn-a { font-size: calc(24px * var(--kh)); }
+
+/* the closing card: the idea in one sentence, one quiet line for each person, the recommendation, the answer. All of it on the first screen */
+.rd-i { margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.rd-i li { --m: var(--chief); display: flex; align-items: center; gap: 8px; font-size: calc(18px * var(--k)); line-height: 1.3; color: var(--ink-2); } .rd-i .tok { width: 26px; height: 26px; } .rd-i b { flex: none; font: 600 calc(17px * var(--k))/1.3 var(--display); color: var(--m); } .rd-i li > span:not(.tok, .rd-t) { flex: 0 1 auto; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-t { flex: 0 1 auto; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 3px 9px; border-radius: 9px; background: rgb(127 140 170 / .2); color: var(--ink); font: 500 calc(16px * var(--k))/1.2 var(--display); } .rd-p b .rd-t { display: inline-block; margin-inline-start: 6px; } .rd-i li:has(.rd-t) { flex-wrap: wrap; } .rd-p b { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.rd-r { margin: 12px 0 0; padding-inline-start: 14px; border-inline-start: 4px solid rgb(127 140 170 / .5); font-size: calc(19px * var(--k)); line-height: 1.4; } .rd-r b { display: block; font: 600 calc(17px * var(--k))/1.3 var(--display); color: var(--ink-2); }
+.rd-g { width: 100%; min-height: 56px; padding: 8px 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: start; font: 600 calc(18px * var(--k))/1.25 var(--display); color: var(--ink-2); touch-action: manipulation; } .rd-g .rn-go { border-color: currentColor; }
+.rd-r + .rd-g { padding-inline-start: 18px; } .rd-g + .rn-as { margin-top: 8px; }
+.rd-m { width: 100%; min-height: 60px; margin-top: 12px; padding: 8px 16px; display: flex; align-items: center; gap: 12px; border-radius: 18px; text-align: start; background: rgb(127 140 170 / .16); color: var(--ink); touch-action: manipulation; } .rd-m > span:first-child { flex: 1; min-width: 0; } .rd-m b { display: block; font: 600 calc(19px * var(--k))/1.25 var(--display); } .rd-m small { display: block; font-size: calc(17px * var(--k)); line-height: 1.3; color: var(--ink-2); }
+.rd-m .rn-go { transition: transform 160ms var(--out); } .rd-m[aria-expanded="true"] .rn-go { transform: rotate(-45deg); }
+.rd-d { padding: 4px 4px 0; } .rd-d h4 { margin: 16px 0 6px; font: 600 calc(17px * var(--k))/1.3 var(--display); color: var(--ink-2); } .rd-d p { margin: 0; font-size: calc(19px * var(--k)); line-height: 1.4; } .rd-x { display: flex; gap: 12px; } .rd-x .tok { width: 34px; height: 34px; }
+
+/* everything that is running, or is over, is one row of the same kind in the talk. Only what needs an answer from him becomes a card */
+.rd-row { width: 100%; min-height: 84px; margin-bottom: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; border-radius: 22px; text-align: start; background: #1C2A4C; color: var(--ink); touch-action: manipulation; } [data-theme="paper"] .rd-row { background: #F7F9FD; }
+.rd-row > span:not(.duo, .rd-f, .tok, .rd-done) { flex: 1; min-width: 0; } .rd-row b { display: block; overflow-wrap: anywhere; font: 600 calc(20px * var(--k))/1.25 var(--display); } .rd-row small { display: block; font-size: calc(17px * var(--k)); line-height: 1.3; color: var(--ink-2); } 
+.rd-row .rd-f .tok { width: 34px; height: 34px; } .rd-f { gap: 10px !important; } .rd-fc { position: relative; flex: none; display: block; } .rd-fc > i { position: absolute; bottom: -5px; inset-inline-end: -6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #1C2A4C; box-shadow: 0 0 0 2px #1C2A4C, inset 0 0 0 2px var(--ink-2); } [data-theme="paper"] .rd-fc > i { background: #F7F9FD; box-shadow: 0 0 0 2px #F7F9FD, inset 0 0 0 2px var(--ink-2); }
+.rd-fc > i.ok, [data-theme="paper"] .rd-fc > i.ok { background: var(--ink); box-shadow: 0 0 0 2px #1C2A4C; } [data-theme="paper"] .rd-fc > i.ok { box-shadow: 0 0 0 2px #F7F9FD; } .rd-fc svg { width: 14px; height: 14px; fill: none; stroke: #101E39; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; } [data-theme="paper"] .rd-fc svg { stroke: #FFFFFF; }
+.rd-row > .rd-done { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink-2); } .rd-done svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#sheet .rd-row { margin: 12px 0 0; background: var(--paper); } .rd-row > .tok { width: 40px; height: 40px; }
+.rd-row .duo .tok { width: 40px; height: 40px; } .rd-card .duo .tok { width: 34px; height: 34px; }
+#nowl .duo .tok { width: 30px; height: 30px; } 
+
+/* over the message box, one thing at a time and always in this place: ask everyone, take it back, or a short word that it was done */
+.rd-start, .rd-bar { flex: none; margin: 0 8px 16px; min-height: 64px; border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: var(--lift); font: 600 calc(20px * var(--k))/1.2 var(--display); }
+.rd-start { padding: 8px 18px; display: flex; align-items: center; justify-content: center; gap: 12px; touch-action: manipulation; } .rd-start .i { color: var(--ink-2); width: 28px; height: 28px; }
+.rd-bar { padding: 8px; padding-inline-start: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .rd-bar > span { flex: 1 1 calc(110px * var(--k)); min-width: 0; padding: 8px 0; font-weight: 500; } .rd-bar small { display: block; font: 400 calc(17px * var(--k))/1.35 var(--body); color: var(--ink-2); }
+.rd-bar button { flex: none; min-width: 96px; min-height: 56px; padding: 8px 18px; border-radius: 18px; background: rgb(127 140 170 / .2); font: 600 calc(19px * var(--k))/1.2 var(--display); touch-action: manipulation; }
+
+/* reading what waits */
+.rd-all { width: 100%; min-height: 68px; margin: 14px 0 4px; padding: 8px 16px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 20px; background: var(--key); color: var(--key-ink); font: 600 calc(21px * var(--k))/1.2 var(--display); touch-action: manipulation; } .rd-all .i { width: 28px; height: 28px; }
+.rd-by { margin: 18px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 600 calc(18px * var(--k))/1.2 var(--display); } .rd-by .tok { width: 40px; height: 40px; } .rd-by .ac-eq { margin-inline-start: auto; } .rd-by .ac-eq i { background: var(--ink-2); }
+.rd-opt { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: calc(19px * var(--k)); line-height: 1.4; color: var(--ink-2); } .rd-opt li { padding-inline-start: 14px; border-inline-start: 4px solid rgb(127 140 170 / .5); }
+.rd-c2 { margin-top: 22px; display: grid; gap: 16px; } .rd-c2 > div { display: flex; flex-wrap: wrap; gap: 16px; }
+.rd-b { position: relative; overflow: hidden; flex: 1 1 calc(130px * var(--k)); min-width: 0; min-height: 72px; padding: 10px 14px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 22px; background: var(--paper); color: var(--ink); font: 600 calc(21px * var(--k))/1.2 var(--display); touch-action: manipulation; } .rd-b .i { width: 28px; height: 28px; } .rd-b .i.f { fill: currentColor; stroke: none; }
+.rd-b.rd-big { min-height: 84px; font-size: calc(25px * var(--kh)); background: var(--key); color: var(--key-ink); } .rd-b.rd-big > u { position: absolute; inset-inline-start: 0; bottom: 0; height: 7px; background: currentColor; opacity: .45; }
+
+/* the calm notice, opened */
+.rd-s { margin: 16px 0 6px; display: grid; gap: 14px; } .rd-s dt { font: 600 calc(17px * var(--k))/1.3 var(--display); color: var(--ink-2); } .rd-s dd { margin: 2px 0 0; font-size: calc(20px * var(--k)); line-height: 1.4; }
+.rd-h { display: flex; align-items: center; gap: 12px; } .rd-h .tok { width: 44px; height: 44px; } #sheet .rd-h h2 { margin: 0; }
+:is(.rd-p, .rd-g, .rd-m, .rd-row, .rd-start, .rd-all, .rd-b, .rd-bar button):active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { :is(.rd-p, .rd-g, .rd-m, .rd-row, .rd-start, .rd-all, .rd-b, .rd-bar button):active { transform: none; } }
+#sheet .rd-s + .rn-t { margin-top: 18px; }
+
+/* the peek into a side room is for reading only */
+body.rd-peek #foot { display: none; } .rd-write { width: 100%; min-height: 56px; color: var(--ink-2); font: 500 calc(18px * var(--k))/1.2 var(--display); touch-action: manipulation; }
+.rd-fold { width: 100%; min-height: 56px; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: start; font: inherit; color: inherit; touch-action: manipulation; }
+.rd-fold .rn-go { transform: rotate(-45deg); }
+.rd-a { display: block; }
+.rd-sum .rn-as + .rd-i, .rd-sum .rn-got + .rd-i { margin-top: 14px; } .rd-side .rn-as + .rd-g { margin-top: 6px; } .rd-dec h3 { margin: 0; font: 600 calc(23px * var(--kh))/1.26 var(--display); } .rd-dec .duo .tok { width: 34px; height: 34px; } .rd-dec .rd-r { margin-top: 12px; }
+body.rd-in #replybar, body.rd-in #to { display: none; } body.rd-in #back .act { min-height: 52px; height: auto; } #back .rd-write { margin-bottom: 8px; }
 /* פינת הבינה המלאכותית, direction A, final. Room tokens only. Everything starts with ac-, nothing of the room is changed.
    #msgs gets the class "ac" while the corner is open; the main screen also gets "ac-home", an open part "ac-part". */
 main:has(> #msgs.ac) { padding-bottom: 8px; } #msgs.ac { flex: 1 0 auto; } #msgs.ac > * { flex: none; min-width: 0; overflow-wrap: anywhere; }
@@ -731,7 +807,7 @@ main:has(> #msgs.ac) > #typing { display: none; }
       withSuccessHandler: function (f) { return runner(f, fail); },
       withFailureHandler: function (f) { return runner(ok, f); }
     };
-    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker", "kCards", "kCardDecide", "kCorner", "kAnswer", "kTopic", "kDecisions", "kEdit", "kRemove", "kRestore"].forEach(function (fn) {
+    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker", "kCards", "kCardDecide", "kCorner", "kAnswer", "kTopic", "kDecisions", "kEdit", "kRemove", "kRestore", "kRound", "kSide"].forEach(function (fn) {
       o[fn] = function () {
         var args = Array.prototype.slice.call(arguments);
         var stop = window.AbortController ? new AbortController() : null, big = fn === 'kMedia' || JSON.stringify(args).length > 200000, tm = setTimeout(function () { if (stop) stop.abort(); }, big ? 180000 : 40000);
@@ -953,7 +1029,7 @@ var Tri3D = (function () {
     var r = google.script.run, o = {};
     o.withSuccessHandler = function (f) { r = r.withSuccessHandler(f); return o; };
     o.withFailureHandler = function (f) { r = r.withFailureHandler(f); return o; };
-    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker", "Cards", "CardDecide", "Corner", "Answer", "Topic", "Decisions", "Edit", "Remove", "Restore"].forEach(function (n) {
+    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker", "Cards", "CardDecide", "Corner", "Answer", "Topic", "Decisions", "Edit", "Remove", "Restore", "Round", "Side"].forEach(function (n) {
       o['ui' + n] = function () {
         var a = Array.prototype.slice.call(arguments);
         return MODE === 'owner' ? r['ui' + n].apply(r, a) : r['k' + n].apply(r, [KEY].concat(a));
@@ -1287,12 +1363,14 @@ var Tri3D = (function () {
         if (d !== day) { day = d; g = null; f.append(h('div', { cls: 'day' }, dayName(m.ts))); }
         if (N && N.ids[m.id]) { f.append(newLine(N.n)); N = null; g = null; }
         if (row) { f.append(shutRow(t)); g = null; if (!on || answerIn(m, have)) return; }
+        if (!p && rndSumOf(m)) { f.append(rndCard(m)); g = null; return; }
+        var sx = p ? null : sdEl(m); if (sx) { f.append(sx); g = null; return; }
         if (!g || g.dataset.n !== m.author) {
           g = h('div', { cls: 'grp', 'data-a': CODE[m.author] || 'x', 'data-n': m.author });
           if (m.author !== S.me) g.append(h('div', { cls: 'gh who' }, tok(m.author), nm(m.author)));
           f.append(g);
         }
-        nodesFor(m, p).forEach(function (n) { g.append(n); });
+        nodesFor(m, p).forEach(function (n) { g.append(n); }); var rx = rndEl(m, p); if (rx) { f.append(rx); g = null; }
       };
       list.forEach(function (m) { add(m, null); });
       out.forEach(function (p) { add(outMsg(p), p); });
@@ -1348,7 +1426,7 @@ var Tri3D = (function () {
   /** Questions to Tamir by name (or in the private room) that he has not answered, reacted to, or written after. */
   function waiting(room) {
     var list = S.cache[room] || [], lastMine = cleanMine(room), from = Date.now() - 3 * 864e5;
-    list.forEach(function (m) { if (m.author === S.me && !(m.answers && m.answers.n)) lastMine = Math.max(lastMine, Date.parse(m.ts) || 0); });
+    list.forEach(function (m) { if (m.author === S.me && !(m.answers && m.answers.n) && !sdMine(m)) lastMine = Math.max(lastMine, Date.parse(m.ts) || 0); });
     S.outbox.forEach(function (p) { if (p.room === room && !p.failed) lastMine = Date.now(); });
     return list.filter(function (m) {
       if (m.closed) return false; if (m.ask) return askOpen(m); // until he answers, however old
@@ -1559,7 +1637,7 @@ var Tri3D = (function () {
       h('div', { cls: 'react reactbar' }, QUICK.map(btn), h('button', { cls: 're plus re-more', 'aria-label': "כל האימוג'ים", on: function () { panel(done); } }, ico(X.plus))),
       rx.length ? h('div', { cls: 'stl' }, rx.map(function (r) { return h('div', {}, em(r.emoji), r.by.map(nm).join(', ')); })) : null,
       st.length ? h('div', { cls: 'stl' }, st.map(function (n) { return h('div', {}, tok(n), nm(n), h('span', {}, LABEL[m.status[n]] || m.status[n])); })) : null,
-      act('להשיב', function () { close(); startReply(m); }, 'pri', ico(X.reply)), exActs(m), topicAct(m),
+      act('להשיב', function () { close(); startReply(m); }, 'pri', ico(X.reply)), rndAct(m), exActs(m), topicAct(m),
       h('div', { cls: 'two' }, label(m) ? act('להעתיק', function () { copy(m.text || m.transcript || label(m)); close(); }, '', ico(X.copy)) : null, act('סגור', close, '')), exDel(m));
   }
   function copy(t) {
@@ -2078,7 +2156,7 @@ var Tri3D = (function () {
   function grow() { T.style.height = ''; T.parentNode.classList.toggle('full', !!T.value && T.scrollHeight > 148); if (T.value) { var w = Math.min(148, T.scrollHeight); if (w > T.offsetHeight) T.style.height = w + 'px'; } }
   function post(o, blob) {
     var p = { id: newId(), room: o.room, text: o.text || '', to: o.to, replyTo: o.reply ? o.reply.id : '', pv: o.reply ? { author: o.reply.author, text: o.reply.text } : null, att: o.att || null, failed: false, sent: false, ts: new Date().toISOString() };
-    if (o.pair) { p.room = 'pair'; p.pair = o.pair.id; } // no recipient, no reply, and the room's own are left as they are
+    if (o.pair) { p.room = 'pair'; p.pair = o.pair.id; } if (o.round) p.round = 1; // no recipient, no reply, and the room's own are left as they are
     if (blob) { // kept locally, so it plays or shows at once
       var type = blobType(o.att.mime, o.att.kind);
       S.media[mkey(p.room, p.id, 'full')] = { url: URL.createObjectURL(type === blob.type ? blob : new Blob([blob], { type: type })), mime: type, name: o.att.name, thumb: false };
@@ -2092,7 +2170,7 @@ var Tri3D = (function () {
     try { var q = indexedDB.open(NS + 'room-out', 1); q.onupgradeneeded = function () { q.result.createObjectStore('out', { keyPath: 'id' }); }; q.onsuccess = function () { ODB = q.result; cb(ODB); }; q.onerror = function () { cb(null); }; } catch (_) { cb(null); }
   }
   function outDo(f) { odb(function (d) { if (!d) return; try { f(d.transaction('out', 'readwrite').objectStore('out')); } catch (_) {} }); }
-  function keep(p) { if (S.noAccess) return; outDo(function (s) { s.put({ id: p.id, room: p.room, pair: p.pair || '', text: p.text, to: p.to, replyTo: p.replyTo, pv: p.pv, att: p.att, ts: p.ts, net: p.net !== false }); }); }
+  function keep(p) { if (S.noAccess) return; outDo(function (s) { s.put({ id: p.id, room: p.room, pair: p.pair || '', text: p.text, to: p.to, replyTo: p.replyTo, pv: p.pv, att: p.att, ts: p.ts, net: p.net !== false, round: p.round ? 1 : 0 }); }); }
   function unkeep(id) { outDo(function (s) { if (id) s.delete(id); else s.clear(); }); }
   function restore() {
     odb(function (d) { if (!d) return; try { var q = d.transaction('out').objectStore('out').getAll(); q.onsuccess = function () {
@@ -2120,9 +2198,9 @@ var Tri3D = (function () {
     if (turning) { S.spin++; setTimeout(land, 1200); } // the key is free again quickly, the bubble keeps showing "שולח"
     repaint(p);
     var r = RUN()
-      .withSuccessHandler(function () { p.sent = true; unkeep(p.id); land(); repaint(p); if (p.pair && S.pair && S.pair.id === p.pair) fetchView(); poll(); resend(); })
+      .withSuccessHandler(function () { p.sent = true; unkeep(p.id); land(); rndSent(p); repaint(p); if (p.pair && S.pair && S.pair.id === p.pair) fetchView(); poll(); resend(); })
       .withFailureHandler(function (e) { p.failed = true; p.net = lost(e); if (!p.net) keep(p); land(); if (!again && p.pair) S.pairEnd = true; else if (!again && p.room === S.room) S.toBottom = true; repaint(p); }); // same id on retry, the server dedupes
-    if (p.pair) r.uiPairPost(p.pair, p.id, p.text, p.att || null); else r.uiPost(p.room, p.id, p.text, p.to, p.replyTo, p.att || null);
+    if (p.pair) r.uiPairPost(p.pair, p.id, p.text, p.att || null); else if (p.round) r.uiPost(p.room, p.id, p.text, p.to, p.replyTo, p.att || null, 1); else r.uiPost(p.room, p.id, p.text, p.to, p.replyTo, p.att || null);
   }
   function curTo() { return S.to[S.room] || others(S.room)[0] || 'all'; }
   function sendText() {
@@ -2167,7 +2245,7 @@ var Tri3D = (function () {
     var room = S.room, pair = S.pair; S.asking = true;
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: 1 } }).then(function (stream) {
       S.asking = false;
-      if (room !== S.room || pair !== S.pair || S.view && !pair) { stream.getTracks().forEach(function (t) { t.stop(); }); return; } // he moved on while the permission question was open
+      if (room !== S.room || pair !== S.pair || S.view && !pair && !SDW) { stream.getTracks().forEach(function (t) { t.stop(); }); return; } // he moved on while the permission question was open
       var mime = pickRecMime(), rec;
       try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 64000 }) : new MediaRecorder(stream); } catch (_) { rec = new MediaRecorder(stream); }
       var R = S.rec = { stream: stream, rec: rec, mime: mime, chunks: [], levels: [], level: 0, n: 0, start: Date.now(), dur: 0, room: room, pair: pair, to: curTo(), reply: S.reply, edit: EX, timer: null, ctx: null, an: null, buf: null, send: false };
@@ -2347,7 +2425,7 @@ var Tri3D = (function () {
     var k = v + (arg ? arg.id : ''); if (DATA[k]) draw(); else { BOX.className = 'void'; BOX.replaceChildren(voidEl('load')); chrome(); } fetchView();
   }
   var viewAt = 0, viewN = 0, viewGot = 0, DECIDING = '';
-  function refreshView() { if (OWN[S.view]) return; if (Date.now() - viewAt > (S.view === 'pair' ? 9000 : 30000)) fetchView(); }
+  function refreshView() { if (OWN[S.view]) return; if (Date.now() - viewAt > (S.view === 'pair' || S.view === 'side' && sdMay() ? 9000 : 30000)) fetchView(); }
   function fetchView() {
     if (OWN[S.view] === true) return;
     var v = S.view, a = ARG, k = v + (a ? a.id : ''), n = ++viewN; viewAt = Date.now();
@@ -2539,6 +2617,7 @@ var Tri3D = (function () {
     var cw = ((DATA.cards && DATA.cards.cards) || []).filter(cardWaits).length;
     open('עוד מקומות', toolBar(), h('div', { cls: 'ls' },
       lrow(ico('<path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900zM19 16v5M16.500 18.500h5"/>'), 'פינת הבינה המלאכותית', 'מושג השבוע, כלים ומה למדנו', null, acEnter),
+      nowAny() ? lrow(ico('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>'), 'מה קורה עכשיו', 'מי עובד על מה', null, nowSheet) : null,
       lrow(ico('<path d="M4 6.500l1.800 1.800L9 5M4 13.500l1.800 1.800L9 12M12.500 7H20M12.500 14H20M4 19.500h16"/>'), 'ההחלטות שלנו', 'מה סגרנו, ומתי', null, function () { goView('dec'); }),
       FLAGS.library ? lrow(ico('<path d="M5 4h5v16H5zM10 4h4v16h-4zM15.500 5l3.500-.8 2 15-3.500.8z"/>'), 'ספרייה', S.prop ? WAITS : 'הנהלים והקבצים', S.prop ? h('i', { cls: 'dot' }) : null, function () { goView('lib'); }) : null,
       FLAGS.board ? lrow(ico('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'), 'הלוח שלנו', 'מי עושה מה, ומה מחכה לך', null, function () { BTAB = 'tasks'; goView('board'); }) : null,
@@ -2922,7 +3001,7 @@ var Tri3D = (function () {
 
   /* ---------- clean-up: only on his phone, with his key. The server decides what may go and checks every item again ---------- */
   var C = null, CATN = { img: ['תמונות', 'תמונה אחת', X.img], vid: ['סרטונים', 'סרטון אחד', G.vid], rec: ['הקלטות', 'הקלטה אחת', G.mic], msg: ['הודעות', 'הודעה אחת', G.msg], file: ['קבצים', 'קובץ אחד', X.file] }, CATS5 = ['img', 'vid', 'rec', 'msg', 'file'];
-  var FLT = { '': 'הכול', week: 'ישנות משבוע', month: 'ישנות מחודש', tech: 'טכניות' }, WHYNOT = { m: 'כתבת אותה', n: 'חדשה מיומיים', w: 'מחכה לתשובה', h: 'יש עליה לב', t: 'משימה פתוחה', r: 'יש עליה תגובה', x: 'אין לה תמליל' };
+  var FLT = { '': 'הכול', week: 'ישנות משבוע', month: 'ישנות מחודש', tech: 'טכניות' }, WHYNOT = { m: 'כתבת אותה', n: 'חדשה מיומיים', w: 'מחכה לתשובה', h: 'יש עליה לב', t: 'משימה פתוחה', r: 'יש עליה תגובה', x: 'אין לה תמליל', k: 'שייכת לסבב דעות או לחדר צדדי, נשארת' };
   if (MODE !== 'owner') TOOLS.push({ t: 'ניקוי', i: G.broom, f: function () { var p = S.pair; cleanAt(p ? p.id : S.room, p ? { id: p.id, a: p.a, b: p.b } : null); } });
   OWN.clean = 'once'; LOAD.clean = ['Clean']; ['cleancat', 'cleango', 'cleanrun'].forEach(function (v) { OWN[v] = DEEP[v] = true; BACK[v] = toClean; BACKT[v] = 'חזרה לניקוי'; });
   function toClean() { goView('clean', { id: '|' + C.place, args: [C.place] }); }
@@ -2966,8 +3045,8 @@ var Tri3D = (function () {
       function (e) { if (e && e.message === 'denied') return denied(); m.busy = false; m.err = true; if (S.view === 'cleancat') draw(); });
   }
   function pickBar(c) { var a = picked().filter(function (x) { return x.c === c; }); BAR = null; barOff(); if (a.length) cbar(barTop('נבחרו ' + (a.length === 1 ? CATN[c][1] : a.length + ' ' + CATN[c][0]), c === 'msg' ? '' : mb(sizeOf5(a))), act('סיום', toClean, 'pri')); }
-  function toggle(x, b, c) { if (C.sel[x.id]) delete C.sel[x.id]; else C.sel[x.id] = x; var on = !!C.sel[x.id]; b.setAttribute('aria-pressed', on); b.parentNode.classList.toggle('on', on); b.querySelector('.cb').replaceWith(box5(on)); pickBar(c); }
-  function whyLine(x) { var k = x.f.replace(/[^mnwhtrx]/g, '').split('').sort(function (a, b) { return 'mwhtrnx'.indexOf(a) - 'mwhtrnx'.indexOf(b); })[0]; return k ? WHYNOT[k] : ''; }
+  function toggle(x, b, c) { if (/k/.test(x.f) && !C.sel[x.id]) { toast('אי אפשר למחוק אותה עכשיו, היא שייכת לסבב דעות או לחדר צדדי.'); return; } if (C.sel[x.id]) delete C.sel[x.id]; else C.sel[x.id] = x; var on = !!C.sel[x.id]; b.setAttribute('aria-pressed', on); b.parentNode.classList.toggle('on', on); b.querySelector('.cb').replaceWith(box5(on)); pickBar(c); }
+  function whyLine(x) { var k = x.f.replace(/[^mnwhtrxk]/g, '').split('').sort(function (a, b) { return 'kmwhtrnx'.indexOf(a) - 'kmwhtrnx'.indexOf(b); })[0]; return k ? WHYNOT[k] : ''; }
   var eye5 = null;
   function thumb5(x) { // a picture is asked for only when its place is on the screen
     var im = h('img', { alt: '' }), sp = h('span', { cls: 'th' }, im), room = C.pair ? 'pair' : C.place;
@@ -2992,7 +3071,7 @@ var Tri3D = (function () {
     var c = ARG.id, a = catItems(c), f = C.flt[c] || '', m = C.msgs || {}, out = [h('div', { cls: 'pt' }, h('h1', {}, CATN[c][0]), h('button', { cls: 'flt' + (f ? ' on' : ''), on: function () {
       open('מה להציג', h('h2', {}, 'מה להציג'), h('div', {}, ['', 'week', 'month'].concat(c === 'msg' ? 'tech' : []).map(function (k) { return h('button', { cls: 'act pk', 'aria-pressed': k === f, on: function () { C.flt[c] = k; close(); if (c === 'msg') loadMsgs(); else draw(); } }, FLT[k]); })), act('סגור', close, 'quiet'));
     } }, ico('<path d="M4 7h16M7 12h10M10 17h4"/>'), h('span', {}, 'מציג '), h('b', {}, FLT[f])))];
-    if (a.length) out.push(h('div', { cls: 'two five' }, act('לבחור הכול', function () { a.forEach(function (x) { C.sel[x.id] = x; }); draw(); }), act('לנקות בחירה', function () { a.forEach(function (x) { delete C.sel[x.id]; }); draw(); })));
+    if (a.length) out.push(h('div', { cls: 'two five' }, act('לבחור הכול', function () { a.forEach(function (x) { if (!/k/.test(x.f)) C.sel[x.id] = x; }); draw(); }), act('לנקות בחירה', function () { a.forEach(function (x) { delete C.sel[x.id]; }); draw(); })));
     out.push(h('div', { cls: c === 'img' ? 'pg5' : 'rs5' }, a.map(function (x) { return item5(x, c); })));
     if (c === 'msg' && m.busy) out.push(h('p', { cls: 'note mid', role: 'status' }, 'טוען'));
     else if (c === 'msg' && m.err) out.push(act('לא נטען. לנסות שוב', function () { loadMsgs(!!m.items.length); }));
@@ -3064,18 +3143,18 @@ var Tri3D = (function () {
   function nowAgo(ts) { var m = Math.max(0, Math.round((Date.now() - Date.parse(ts)) / 6e4)); return m < 1 ? 'עודכן עכשיו' : m === 1 ? 'עודכן לפני דקה' : m < 60 ? 'עודכן לפני ' + m + ' דקות' : 'עודכן ב' + nowClock(ts); }
   /** One line under the head: the last one who is at work. A question that waits for him takes its place. */
   function paintNow() {
-    var l = S.now || [], x = l.filter(function (y) { return !y.done && !nowLate(y); })[0] || l.filter(function (y) { return !y.done; })[0] || l[0], b = $('nowl');
-    var on = !!x && !S.view && !S.noAccess && $('strip').hidden, h0 = L.scrollHeight, was = document.body.classList.contains('has-now');
-    if (!b) { if (!on) return; b = h('button', { id: 'nowl', on: nowSheet }); $('strip').after(b); }
-    b.hidden = !on; if (on !== was) { document.body.classList.toggle('has-now', on); if (L.scrollTop > 0) L.scrollTop += L.scrollHeight - h0; } if (!on) return;
+    var l = S.now || [], x = l.filter(function (y) { return !y.done && !nowLate(y); })[0] || l.filter(function (y) { return !y.done; })[0] || l[0], b = $('nowl'), z = rowX().filter(function (y) { return y.line; })[0];
+    var on = !!(x || z) && !S.view && !S.noAccess && $('strip').hidden, h0 = L.scrollHeight, was = document.body.classList.contains('has-now');
+    if (!b) { if (!on) return; b = h('button', { id: 'nowl', on: nowTap }); $('strip').after(b); }
+    b.hidden = !on; if (on !== was) { document.body.classList.toggle('has-now', on); if (L.scrollTop > 0) L.scrollTop += L.scrollHeight - h0; } if (!on) return; if (z) { nowLine(b, z); return; }
     var late = nowLate(x), t = x.done ? ['הסתיים', x.text] : late ? ['לא עודכן מאז ' + nowClock(x.at), x.text] : ['עכשיו', x.text + (x.due ? ', עד ' + nowClock(x.due) : '')], k = JSON.stringify([x.agent, t]);
     if (b.dataset.k === k) return; b.dataset.k = k; b.className = late ? 'late' : ''; b.setAttribute('aria-label', 'מה קורה עכשיו. ' + nm(x.agent) + ', ' + t.join(' ')); b.replaceChildren(tok(x.agent), h('span', {}, h('b', {}, t[0]), ' ' + t[1]), ico(G.go));
   }
   function nowSheet() {
-    open('מה קורה עכשיו', h('h2', {}, 'מה קורה עכשיו'), h('div', { cls: 'nws' }, (S.now || []).map(function (x) {
+    open('מה קורה עכשיו', h('h2', {}, 'מה קורה עכשיו'), h('div', {}, rowX().map(rowEl)), h('div', { cls: 'nws' }, (S.now || []).map(function (x) {
       var late = nowLate(x), due = x.due ? (Date.parse(x.due) < Date.now() ? 'היה אמור להיות מוכן עד ' : 'מוכן עד ') + nowClock(x.due) : 'בלי שעת סיום';
       return h('div', { cls: 'nw' + (late ? ' late' : ''), 'data-who': x.agent }, tok(x.agent), h('div', { cls: 'lt' }, h('b', { dir: 'auto' }, x.text), h('small', {}, nm(x.agent) + ', ' + (x.done ? 'הסתיים ב' + nowClock(x.at) : due + (late ? '' : ', ' + nowAgo(x.at)))), late ? h('em', {}, 'לא עודכן מאז ' + nowClock(x.at)) : null));
-    })), h('p', { cls: 'note' }, 'מוצג כאן רק מה שכל אחד כתב על עצמו.'), act('סגור', close, 'quiet'));
+    })), (S.now || []).length ? h('p', { cls: 'note' }, rowX().length ? 'מה שלמטה הוא מה שכל אחד כתב על עצמו.' : 'מוצג כאן רק מה שכל אחד כתב על עצמו.') : null, act('סגור', close, 'quiet'));
   }
 
   /* ---------- a question he has looked at leaves the notice. Kept here and on the server, so the phone and the PC agree. The question itself stays open for the agents ---------- */
@@ -3292,9 +3371,9 @@ var Tri3D = (function () {
     if (!a) el = [h('p', { cls: 'rn-t rn-all' }, 'זה הכול, אין עוד דברים שמחכים.')];
     else if (a.m) el = a.m.ask ? [waitRow(a, askHead(a.m))].concat(askButtons(a.m, a.room)) : [waitRow(a, [h('p', { cls: 'rn-t' + (askWords(a).length > 90 ? ' rn-long' : ''), dir: 'auto' }, rich(askWords(a)))]), rnTap(act('לענות', null, 'send rn-one'), free(function () { askOther(a.m, a.room); })), rnTap(h('button', { cls: 'rn-other' }, 'סגרנו'), free(function () { RNB = Date.now() + 1000; topic(a.room, a.m.id, false); WL.last = ''; WL.at++; waitDraw(true); }))];
     else el = [waitRow(a, [h('p', { cls: 'rn-t', dir: 'auto' }, askWords(a)), h('p', { cls: 'rn-w' }, 'מחכה לאישור שלך.')]), act('לפתוח', free(function () { waitOpen(a); }), 'send rn-one')];
-    open('מחכה לך', h('div', { cls: 'rn-top' }, h('h2', {}, 'מחכה לך'), a ? h('span', {}, (WL.at + 1) + ' מתוך ' + n) : null), last && (AN[last[0].id] || last[0].ask && askNow(last[0]).answer) ? askGot(last[0], last[1], true) : null, WL.note ? h('p', { cls: 'rn-w', role: 'status' }, WL.note) : null,
+    open('מחכה לך', h('div', { cls: 'rn-top' }, h('h2', {}, 'מחכה לך'), a ? h('span', {}, (WL.at + 1) + ' מתוך ' + n) : null), a && speech.voice ? rdBtn() : null, last && (AN[last[0].id] || last[0].ask && askNow(last[0]).answer) ? askGot(last[0], last[1], true) : null, WL.note ? h('p', { cls: 'rn-w', role: 'status' }, WL.note) : null,
       h('div', { cls: 'rn-body' + (up ? ' rn-up' : '') }, el),
-      !a && (S.now || []).length ? act('מה קורה עכשיו', nowSheet, 'quiet') : null,
+      !a && nowAny() ? act('מה קורה עכשיו', nowSheet, 'quiet') : null,
       h('div', { cls: 'rn-end' }, a && WL.at + 1 < n ? act('אחר כך', free(function () { RNB = Date.now() + 1000; delete EDIT[WL.list[WL.at]]; WL.last = ''; WL.note = ''; WL.at++; waitDraw(true); })) : null, act('סגור', free(close), 'quiet')));
   }
   sh.addEventListener('close', function () { WL = null; });
@@ -3681,7 +3760,7 @@ var Tri3D = (function () {
     later.forEach(function (x) { EOPS = EOPS.filter(function (y) { return y !== x; }); exForget(x); });
     if (o.att || last.att) exDrop(o.room + '/' + o.id); if (r.message) EDN[o.id] = { m: r.message };
     UNDO = UNDO.filter(function (x) { return x !== o; }); undoPut(); exShow(o); poll(); if (S.view === 'pair') fetchView();
-    if (o.op !== 'edit') { toast(o.op === 'restore' ? 'לא הצלחתי להחזיר את ההודעה' : r.why === 'archived' || r.why === 'answer' ? EWHY[r.why] : 'ההודעה לא הוסרה'); return; }
+    if (o.op !== 'edit') { toast(o.op === 'restore' ? 'לא הצלחתי להחזיר את ההודעה' : EDELW[r.why] || 'ההודעה לא הוסרה'); return; }
     var now = r.message, mine = last.att ? 'ההקלטה החדשה שלך, ' + fmtDur(last.att.dur) : last.text, again = r.why === 'conflict' && now, pr = S.pair, here = exPlace() === o.place;
     open.apply(null, ['השינוי לא נשמר', h('h2', {}, 'השינוי לא נשמר'), h('p', { cls: 'sub' }, EWHY[r.why] || 'השרת לא קיבל אותו.')].concat(again ? [h('p', { cls: 'exh' }, 'מה שיש עכשיו'), h('p', { cls: 'exw', dir: 'auto' }, rich((now.text || now.transcript || label(now)).slice(0, 400)))] : [], [
       h('p', { cls: 'exh' }, 'מה שכתבת'), h('p', { cls: 'exw', dir: 'auto' }, rich(String(mine).slice(0, 1200))),
@@ -3700,6 +3779,509 @@ var Tri3D = (function () {
   $('editcancel').addEventListener('click', exCancel); $('undo').lastElementChild.addEventListener('click', undoGo);
   $('editrec').addEventListener('click', function () { if (EX && !S.rec && Date.now() - S.tapAt > 700) startRec(); });
 
+  /* ---------- "להקריא לי": what waits for him, read aloud one after the other ----------
+     Only the Hebrew voice of the device itself (speech.voice is always localService): no word leaves the phone, also not from the private room. While it reads there are
+     no answer buttons, because the item changes by itself. An item leaves the list only by an answer.
+     WL.rd = {st: play|pause|end, at: which item is on the screen, said: how far in it (piece), n: run, gap: the silence before the next one, done, len, start} */
+  var RDGAP = 3000, RDNUM = ['', '', 'שני', 'שלושה', 'ארבעה', 'חמישה', 'שישה', 'שבעה', 'שמונה', 'תשעה', 'עשרה'], RDN = 0;
+  var RDI = { pause: '<rect x="5" y="4" width="5" height="16" rx="1.600"/><rect x="14" y="4" width="5" height="16" rx="1.600"/>', play: '<path d="M5.500 10.600 16.400 4.300a1.600 1.600 0 0 1 2.400 1.400v12.600a1.600 1.600 0 0 1-2.400 1.400l-10.900-6.300a1.600 1.600 0 0 1 0-2.800z"/>', again: '<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4.500H15"/>', next: '<path d="M20 5.500v13L10.500 12zM4 5h3.500v14H4z"/>' };
+  function rdLeft(n) { return !n ? 'שום דבר לא מחכה לך.' : n === 1 ? 'דבר אחד עדיין מחכה לתשובה שלך.' : (RDNUM[n] || n) + ' דברים עדיין מחכים לתשובה שלך.'; }
+  /** What stands on the screen and what is said, in the same order: who, the question, the options with the recommended one last, the reason. */
+  function rdItem(a) {
+    var m = a.m, q = m && m.ask, x, who = m ? m.author : a.c ? a.c.last : 'תמיר', at = m ? (a.room === 'private' ? ', בחדר הפרטי' : ', בחדר הצוות') : '', o = { who: who, by: nm(who) + at, t: '', w: '', opts: [], say: [] };
+    if (!m) { o.t = askWords(a); o.w = 'מחכה לאישור שלך.'; o.say = [o.by, o.t, o.w]; return o; }
+    if (!q) { x = askSplit(String(m.text || m.transcript || label(m)).trim()); o.t = x[0]; o.w = x[1]; o.say = [o.by, o.t, o.w]; return o; }
+    if (q.kind === 'close') { o.t = 'לסגור את הנושא, ' + q.topic; o.w = q.decision ? 'מה הוחלט, ' + q.decision : ''; o.say = [o.by, o.t + '?', o.w, 'אפשר לענות ' + q.options[1] + ', או ' + q.options[0] + '.']; return o; }
+    x = askSplit(q.q); o.t = x[0]; o.w = x[1]; var l = q.options.slice(), r = q.recommend ? l.splice(q.recommend - 1, 1)[0] : '', yn = q.options.length === 2 && q.options.indexOf('כן') >= 0 && q.options.indexOf('לא') >= 0;
+    if (r) l.push(r);
+    o.rec = r; if (yn) o.say = [o.by, o.t, 'אפשר לענות ' + l[0] + ', או ' + l[1] + '.' + (r ? ' ההמלצה היא ' + r + '.' : ''), o.w];
+    else { o.opts = l; o.say = [o.by, o.t, 'אפשר לבחור.'].concat(l, r ? 'ההמלצה היא האחרונה, ' + r : [], o.w); }
+    return o;
+  }
+  function rdPieces(o) { return o.say.filter(Boolean).reduce(function (l, t) { t = speakable(t); return t ? l.concat(pieces(/[.!?]$/.test(t) ? t : t + '.')) : l; }, []); }
+  function rdBtn() { return h('button', { cls: 'rd-all', on: function () { if (rnFree() && WL) rdStart(0); } }, ico(X.speak), 'להקריא לי'); }
+  function rdStart(at) { if (!speech.voice) return; stopSay(); if (S.player.audio && !S.player.audio.paused) S.player.audio.pause(); WL.last = ''; WL.note = ''; WL.rd = { st: 'play', at: at, said: 0, n: 0 }; RNB = Date.now() + 500; rdGo(at); }
+  /** Everything of the voice stops. Nothing that was asked for before can speak after this. */
+  function rdHush(R) { if (!R) return; R.n = ++RDN; clearTimeout(R.gap); clearTimeout(R.tm); clearInterval(R.iv); R.gap = 0; try { speechSynthesis.cancel(); } catch (_) {} }
+  /** To an item, from its first word. What was answered in the meantime (also on the other device) is passed over. */
+  function rdGo(at) {
+    var R = WL && WL.rd; if (!R) return; rdHush(R); while (at < WL.list.length && !waitItem(WL.list[at])) at++;
+    R.at = at; R.said = 0; R.note = ''; if (at >= WL.list.length) { R.st = 'end'; rdDraw(); rdSay(R, pieces('זה הכול. ' + rdLeft(asks().length)), function () {}); return; }
+    R.st = 'play'; R.list = rdPieces(rdItem(waitItem(WL.list[at]))); rdDraw(); rdRead(R);
+  }
+  function rdRead(R) { rdSay(R, R.list, function () { R.gap = setTimeout(function () { if (WL && WL.rd === R && R.st === 'play') rdGo(R.at + 1); }, RDGAP); }); }
+  function rdSay(R, l, end) {
+    var n = R.n = ++RDN, all = l.reduce(function (s, x) { return s + x.length; }, 0) || 1, done = l.slice(0, R.said).reduce(function (s, x) { return s + x.length; }, 0), live = function () { return WL && WL.rd === R && R.n === n; };
+    R.f = done / all; R.start = 0; clearInterval(R.iv); R.iv = setInterval(function () { if (!live() || R.st !== 'play') { clearInterval(R.iv); return; } var t = l[R.said] || ''; rdBar((done + (R.start ? Math.min(t.length, (Date.now() - R.start) / 1000 * 13) : 0)) / all); }, 150);
+    (function go() {
+      if (!live()) return; if (R.said >= l.length) { clearInterval(R.iv); rdBar(1); end(); return; }
+      var t = l[R.said], u = new SpeechSynthesisUtterance(t); R.utter = u; u.voice = speech.voice; u.lang = speech.voice.lang; R.start = 0;
+      u.onstart = function () { if (live()) { R.start = Date.now(); clearTimeout(R.tm); } };
+      u.onend = function () { if (!live()) return; clearTimeout(R.tm); done += t.length; R.said++; go(); };
+      u.onerror = function (e) { if (live()) rdFail(R); };
+      clearTimeout(R.tm); R.tm = setTimeout(function () { if (live() && !R.start) rdFail(R); }, 8000); speechSynthesis.speak(u);
+    })();
+  }
+  function rdFail(R) { if (R.st === 'end') { rdHush(R); return; } rdPause('ההקראה נעצרה. אפשר להמשיך.'); }
+  function rdPause(note) { var R = WL && WL.rd; if (!R || R.st !== 'play') return; rdHush(R); R.st = 'pause'; R.note = note || ''; rdDraw(true); }
+  function rdPlay() {
+    var R = WL && WL.rd; if (!R) return; if (R.st === 'play') { rdPause(); return; } if (!waitItem(WL.list[R.at])) { rdGo(R.at); return; }
+    R.st = 'play'; R.note = ''; R.list = rdPieces(rdItem(waitItem(WL.list[R.at]))); if (R.said >= R.list.length) { rdGo(R.at + 1); return; } rdDraw(true); rdRead(R);
+  }
+  function rdBar(f) { var u = sh.querySelector('.rd-big u'); if (u) u.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; if (WL && WL.rd) WL.rd.f = f; }
+  /** same = the item did not change, so the place in the sheet stays. */
+  function rdDraw(same) {
+    var R = WL.rd, n = WL.list.length, y = sh.scrollTop, big = document.activeElement && document.activeElement.classList.contains('rd-big'), a = R.st === 'end' ? null : waitItem(WL.list[R.at]), left;
+    if (!a) {
+      if (R.st !== 'end') { rdHush(R); R.st = 'end'; } left = asks().length;
+      open('מחכה לך', h('div', { cls: 'rn-top' }, h('h2', {}, 'מחכה לך')), h('p', { cls: 'rn-t rn-all', role: 'status' }, 'זה הכול. ' + rdLeft(left)),
+        left ? h('button', { cls: 'rd-all', on: function () { if (rnFree()) { RNB = Date.now() + 600; rdHush(R); askSheet(asks()); } } }, 'לענות עכשיו') : null,
+        left ? act('לשמוע שוב', function () { if (rnFree()) { WL.list = asks().map(waitKey); rdStart(0); } }) : null, h('div', { cls: 'rn-end' }, act('סגור', close, 'quiet')));
+      return;
+    }
+    var o = rdItem(a), on = R.st === 'play', one = n === 1, b = h('button', { cls: 'rd-b rd-big', on: function () { if (rnFree()) rdPlay(); } }, svg('0 0 24 24', on ? RDI.pause : RDI.play, 'i f'), on ? 'הפסקה' : 'להמשיך', h('u', { 'aria-hidden': 'true' }));
+    open('מחכה לך', h('div', { cls: 'rn-top' }, h('h2', {}, 'מחכה לך'), h('span', {}, one ? 'דבר אחד' : (R.at + 1) + ' מתוך ' + n)),
+      h('div', { cls: 'rd-by' }, tok(o.who), h('span', {}, o.by), on ? acEq() : null), h('p', { cls: 'rn-t' + (o.t.length > 90 ? ' rn-long' : ''), dir: 'auto' }, o.t),
+      o.opts.length ? h('ul', { cls: 'rd-opt' }, o.opts.map(function (t) { return h('li', { dir: 'auto' }, t); })) : null, o.rec ? h('p', { cls: 'rn-w', dir: 'auto' }, 'ההמלצה היא ' + o.rec) : null, o.w ? h('p', { cls: 'rn-w', dir: 'auto' }, o.w) : null, R.note ? h('p', { cls: 'rn-w', role: 'status' }, R.note) : null,
+      h('div', { cls: 'rd-c2' }, h('div', {}, b), h('div', {}, one ? null : h('button', { cls: 'rd-b', on: function () { if (rnFree()) { RNB = Date.now() + 500; rdGo(R.at + 1); } } }, 'הבא', svg('0 0 24 24', RDI.next, 'i f')),
+        h('button', { cls: 'rd-b', on: function () { if (rnFree()) { RNB = Date.now() + 500; rdGo(R.at); } } }, ico(RDI.again), 'שוב')),
+        h('div', {}, h('button', { cls: 'rd-b', on: function () { if (rnFree()) rdOpen(); } }, a.c ? 'לפתיחת הכרטיס' : a.prop ? 'לפתיחת ההצעה' : 'לפתיחת ההודעה'))),
+      h('div', { cls: 'rn-end' }, act('סגור', close, 'quiet')));
+    rdBar(R.f || 0); if (same) sh.scrollTop = y; if (big) b.focus({ preventScroll: true });
+  }
+  /** The message itself, silent. The way back leads to the same item, paused. */
+  function rdOpen() { var R = WL.rd, a = waitItem(WL.list[R.at]); if (!a) { rdGo(R.at); return; } rdHush(R); R.st = 'pause'; R.note = ''; WL.at = R.at; waitOpen(a); if (sh.open && WL && WL.rd) { rdDraw(true); if (WP) { var b = [].slice.call(sh.querySelectorAll('.rd-b')).pop(); b.textContent = 'פותח את ההודעה'; b.setAttribute('role', 'status'); } } }
+  var waitDrawR = waitDraw; waitDraw = function (up) {
+    if (!WL || !WL.rd) { waitDrawR(up); return; } WP = null; var R = WL.rd; if (R.st !== 'play' && R.st !== 'end' && !waitItem(WL.list[R.at])) { while (R.at < WL.list.length && !waitItem(WL.list[R.at])) R.at++; R.said = 0; R.f = 0; }
+    if (R.st !== 'end' && WL.note) { R.note = WL.note; WL.note = ''; } rdDraw(true);
+  };
+  sh.addEventListener('close', function () { rdHush(RDL); RDL = null; }, true);
+  var RDL = null, rdDrawR = rdDraw; rdDraw = function (same) { RDL = WL.rd; rdDrawR(same); };
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { if (WL && WL.rd && WL.rd.st === 'end') rdHush(WL.rd); else rdPause(); } });
+  window.addEventListener('pagehide', function () { rdHush(RDL); });
+
+  /* ---------- a quiet line when somebody was asked and has not answered in time ----------
+     Only from the messages that are here already: who asked, whom, and whether there was a word, a mark or an answer since. No sound, no notification, no number on a tab.
+     ROWX: what else has a line of its own, by order (a late agent, then a side room). Each gives [{k, who, b, t, sub, f, line}], line = may take the line at the top. */
+  var LATE_MS = 20 * 6e4, LATE_MAX = 3 * 864e5, LATE_ROWS = 5, NIGHT = [23 * 60, 7 * 60], ROWX = [lateRows];
+  var LATEQ = /(^|[\s,.])(צריך|צריכה|צריכים|בבקשה|מבקש|מבקשת|תכין|תכיני|תכינו|תכתוב|תכתבי|תכתבו|תבדוק|תבדקי|תבדקו|תשלח|תשלחי|תשלחו|תגיד|תגידי|תגידו|תעדכן|תעדכני|תעדכנו|תעשה|תעשי|תעשו|תמצא|תמצאי|תסכם|תסכמי|תן|תני|תענה|תעני|תענו)(?=$|[\s,.!])|(^|[\s,.])אשמח\s+[לשא]/;
+  var LATENO = /(^|[\s,.!])(ו?לא|אל|אין|בלי|ו?תודה|תודות|סגרנו|סיימנו|לסגור|סגור|עזוב|עזבי|עזבו|מצוין|מעולה|יופי|מושלם|אלוף|אלופה)(?=$|[\s,.!])/; // a no, an end or a thank you. Better to miss a request than to say that somebody did not answer when nothing was asked
+  function lateAsked(m) { var t = String(m.text || m.transcript || '').replace(/https?:\S+/g, ' '); return /[?؟]/.test(t) || LATEQ.test(t) && !LATENO.test(t); }
+  /** The minute of the day in Israel, also when the phone is abroad. */
+  function lateMin(ms) { try { var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)).split(':'); return +p[0] * 60 + +p[1]; } catch (_) { var d = new Date(ms); return d.getHours() * 60 + d.getMinutes(); } }
+  /** Who has not answered what he asked, the longest wait first. At night nobody is late, and from seven everybody has the whole time again. */
+  function lateList() {
+    var out = [], now = Date.now(), min = lateMin(now), dawn = now - (min - NIGHT[1]) * 6e4; if (S.noAccess || min >= NIGHT[0] || min < NIGHT[1]) return out;
+    ['team', 'private'].forEach(function (room) {
+      var l = S.cache[room] || [], names = others('private');
+      l.forEach(function (m) {
+        var t = Math.max(Date.parse(m.ts) || 0, Date.parse(m.editedAt || '') || 0); if (m.author !== S.me || m.closed || m.ask || m.round || m.answers || now - t > LATE_MAX || now - Math.max(t, dawn) < LATE_MS || !lateAsked(m)) return;
+        (room === 'private' ? names : m.to || []).forEach(function (n) {
+          if (n === 'all' || n === S.me || !CODE[n]) return; var st = (m.status || {})[n]; if (st && st !== 'pending') return; // answered, or marked as read: also when the answer was given in another place
+          if ((m.reactions || []).some(function (r) { return r.by.indexOf(n) >= 0; })) return;
+          if (l.some(function (x) { return x.author === n && Date.parse(x.ts) > t && !/^auto-/.test(x.id); })) return; // any word of theirs since then, as with his own waiting line
+          out.push({ m: m, room: room, who: n, at: t });
+        });
+      });
+    });
+    return out.sort(function (a, b) { return a.at - b.at; });
+  }
+  function lateHead(x) { return nm(x.who) + ' עוד לא ' + (SHE[x.who] ? 'ענתה' : 'ענה') + ' כאן'; } // here: an answer may have been given in another place
+  function lateWords(x, n) { var t = askSplit(String(x.m.text || x.m.transcript || '').replace(/[ \t]+/g, ' ').trim())[0]; return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t; }
+  function lateAge(ms) { var m = Math.floor(ms / 6e4), s = Math.floor(m / 60), d = Math.floor(s / 24); return m < 60 ? m + ' דקות' : s === 1 ? 'שעה' : s === 2 ? 'שעתיים' : s < 24 ? s + ' שעות' : d === 1 ? 'יום' : d === 2 ? 'יומיים' : d + ' ימים'; }
+  function lateHide(x) { return x.room === 'private' && S.room !== 'private'; } // words of the private room are not shown while the team room is open
+  function lateRows() {
+    var all = lateList(), n = all.length - LATE_ROWS;
+    return all.slice(0, LATE_ROWS).map(function (x) { var w = lateHide(x); return { k: 'late|' + x.who + '|' + x.m.id + '|' + w, who: [x.who], b: lateHead(x) + ',', t: w ? 'בחדר הפרטי' : 'על "' + lateWords(x, 60) + '"', title: lateHead(x), sub: (w ? 'בחדר הפרטי' : lateWords(x, 60).replace(/[.,?!]+$/, '')) + ', ' + lateAge(Date.now() - x.at), f: function () { lateSheet(x); }, line: true }; }).concat(n > 0 ? { note: 'ועוד ' + n } : []);
+  }
+  function lateSheet(x) {
+    var now = lateList().filter(function (y) { return y.m.id === x.m.id && y.who === x.who; })[0]; if (!now) { close(); paintNow(); toast(nm(x.who) + ' כבר ' + (SHE[x.who] ? 'ענתה' : 'ענה')); return; } x = now;
+    var w = lateHide(x), l = S.cache[x.room] || [], by = w ? null : l.filter(function (y) { return y.replyTo === x.m.id && y.author !== S.me && y.author !== x.who && !/^auto-/.test(y.id) && (y.text || y.transcript); }).pop(), d = function (a, b) { return h('div', {}, h('dt', {}, a), h('dd', { dir: 'auto' }, b)); };
+    open(lateHead(x), h('div', { cls: 'rd-h' }, tok(x.who), h('h2', {}, lateHead(x))),
+      h('dl', { cls: 'rd-s' }, d(w ? 'איפה' : 'על מה', w ? 'בחדר הפרטי' : lateWords(x, 200)), d('כמה זמן', lateAge(Date.now() - x.at)), by ? d('מה עושים עם זה', nm(by.author) + ', ' + lateWords({ m: by }, 200)) : null), h('p', { cls: 'rn-t' }, 'לא צריך ממך כלום.'),
+      h('button', { cls: 'rd-g', on: function () { close(); linkGo(x.m.id); } }, h('span', {}, 'לפתיחת ההודעה'), rnGo()), h('div', { cls: 'rn-end' }, act('סגור', close, 'quiet')));
+  }
+  /* the one line at the top, and the sheet with everything that did not get it */
+  function rowX() { return ROWX.reduce(function (l, f) { return l.concat(f()); }, []); }
+  function rowPic(w) { return !w ? null : typeof w === 'function' ? w() : w.length > 1 ? h('span', { cls: 'duo' }, w.map(tok)) : tok(w[0]); }
+  function rowEl(x) { return x.note ? h('p', { cls: 'note' }, x.note) : h('button', { cls: 'rd-row', 'data-k': x.k, on: x.f }, rowPic(x.pic || x.who), h('span', {}, h('b', { dir: 'auto' }, x.title), h('small', { dir: 'auto' }, x.sub)), rnGo()); }
+  function nowTap() { var x = rowX().filter(function (y) { return y.line; })[0]; if (x) x.f(); else nowSheet(); }
+  function nowLine(b, x) {
+    if (b.dataset.k === x.k) return; b.dataset.k = x.k; b.className = ''; b.setAttribute('aria-label', x.b + ' ' + x.t); b.replaceChildren(rowPic(x.who), h('span', {}, h('b', {}, x.b), ' ' + x.t), ico(G.go));
+  }
+  function nowAny() { return (S.now || []).length + rowX().length; }
+  var nextL = next; next = function () { nextL(); paintNow(); }; // the time passes also when nothing new came
+
+  /* ---------- סבב דעות ----------
+     One question of his to everybody. Everything that is said here comes from the list (m.round on the question and on the summary): who answered, who was rung. Here only:
+     ROPEN: what he opened. RB: the bar over the message line {id, st: run|voice|off, until}. ROFF: he cancelled, and the list does not say so yet. RNX: the next message starts a round.
+     One element at a time: a row that runs, or one card that waits for him. The answers stand inside it and not a second time in the talk. */
+  var ROPEN = {}, ROFF = {}, RB = null, RNX = false, RNODE = {}, RSEEN = null, rbT = 0, RHV = null, RIN = {}, RFT = null;
+  var ROUNDI = '<path d="M3 5.500a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8.500L5 15.500v-3a2 2 0 0 1-2-2z"/><path d="M19 8.500a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-3.500-3H11a2 2 0 0 1-2-2"/>';
+  function she(n, a, b) { return SHE[n] ? a : b; }
+  function andNames(l, pre) { l = l.map(function (n) { return (pre || '') + nm(n); }); return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' ו' + l[l.length - 1]; }
+  function rndSumOf(m) { return !!(m.round && m.round.idea && m.round.question !== m.id); }
+  function rndQ(m) { return m.round && m.round.question === m.id && !ROFF[m.id] && (m.round.state === 'run' || m.round.state === 'wait') ? m.round : null; }
+  function rndAll() { return ['הפנומן', "ג'יני", 'מיוז'].filter(function (n) { return others('team').indexOf(n) >= 0; }); }
+
+  /* ---- the messages that stand inside a round ---- */
+  function rndIn(have) {
+    if (RHV === have) return RIN; RHV = have; RIN = {};
+    (S.cache.team || []).forEach(function (m) {
+      var r = m.round, at = r && (rndSumOf(m) ? m.id : r.state === 'sum' ? (have[r.sum] ? r.sum : '') : rndQ(m) ? m.id : ''); if (!at || !have[at]) return;
+      r.who.forEach(function (w) { w.ids.concat(w.more || []).forEach(function (i) { RIN[i] = at; }); }); (r.mine || []).forEach(function (i) { RIN[i] = at; });
+    });
+    return RIN;
+  }
+  var answerInR = answerIn; answerIn = function (m, have) { return answerInR(m, have) || S.room === 'team' && !!rndIn(have)[m.id]; };
+  /** To an answer: its round opens on it. After the summary it is in the list of all the answers. */
+  var needAtR = needAt; needAt = function (id) {
+    if (S.view || S.room !== 'team') return needAtR(id); var have = {}, q; S.cache.team.forEach(function (x) { have[x.id] = x; }); q = rndIn(have)[id]; if (!q || q === id) return needAtR(id);
+    if (rndSumOf(have[q])) setTimeout(function () { rndSheet(q, id); }, 0); else if (!ROPEN[q] || !ROPEN[id]) { ROPEN[q] = ROPEN[id] = true; S.toBottom = false; render(); }
+    return needAtR(q);
+  };
+
+  /* ---- small parts ---- */
+  function rndFace(n, ok) { return h('span', { cls: 'rd-fc', role: 'img', 'aria-label': nm(n) + (ok ? she(n, ' ענתה', ' ענה') : ' עוד לא ' + she(n, 'ענתה', 'ענה')) }, tok(n), h('i', { cls: ok ? 'ok' : '', 'aria-hidden': 'true' }, ok ? svg('0 0 24 24', RNV, '') : null)); }
+  function rndFaces(who) { return h('span', { cls: 'rd-f' }, who.map(function (w) { return rndFace(w.n, w.ids.length > 0); })); }
+  function rndCount(r) { var k = r.who.filter(function (w) { return w.ids.length; }).length, n = r.who.length; return !k ? 'עוד אין תשובות' : k === n ? 'כולם ענו' : k === 1 ? 'תשובה אחת מתוך ' + n : k + ' מתוך ' + n + ' ענו'; }
+  function rndLine(r) {
+    if (r.state === 'wait') return 'מתחיל בעוד רגע'; var miss = r.who.filter(function (w) { return !w.ids.length; }).map(function (w) { return w.n; }), c = rndCount(r);
+    if (miss.length === r.who.length) return (r.who.every(function (w) { return w.rang || w.n === 'מיוז'; }) ? 'כולם קיבלו' : 'הסבב התחיל') + ', ' + c; // only what was really rung. מיוז has no bell, it stands in his sheet
+    return c + ', ' + (r.now || !miss.length ? "צ'יף מסכם" : 'מחכים ' + andNames(miss, 'ל'));
+  }
+  function rndRow(k, pic, b, s, f) { return h('button', { cls: 'rd-row', 'data-rk': k, on: f }, pic, h('span', {}, h('b', { dir: 'auto' }, b), h('small', { dir: 'auto' }, s)), f ? rnGo() : null); }
+  /** The list draws itself again after a tap, so the focus goes back to the same button. */
+  function rndPaint(k) { if (sh.open && RFT) RFT(); else render(); var e = [].filter.call(document.querySelectorAll('[data-rk]'), function (x) { return x.dataset.rk === k; })[0]; if (e) e.focus({ preventScroll: true }); }
+  function rndFlip(id, k) { return function () { if (!rnFree()) return; ROPEN[id] = !ROPEN[id]; rndPaint(k || 'p|' + id); }; }
+
+  /* ---- the answers: in the open round, and in the list of all of them ---- */
+  function rndWhole(id, s) {
+    var m = (S.cache.team || []).filter(function (x) { return x.id === id; })[0], w = m ? m.text || m.transcript || '' : '';
+    if (!m) return [h('p', { dir: 'auto' }, s || ''), h('button', { cls: 'rd-g', on: function () { close(); linkGo(id); } }, h('span', {}, 'לפתיחת ההודעה'), rnGo())]; // older than the list on this phone
+    return [m.attachment ? attEl(m, m.attachment) : null, w ? h('p', { dir: 'auto' }, linkify(w)) : null, m.editedAt ? h('p', {}, h('small', {}, 'נערך ' + fmtTime(m.editedAt))) : null];
+  }
+  function rndAt(id) { var m = (S.cache.team || []).filter(function (x) { return x.id === id; })[0]; return m ? Date.parse(m.ts) || 0 : 0; }
+  function rndList(r) {
+    var l = r.who.filter(function (w) { return w.ids.length; }).map(function (w) {
+      var id = w.ids[w.ids.length - 1], on = !!ROPEN[id] || w.ids.concat(w.more || []).some(function (i) { return ROPEN[i]; }), a = CODE[w.n] || 'x';
+      return { at: rndAt(w.ids[0]), el: [h('button', { cls: 'rd-p', 'data-a': a, 'data-rk': 'p|' + id, 'aria-expanded': on, on: function () { if (!rnFree()) return; w.ids.concat(w.more || []).forEach(function (i) { ROPEN[i] = false; }); ROPEN[id] = !on; rndPaint('p|' + id); } },
+        tok(w.n), h('span', {}, h('b', {}, nm(w.n), w.c ? h('span', { cls: 'rd-t' }, she(w.n, 'שינתה דעה', 'שינה דעה')) : null), on ? null : h('span', { dir: 'auto' }, w.s || 'הקלטה, עוד בלי מילים')), rnGo()),
+        on ? h('div', { cls: 'rd-o', 'data-a': a }, w.ids.map(function (i) { return rndWhole(i, w.s); }).flat().concat((w.more || []).map(function (i) {
+          var m = byId(i); return m ? h('div', { cls: 'rd-c', 'data-a': CODE[m.author] || 'x' }, tok(m.author), h('p', { dir: 'auto' }, h('b', {}, nm(m.author) + she(m.author, ' הוסיפה', ' הוסיף')), linkify(m.text || m.transcript || label(m)))) : null; }))) : null] };
+    });
+    (r.mine || []).forEach(function (i) { var m = byId(i); if (m) l.push({ at: rndAt(i), el: [h('div', { cls: 'rd-p rd-me' }, h('span', {}, h('b', {}, 'הוספת'), h('span', { dir: 'auto' }, linkify(m.text || m.transcript || label(m)))))] }); });
+    l.sort(function (a, b) { return a.at - b.at; });
+    return l.length ? h('div', { cls: 'rd-l' }, l.map(function (x) { return h('div', {}, x.el); })) : null;
+  }
+  function rndSheet(id, at) {
+    var m = byId(id); if (!m || !m.round) return; if (at) ROPEN[at] = true;
+    RFT = function () { var y = sh.scrollTop; open('כל התשובות', h('h2', {}, 'כל התשובות'), h('div', { cls: 'rd-d' }, rndList(m.round)), h('div', { cls: 'rn-end' }, act('סגור', close, 'quiet'))); sh.scrollTop = y; };
+    RFT(); if (at) { var o = [].filter.call(sh.querySelectorAll('.rd-p[aria-expanded="true"]'), function (e) { return e.dataset.rk === 'p|' + at; })[0]; if (o) o.scrollIntoView({ block: 'start' }); }
+  }
+  sh.addEventListener('close', function () { RFT = null; });
+
+  /* ---- while it runs ---- */
+  function rndMissing(r) {
+    var miss = r.who.filter(function (w) { return !w.ids.length; }), l = miss.map(function (w) { return w.n; }), g = miss.filter(function (w) { return w.again; }).map(function (w) { return w.n; }), none = l.length === r.who.length, t; if (!l.length) return null;
+    var rang = !g.length ? '' : g.length > 1 ? (none || g.length < l.length ? andNames(g) + ' ' : '') + 'קיבלו צלצול נוסף.' : (l.length === 1 ? she(g[0], 'היא קיבלה', 'הוא קיבל') : nm(g[0]) + ' ' + she(g[0], 'קיבלה', 'קיבל')) + ' צלצול נוסף.';
+    if (none) t = Date.now() - Date.parse(r.go) >= 18e5 ? 'עברו 30 דקות. ' + (rang || 'עוד אין תשובות.') : 'כולם קיבלו את השאלה, עוד אין תשובות.'; else t = andNames(l) + ' עוד לא ' + (l.length > 1 ? 'ענו' : she(l[0], 'ענתה', 'ענה')) + '. ' + rang;
+    if (none && t.indexOf('כולם') === 0 && rndLine(r).indexOf('כולם') !== 0) t = 'עוד אין תשובות.';
+    return h('div', { cls: 'rd-w' }, rndFaces(miss), h('span', {}, t.trim()));
+  }
+  function rndRun(m, r) {
+    if (!ROPEN[m.id] || r.state === 'wait') return rndRow('r|' + m.id, rndFaces(r.who), 'סבב דעות', rndLine(r), r.state === 'wait' ? null : rndFlip(m.id, 'r|' + m.id));
+    var n = r.who.filter(function (w) { return w.ids.length; }).length, two = function (t, f) { return rnTap(h('button', { cls: 'rn-other' }, t), function () { if (!rnFree()) return; RNB = Date.now() + 700; f(); }); };
+    return h('section', { cls: 'rd-card', 'aria-label': 'סבב דעות' }, h('h3', {}, h('button', { cls: 'rd-fold', 'data-rk': 'r|' + m.id, 'aria-expanded': true, on: rndFlip(m.id, 'r|' + m.id) }, h('span', {}, 'סבב דעות, ' + rndCount(r)), rnGo())), rndList(r), rndMissing(r),
+      r.now || n === r.who.length ? h('p', { cls: 'rd-n' }, "צ'יף מסכם.") : null,
+      h('div', { cls: 'rd-two' }, two('להוסיף משהו', function () { if (S.room !== 'team' || S.view) return; startReply(m); S.to.team = 'all'; chrome(); }),
+        n >= 2 && n < r.who.length && !r.now ? two('לסכם עכשיו', function () { rndAsk('now', m.id); }) : !n ? two('לבטל את הסבב', function () { rndCancel(m.id); }) : null));
+  }
+  /** What stands under a message: the row of its round, also before the server has it. */
+  function rndEl(m, p) {
+    var r, k; if (S.room !== 'team') return null;
+    if (p) {
+      if (!p.round || ROFF[p.id] || p.failed && !p.net) return null;
+      return p.failed ? rndRow('r|' + p.id, h('span', { cls: 'tok', 'aria-hidden': 'true' }, ico(ROUNDI)), 'סבב דעות', 'אין חיבור. הסבב יתחיל לבד כשהחיבור יחזור.', null)
+        : rndRow('r|' + p.id, rndFaces(rndAll().map(function (n) { return { n: n, ids: [] }; })), 'סבב דעות', 'מתחיל בעוד רגע', null);
+    }
+    r = rndQ(m); if (!r) return null;
+    return rndKeep(m, [r, ROPEN[m.id], rndHas(r), Date.now() - Date.parse(r.go) >= 18e5], function () { return rndRun(m, r); });
+  }
+  function rndHas(r) { return r.who.map(function (w) { return w.ids.concat(w.more || []).map(function (i) { var m = byId(i); return m ? [ROPEN[i], m.text, m.transcript, m.editedAt] : 0; }); }).concat((r.mine || []).map(function (i) { var m = byId(i); return m ? [m.text, m.transcript] : 0; })); }
+  /** An unchanged card keeps its elements, like a message: nothing flickers and a playing recording goes on. */
+  function rndKeep(m, k, f) { var s = JSON.stringify(k), c = RNODE[m.id]; if (!c || c.s !== s) c = RNODE[m.id] = { s: s, el: f() }; return c.el; }
+
+  /* ---- the summary ---- */
+  function rndPeople(r) { return h('ul', { cls: 'rd-i' }, r.people.map(function (p) { return h('li', { 'data-a': CODE[p.n] || 'x' }, tok(p.n), h('b', {}, nm(p.n)), h('span', { dir: 'auto' }, p.text), p.edited ? h('span', { cls: 'rd-t' }, 'נערך אחרי הסיכום') : null); })); }
+  function rndHead(m) { var r = m.round; return [h('p', { cls: 'rd-k' }, 'סיכום הסבב, הולכים על זה?'), h('h3', { dir: 'auto' }, r.idea), h('p', { cls: 'rd-r', dir: 'auto' }, h('b', {}, "ההמלצה של צ'יף"), r.why)]; }
+  function rndSmall(r) {
+    var c = r.changed.length, o = r.open.length; if (!c && !o) return 'שום דעה לא השתנתה, שום דבר לא פתוח';
+    return [c === 1 ? 'דעה אחת השתנתה' : c ? (c === 2 ? 'שתי' : c) + ' דעות השתנו' : '', o === 1 ? 'דבר אחד עוד פתוח' : o ? (o === 2 ? 'שני' : o) + ' דברים עוד פתוחים' : 'שום דבר לא פתוח'].filter(Boolean).join(', ');
+  }
+  function rndHow(m) {
+    var r = m.round, b = byId(r.basis), of = b ? (b.author === S.me ? 'ההודעה שלך, ש' : 'ההודעה של ' + nm(b.author) + ', ') + 'עליה נשענת ההמלצה' : 'ההודעה שעליה נשענת ההמלצה', k = 'h|' + m.id, on = !!ROPEN[k];
+    var go = function (t, f) { return h('button', { cls: 'rd-g', on: function () { if (rnFree()) f(); } }, h('span', {}, t), rnGo()); };
+    return [h('button', { cls: 'rd-m', 'data-rk': k, 'aria-expanded': on, on: rndFlip(k, k) }, h('span', {}, h('b', {}, 'איך הגענו לזה'), h('small', {}, rndSmall(r))), rnGo()),
+      on ? h('div', { cls: 'rd-d' }, [r.changed.length ? [h('h4', {}, 'מי שינה דעה'), r.changed.map(function (c) { return h('div', { cls: 'rd-x' }, tok(c.who), h('p', { dir: 'auto' }, c.text)); })] : null,
+        r.open.length ? [h('h4', {}, 'מה עוד פתוח'), r.open.map(function (t) { return h('p', { dir: 'auto' }, t); })] : null,
+        go(of, function () { if (rndIn(rndHave())[r.basis]) rndSheet(m.id, r.basis); else linkGo(r.basis); }), go('לכל התשובות', function () { rndSheet(m.id); })].flat(3)) : null];
+  }
+  function rndHave() { var o = {}; (S.cache.team || []).forEach(function (m) { o[m.id] = m; }); return o; }
+  function rndCard(m) {
+    var a = askNow(m), k = 'c|' + m.id, done = !askShows(m) && !AN[m.id] && a.state === 'answered' && !askMay(a), id = m.id;
+    var el = rndKeep(m, [m, askSig(m), done, ROPEN[k], ROPEN['h|' + m.id], (function (b) { return b ? b.author : 0; })(byId(m.round.basis))], function () {
+      if (done && !ROPEN[k]) return h('article', { cls: 'rd-a', 'data-id': m.id }, rndRow(k, h('span', { cls: 'rd-done' }, svg('0 0 24 24', RNV, '')), m.round.idea, 'סבב דעות, ' + (a.answer && a.answer.n ? 'בחרת ' + a.answer.text : 'ענית במילים שלך'), rndFlip(k, k)));
+      var e = h('article', { cls: 'rd-card rd-sum', 'data-id': m.id, 'data-author': m.author }, rndHead(m), askShows(m) ? askButtons(m, 'team') : AN[m.id] || a.state === 'answered' ? askGot(m, 'team') : h('p', { cls: 'rn-w rn-end0' }, 'הנושא נסגר.'), rndPeople(m.round), rndHow(m), done ? h('button', { cls: 'rd-g', 'data-rk': k, on: rndFlip(k, k) }, h('span', {}, 'לקפל'), null) : null);
+      bindPress(e, id); return e;
+    });
+    return el;
+  }
+  /* the same words in the waiting list, in the line at the top and out loud */
+  var askHeadR = askHead; askHead = function (m) { return rndSumOf(m) ? [h('div', { cls: 'rd-d' }, rndHead(m))] : askHeadR(m); };
+  var askWordsR = askWords; askWords = function (a) { return a.m && rndSumOf(a.m) ? 'סיכום הסבב, ' + a.m.round.idea : askWordsR(a); };
+  var rdItemR = rdItem; rdItem = function (a) {
+    var o = rdItemR(a), r = a.m && a.m.round; if (!r || !rndSumOf(a.m)) return o; var l = r.people.map(function (p) { return nm(p.n) + ', ' + p.text; }), i = o.say.filter(function (t) { return /^אפשר ל/.test(t); })[0] || '', from = o.say.indexOf(i);
+    o.t = r.idea; o.w = "ההמלצה של צ'יף. " + r.why; o.say = [o.by, 'סיכום הסבב. הולכים על זה?', r.idea].concat(l, o.say.slice(from, from + 1 + (o.opts.length ? o.opts.length + 1 : 0)), o.w); o.opts = l.concat(o.opts); return o;
+  };
+
+  /* ---- what he does ---- */
+  /** r.message = the question as it is now, so nothing waits for the next refresh. */
+  function rndTake(r) { if (r && r.message) S.cache.team = S.cache.team.map(function (m) { return m.id === r.message.id ? r.message : m; }); RHV = null; if (S.room === 'team' && !S.view) render(); poll(); }
+  function rndAsk(what, id, ok) {
+    ask2('Round', [what, id], function (r) {
+      if (what === 'cancel' && !r.done && r.why !== 'not_found') delete ROFF[id]; if (what === 'start' && r.done) delete ROFF[id];
+      if (!r.done) { RB = null; toast({ answers: 'כבר ענו לך, הסבב ממשיך.', sum: 'הסבב כבר סוכם.', few: 'צריך לפחות שתי תשובות.', open: 'הסבב כבר רץ.' }[r.why] || 'הסבב לא התחיל, אפשר לנסות שוב.'); }
+      rndTake(r); if (ok) ok(r); chrome();
+    }, function (e) { if (e && e.message === 'denied') return denied(); delete ROFF[id]; RB = null; if (S.room === 'team' && !S.view) render(); chrome(); toast(what === 'cancel' ? 'הסבב לא בוטל, אפשר לנסות שוב' : 'לא הצלחתי, אפשר לנסות שוב', 'לנסות שוב', function () { if (what === 'cancel') rndCancel(id); else if (what === 'start') rndStart(id); else rndAsk(what, id); }); });
+  }
+  /** When the message itself is on the server. f(null) = it is still here and nothing was sent: the flag goes with it. */
+  function rndWhen(id, f) {
+    var n = 0; (function go() {
+      var p = S.outbox.filter(function (x) { return x.id === id; })[0]; if (S.noAccess) return;
+      if (p && p.failed) { f(p); return; } if (!p || p.sent) { f(null); return; } if (++n < 200) setTimeout(go, 200);
+    })();
+  }
+  function rndBar(id, st, ms) { RB = { id: id, st: st, until: Date.now() + ms }; clearTimeout(rbT); rbT = setTimeout(chrome, ms + 30); chrome(); }
+  function rndStart(id) {
+    delete ROFF[id]; rndBar(id, 'run', 8000);
+    rndWhen(id, function (p) { if (ROFF[id]) return; if (p) { p.round = 1; keep(p); repaint(p); } else rndAsk('start', id, function (r) { if (r.done && RB && RB.id === id && RB.st === 'run') rndBar(id, 'run', 8000); }); });
+  }
+  function rndCancel(id) {
+    ROFF[id] = true; rndBar(id, 'off', 5000); RHV = null; if (S.room === 'team' && !S.view) render();
+    rndWhen(id, function (p) { if (p) { delete p.round; keep(p); repaint(p); } else rndAsk('cancel', id); });
+  }
+  /** Offered only while words are written to everybody in the team room. */
+  function rndMay() { return S.room === 'team' && !S.view && !S.pair && !S.noAccess && !S.rec && !S.att && !S.reply && !EX && !!T.value.trim() && T.value.length <= 20000 && curTo() === 'all' && rndAll().length > 1; }
+  function rndSend() { if (!rnFree() || !rndMay() || Date.now() - S.tapAt < 700) return; RNB = Date.now() + 700; RNX = true; try { sendText(); } finally { RNX = false; } }
+  var postR = post; post = function (o, blob) {
+    var n = S.outbox.length; if (RNX) o.round = 1; postR(o, blob); var p = S.outbox[S.outbox.length - 1]; if (S.outbox.length <= n || !p || p.pair || p.room !== 'team') return;
+    if (p.round) rndBar(p.id, 'run', 8000); else if (o.att && o.att.kind === 'voice' && p.to === 'all' && !p.replyTo && rndAll().length > 1) rndBar(p.id, 'voice', 8000); else if (RB) { RB = null; chrome(); }
+  };
+  /** It waited for the connection and is there now: his 8 seconds begin only here. */
+  function rndSent(p) { if (p.round && !ROFF[p.id] && p.tries) rndBar(p.id, 'run', 8000); }
+  function rndFoot() {
+    var F = $('foot'), e = F.previousElementSibling, had = e && /rd-(start|bar)/.test(e.className) ? e : null, b = RB && Date.now() < RB.until && S.room === 'team' && !S.view && !S.rec && !S.noAccess ? RB : null, k, el = null, near = L.scrollHeight - L.scrollTop - L.clientHeight < 60, p;
+    if (RB && !(Date.now() < RB.until)) RB = null;
+    if (b && b.st === 'run') { p = S.outbox.filter(function (x) { return x.id === b.id; })[0]; if (p && p.failed) b = null; } // the row says what happens
+    k = b ? b.st + b.id : rndMay() ? 'start' : ''; if ((had ? had.dataset.k : '') === k) return;
+    if (b) el = h('div', { cls: 'rd-bar', role: 'status', 'data-k': k }, h('span', {}, b.st === 'run' ? 'הסבב התחיל' : b.st === 'voice' ? 'ההקלטה נשלחה' : 'הסבב בוטל', b.st === 'off' ? h('small', {}, 'השאלה נשארה כהודעה רגילה.') : null),
+      b.st === 'off' ? null : h('button', { on: function () { if (!rnFree()) return; RNB = Date.now() + 700; if (b.st === 'run') rndCancel(b.id); else rndStart(b.id); } }, b.st === 'run' ? 'לבטל' : 'לשאול את כולם'));
+    else if (k) el = h('button', { type: 'button', cls: 'rd-start', 'data-k': k, on: rndSend }, ico(ROUNDI), 'לשאול את כולם');
+    if (had) had.remove(); if (el) { F.before(el); if (el.tagName === 'BUTTON') el.addEventListener('pointerdown', function (e) { e.preventDefault(); }); } if (near && !S.view) L.scrollTop = L.scrollHeight; // the keyboard stays, the talk stays at its end
+  }
+  var chromeR = chrome; chrome = function () { chromeR(); rndFoot(); };
+  var bottomHR = bottomH; bottomH = function () { var e = $('foot').previousElementSibling; return bottomHR() + (e && /rd-(start|bar)/.test(e.className) ? e.offsetHeight + 16 : 0); };
+  /** In the menu of his own message to everybody, also later. */
+  function rndAct(m) {
+    return S.room !== 'team' || S.pair || m.author !== S.me || m.replyTo || m.ask || m.answers || m.closed || String(m.to) !== 'all' || m.round && !ROFF[m.id] || rndAll().length < 2 || (m.attachment && m.attachment.kind === 'sticker') ? null
+      : act('לשאול את כולם', function () { if (!rnFree()) return; RNB = Date.now() + 700; close(); rndStart(m.id); }, '', ico(ROUNDI));
+  }
+  EWHY.round = 'אי אפשר לשנות עכשיו, ההודעה שייכת לסבב שעוד רץ.'; EWHY.waits = 'אי אפשר לשנות עכשיו, מחכים לתשובה שלך עליה.';
+  var EDELW = { archived: EWHY.archived, answer: EWHY.answer, round: 'אי אפשר למחוק עכשיו, ההודעה שייכת לסבב שעוד רץ.', waits: 'אי אפשר למחוק עכשיו, מחכים לתשובה שלך עליה.' };
+
+  /* ---- the sheet "מה קורה עכשיו", and the way to a new summary ---- */
+  ROWX.push(function () {
+    return S.noAccess ? [] : (S.cache.team || []).filter(function (m) { var r = rndQ(m); return r && r.state === 'run' && !m.closed; }).map(function (m) {
+      return { k: 'round|' + m.id, pic: function () { return rndFaces(m.round.who); }, title: 'סבב דעות', sub: rndLine(m.round), f: function () { close(); linkGo(m.id); } };
+    });
+  });
+  var renderR = render; render = function () {
+    RHV = null; var near = L.scrollHeight - L.scrollTop - L.clientHeight < 160; renderR(); if (S.room !== 'team' || S.view) return; var fresh = null, was = RSEEN; if (!S.loaded.team) return; RSEEN = {};
+    S.cache.team.forEach(function (m) { if (!rndSumOf(m)) return; RSEEN[m.id] = 1; if (was && !was[m.id] && askOpen(m)) fresh = m.id; if (ROFF[m.round.question]) delete ROFF[m.round.question]; });
+    Object.keys(ROFF).forEach(function (q) { var m = byId(q); if (m && !m.round && !S.outbox.some(function (p) { return p.id === q; }) && !(RB && RB.id === q)) delete ROFF[q]; });
+    var a = fresh && near && BOX.querySelector('article[data-id="' + fresh + '"]'); if (a) L.scrollTop += a.getBoundingClientRect().top - L.getBoundingClientRect().top - parseFloat(getComputedStyle(L).paddingTop) - 8; // he was at the end: the card from its title, not from its end
+  };
+  /* ---------- חדר צדדי ----------
+     Two to four agents talk something through, and he may look in. m.side stands on the first message and on the one with the decision, only as the server said:
+     state open | wait | note (he wrote about it, no approval) | ok | none | old (a decision that was replaced). In the talk each one is ONE element: a row, or one card that waits for him.
+     The talk inside is asked for only while he looks at it. What he writes there is his normal message in the team room, a reply to the first one: voice, files, offline and changes as always.
+     SDW: the side room he writes in now. SDB: where he was in the talk. SDO: the row of this one is not on the screen. */
+  var SDW = null, SDB = null, SDO = {}, SDT = 0, SDSEEN = null, SDEND = false;
+  function sdMsgs() { return S.noAccess ? [] : S.cache.team || []; }
+  function sdFirst(m) { return !!m.side && m.side.id === m.id; }
+  function sdDec(m) { return !!m.side && m.side.message === m.id; }
+  /** Also before the list knows about his tap. */
+  function sdState(m) { var a = m.ask && AN[m.id] ? askNow(m) : null; return a && a.answer && a.answer.n ? a.answer.n === 1 ? 'ok' : 'note' : m.side.state; }
+  function sdWho(s, pre) { return andNames(s.who, pre); }
+  function sdThem(s) { return allShe(s.who) ? ['לכתוב להן', 'לשיחה המלאה שלהן', 'מחכות'] : ['לכתוב להם', 'לשיחה המלאה שלהם', 'מחכים']; }
+  function sdPic(s) { return s.who.length > 2 ? tok(s.who[0]) : h('span', { cls: 'duo' }, s.who.map(tok)); }
+  /** What belongs inside a side room: id -> the first message. */
+  function sdIn(id) { var l = sdMsgs(), i, s; for (i = 0; i < l.length; i++) { s = l[i].side; if (s && s.mine && s.id === l[i].id && s.mine.indexOf(id) >= 0) return l[i]; } return null; }
+  /** Where the one element of a side room stands: the message with the decision, or the first one. '' = not in this talk. */
+  function sdAt(m, have) { var s = m.side; return s.message && have[s.message] ? s.message : have[s.id] ? s.id : ''; }
+
+  /* ---- in the talk ---- */
+  var answerInS = answerIn; answerIn = function (m, have) {
+    if (answerInS(m, have)) return true; if (S.room !== 'team') return false;
+    if (m.side) return m.side.state === 'old' || sdAt(m, have) !== m.id; return !!sdIn(m.id);
+  };
+  var needAtS = needAt; needAt = function (id) {
+    if (S.view || S.room !== 'team') return needAtS(id); var have = {}, m, p; S.cache.team.forEach(function (x) { have[x.id] = x; }); m = have[id]; p = m && !m.side && sdIn(id);
+    if (p) { setTimeout(function () { sdOpen(p.side, id); }, 0); return needAtS(sdAt(p, have) || p.id); }
+    if (m && m.side) { if (m.side.state === 'old' && have[m.side.id]) m = have[m.side.id]; return needAtS(sdAt(m, have) || id); }
+    return needAtS(id);
+  };
+  function sdRow(m) {
+    var s = m.side, st = sdState(m), k = 's|' + s.id, b = sdWho(s) + ', ' + s.topic;
+    if (st === 'ok') return rndRow(k, h('span', { cls: 'rd-done' }, svg('0 0 24 24', RNV, '')), s.topic + ', אישרת', s.decision, sdDec(m) ? rndFlip(m.id, k) : function () { if (rnFree()) sdOpen(s); });
+    return rndRow(k, sdPic(s), b, st === 'open' ? 'חדר צדדי פתוח' : st === 'none' ? 'נסגר בלי החלטה' + (s.why ? ', ' + s.why : '') : 'ההחלטה מחכה לאישור שלך', function () { if (rnFree()) sdOpen(s); });
+  }
+  function sdHead(m) { var s = m.side; return [h('p', { cls: 'rd-k' }, sdPic(s), h('span', {}, 'ההחלטה של ' + sdWho(s))), h('h3', { dir: 'auto' }, s.topic), h('p', { cls: 'rd-r', dir: 'auto' }, s.decision)]; }
+  /** Two buttons. Orange only when צ'יף recommended it, and otherwise nothing is said about that. */
+  function sdButtons(m, room) {
+    var a = askNow(m), rec = m.side.rec === 1;
+    return [h('div', { cls: 'rn-as rn-yn rd-yes', role: 'group', 'aria-label': 'תשובות' },
+      rnTap(h('button', { cls: 'rn-a' + (rec ? ' rn-rec' : ''), 'data-n': 1 }, h('span', {}, a.options[0]), rec ? h('small', {}, "ההמלצה של צ'יף") : null), function () { askTap(m, room, 1); }),
+      rnTap(h('button', { cls: 'rn-a', 'data-n': 2 }, h('span', {}, a.options[1])), function () { if (!rnFree()) return; delete EDIT[m.id]; askOther(m, room); sdTo(m.side); }))];
+  }
+  /** A note about a decision goes to everybody who is in it. */
+  function sdTo(s) { if (S.reply && S.room === 'team') { S.to.team = s.who.join(','); chrome(); } }
+  var askButtonsS = askButtons; askButtons = function (m, room) { return m.side && m.ask ? sdButtons(m, room) : askButtonsS(m, room); };
+  var askHeadS = askHead; askHead = function (m) { return m.side && m.ask ? [h('div', { cls: 'rd-d rd-dec' }, sdHead(m))] : askHeadS(m); };
+  function sdCard(m) {
+    var st = sdState(m), k = 's|' + m.side.id, on = !!ROPEN[m.id], got = !askShows(m) && (AN[m.id] || st === 'ok');
+    return rndKeep(m, [m.side, m.ask, askSig(m), st, on], function () {
+      if (st === 'ok' && !on && !EDIT[m.id]) return h('article', { cls: 'rd-a', 'data-id': m.id }, sdRow(m));
+      var e = h('article', { cls: 'rd-card rd-sum rd-side', 'data-id': m.id, 'data-author': m.author }, sdHead(m), st === 'note' && !AN[m.id] ? h('p', { cls: 'rd-n' }, 'כתבת להם הערה.'.replace('להם', allShe(m.side.who) ? 'להן' : 'להם')) : null,
+        got ? askGot(m, 'team') : sdButtons(m, 'team'), h('button', { cls: 'rd-g', on: function () { if (rnFree()) sdOpen(m.side); } }, h('span', {}, sdThem(m.side)[1]), rnGo()),
+        st === 'ok' && !EDIT[m.id] ? h('button', { cls: 'rd-g', 'data-rk': k, on: rndFlip(m.id, k) }, h('span', {}, 'לקפל')) : null);
+      bindPress(e, m.id); return e;
+    });
+  }
+  /** The one element of this message, or null for every other message. */
+  function sdEl(m) {
+    if (S.room !== 'team' || !m.side) return null; if (sdDec(m) && m.ask) return sdCard(m);
+    return rndKeep(m, [m.side, sdState(m)], function () { return h('article', { cls: 'rd-a', 'data-id': m.id }, sdRow(m)); });
+  }
+
+  /* ---- what waits for him: the line at the top, the list, out loud ---- */
+  var askWordsS = askWords; askWords = function (a) { return a.m && a.m.side && a.m.ask ? a.m.side.topic : askWordsS(a); };
+  var askPillS = askPill; askPill = function (w) {
+    var e = askPillS(w), a = w[0]; if (!w.some(function (x) { return x.m && x.m.side; })) return e;
+    if (w.length > 1) e.firstChild.textContent = w.length + ' דברים מחכים לך'; else { e.firstChild.textContent = 'אישור מחכה לך'; }
+    if (a.m && a.m.side && a.room !== S.room) e.children[1].textContent = 'בחדר הצוות'; return e;
+  };
+  var rdItemS = rdItem; rdItem = function (a) {
+    var s = a.m && a.m.ask && a.m.side, o; if (!s) return rdItemS(a);
+    o = { who: a.m.author, by: 'ההחלטה של ' + sdWho(s), t: s.topic, w: s.decision, opts: [], rec: s.rec ? a.m.ask.options[0] : '' };
+    o.say = [o.by, o.t, o.w, 'אפשר לכתוב הערה, או ' + a.m.ask.options[0] + '.' + (s.rec ? " צ'יף ממליץ לאשר." : '')]; return o;
+  };
+  /* what he wrote inside is not an answer to other questions in the talk, and nobody is late for it: the answer is inside */
+  function sdMine(m) { return !!m.replyTo && (!!sdIn(m.id) || sdMsgs().some(function (x) { return x.id === m.replyTo && x.side; })); }
+  var lateListS = lateList; lateList = function () { return lateListS().filter(function (x) { return x.room !== 'team' || !sdMine(x.m); }); };
+
+  /* ---- the line at the top, only when its row is not on the screen, and "מה קורה עכשיו" ---- */
+  function sdOpenOnes() { return sdMsgs().filter(function (m) { return sdFirst(m) && !m.closed && (m.side.state === 'open' || m.side.state === 'note'); }); }
+  function sdRows() {
+    return sdOpenOnes().map(function (m) { var s = m.side, on = s.state === 'open'; return { k: 'side|' + s.id, who: s.who.length > 2 ? [s.who[0]] : s.who, b: sdWho(s) + ',', t: s.topic, title: sdWho(s) + ', ' + s.topic, sub: on ? 'חדר צדדי פתוח' : 'כתבת הערה, עוד אין החלטה חדשה', f: function () { close(); sdOpen(s); }, line: on && S.room === 'team' && !!SDO[s.id] }; });
+  }
+  ROWX.splice(1, 0, sdRows); // after somebody who is late, before a round
+  /** A row that is half way out does not make the line blink: it leaves when nothing of it is seen, and is back when most of it is. */
+  function sdLook() {
+    SDT = 0; var l = S.view || S.room !== 'team' ? [] : sdOpenOnes(), was = JSON.stringify(SDO), o = {}, box, foot; if (!l.length) { SDO = {}; if (was !== '{}') paintNow(); return; }
+    box = $('head').getBoundingClientRect().bottom + 8; foot = $('foot').getBoundingClientRect().top;
+    l.forEach(function (m) { var e = BOX.querySelector('[data-rk="s|' + m.id + '"]'), r = e && e.getBoundingClientRect(), see = r ? Math.min(r.bottom, foot) - Math.max(r.top, box + ($('nowl') && !$('nowl').hidden ? $('nowl').offsetHeight : 0)) : 0; if (!r || (SDO[m.id] ? see < r.height * .7 : see <= 0)) o[m.id] = 1; });
+    SDO = o; if (JSON.stringify(o) !== was) paintNow();
+  }
+  function sdLater() { if (!SDT && (sdOpenOnes().length || Object.keys(SDO).length)) SDT = setTimeout(sdLook, 160); }
+  L.addEventListener('scroll', sdLater, { passive: true });
+
+  /* ---- looking in ---- */
+  LOAD.side = ['Side']; BACKT.side = 'חזרה לחדר הצוות';
+  function sdOpen(s, at) {
+    if (S.rec) return; if (S.room !== 'team') switchRoom('team'); if (S.view && S.view !== 'side') switchRoom('team');
+    var e = BOX.querySelector('[data-rk="s|' + s.id + '"]') || BOX.querySelector('article[data-id="' + (s.message || s.id) + '"]'); // the same height on the way back
+    if (!S.view) SDB = { id: s.id, m: s.message || '', y: e ? e.getBoundingClientRect().top : null, top: L.scrollTop };
+    SDEND = !at; goView('side', { id: s.id, s: s, at: at || '' });
+  }
+  BACK.side = function () {
+    var b = SDB; SDB = null; switchRoom('team'); if (!b) return; newMoved(); S.toBottom = false; L.scrollTop = b.top;
+    var e = BOX.querySelector('[data-rk="s|' + b.id + '"]') || (b.m && BOX.querySelector('article[data-id="' + b.m + '"]')); if (e && b.y !== null) L.scrollTop += e.getBoundingClientRect().top - b.y; onScroll();
+  };
+  function sdNow() { var m = ARG && byId2(ARG.id), d = ARG && DATA['side' + ARG.id]; return (m && m.side) || (d && d.side) || (ARG && ARG.s); }
+  function byId2(id) { return sdMsgs().filter(function (m) { return m.id === id; })[0]; }
+  VIEWS.side = function (r) {
+    var s = r.side, st = s.state, have = {}, g = null, day = '', out, two = s.who.length === 2, l = (r.messages || []).slice(); l.forEach(function (m) { have[m.id] = true; });
+    out = [head(s.topic, sdWho(s) + (st === 'open' || st === 'note' ? ', פתוח עכשיו' : ', נסגר'))];
+    l = l.map(function (m) { return [m.room ? byId(m.id) || m : m, null]; }).concat(S.outbox.filter(function (p) { return p.room === 'team' && p.replyTo === s.id && !have[p.id]; }).map(function (p) { return [outMsg(p), p]; }));
+    if (!l.length) return out.concat(h('div', { cls: 'empty slim' }, h('p', {}, 'עוד לא נכתב כאן כלום.')));
+    l.forEach(function (y) {
+      var m = y[0], own = m.author === S.me, d = dayKey(m.ts); if (d !== day) { day = d; g = null; out.push(h('div', { cls: 'day' }, dayName(m.ts))); }
+      if (!g || g.dataset.n !== m.author) { g = h('div', { cls: 'grp' + (two && m.author === s.who[1] ? ' far' : ''), 'data-n': m.author, 'data-a': own ? 'tamir' : null }, own ? null : h('div', { cls: 'gh' }, tok(m.author), nm(m.author))); out.push(g); }
+      if (own || m.room) { msgEl(Object.assign({}, m, { replyTo: '' }), y[1]).forEach(function (n) { g.append(n); }); return; }
+      g.append(h('article', { cls: 'b msg', 'data-id': m.id }, h('p', { cls: 'text' + (onlyEmoji(m.text) ? ' jumbo' : ''), dir: 'auto' }, linkify(m.text)), speech.voice && speakable(m.text) ? sayBtn(m) : null, h('div', { cls: 'mt' }, h('span', { cls: 'time' }, fmtTime(m.ts)))));
+    });
+    return out.concat(s.decision ? h('p', { cls: 'note mid' }, 'ההחלטה, ' + s.decision) : st === 'none' ? h('p', { cls: 'note mid' }, 'נסגר בלי החלטה' + (s.why ? ', ' + s.why : '')) : null);
+  };
+  /** Down to the newest word when he comes in and when he writes, and also when something new came while he was there. */
+  var drawS = draw; draw = function () {
+    var near = L.scrollHeight - L.scrollTop - L.clientHeight < 160, had = S.view === 'side' && !!DATA['side' + ARG.id]; if (S.view === 'side' && !had) return chrome(); drawS(); if (S.view !== 'side') return;
+    if (ARG.at) { var e = BOX.querySelector('article[data-id="' + ARG.at + '"]'); if (e) { ARG.at = ''; L.scrollTop += e.getBoundingClientRect().top - L.getBoundingClientRect().top - parseFloat(getComputedStyle(L).paddingTop) - 48; } } else if (SDEND || near) L.scrollTop = L.scrollHeight;
+    SDEND = false; paintPlayer(); paintSay(); onScroll();
+  };
+
+  /* ---- writing in it: the usual message line, after one quiet button ---- */
+  function sdMay() { var s = S.view === 'side' && !S.noAccess && sdNow(); return s && (s.state === 'open' || s.state === 'note') ? s : null; }
+  function sdArm() { S.reply = { id: SDW.s.id, author: SDW.s.who[0], text: '' }; if (S.prevTo === null) S.prevTo = S.to.team || 'all'; S.to.team = SDW.s.who.join(','); }
+  function sdWrite() {
+    var s = sdMay(); if (!s || SDW || !rnFree() || S.rec) return;
+    SDW = { s: s, was: { text: T.value, att: S.att, reply: S.reply, prevTo: S.prevTo, to: S.to.team } }; S.att = null; S.prevTo = null; T.value = S.pairText['side' + s.id] || ''; sdArm(); grow(); SDEND = true; chrome(); L.scrollTop = L.scrollHeight; T.focus(); preWake();
+  }
+  /** What he was writing in the room comes back whole. */
+  function sdLeave() {
+    if (!SDW) return; var w = SDW.was; S.pairText['side' + SDW.s.id] = T.value; SDW = null; dropAtt(); T.value = w.text; S.att = w.att; S.reply = w.reply; S.prevTo = w.prevTo; S.to.team = w.to; grow();
+  }
+  var leavePairS = leavePair; leavePair = function () { sdLeave(); leavePairS(); };
+  var postS = post; post = function (o, blob) { postS(o, blob); if (SDW && S.view === 'side' && o.reply && o.reply.id === SDW.s.id) { sdArm(); SDEND = true; draw(); } };
+  var repaintS = repaint; repaint = function (p) { if (S.view === 'side' && ARG && p.replyTo === ARG.id) draw(); else repaintS(p); };
+  var rndSentS = rndSent; rndSent = function (p) { rndSentS(p); if (S.view === 'side' && ARG && p.replyTo === ARG.id) fetchView(); };
+  var toNameS = toName; toName = function (n) { return String(n).indexOf(',') > 0 ? andNames(n.split(','), 'ל') : toNameS(n); };
+  var tokS = tok; tok = function (n) { return tokS(typeof n === 'string' && n.indexOf(',') > 0 ? 'all' : n); };
+  var chromeS = chrome; chrome = function () {
+    var s, b, W; if (SDW && !sdMay() && !S.rec) sdLeave(); // it was closed while he was writing. His words are kept for the next time
+    chromeS(); var v = S.view === 'side', B = $('back'), C = document.body.classList; C.toggle('rd-peek', v && !SDW); C.toggle('rd-in', v && !!SDW); if (v && SDW) C.add('pair');
+    $('foot').hidden = $('foot').hidden && !(v && SDW); s = v && !SDW ? sdMay() : null; b = B.querySelector('.rd-write'); W = s ? sdThem(s)[0] : '';
+    if (b && b.textContent !== W) { b.remove(); b = null; } if (s && !b) B.prepend(h('button', { cls: 'rd-write', on: sdWrite }, W)); if (!v) sdLater();
+  };
+  var bottomHS = bottomH; bottomH = function () { return bottomHS() + (S.view === 'side' && SDW ? $('foot').offsetHeight : 0); };
+
+  EWHY.side = 'אי אפשר לשנות עכשיו, ההודעה שייכת לחדר צדדי שעוד פתוח.'; EDELW.side = 'אי אפשר למחוק עכשיו, ההודעה שייכת לחדר צדדי שעוד פתוח.';
+  /** A decision that came while he was at the end of the talk: from its title, not from its end. */
+  var renderS = render; render = function () {
+    var near = L.scrollHeight - L.scrollTop - L.clientHeight < 160; renderS(); if (S.room !== 'team' || S.view || !S.loaded.team) return; var fresh = null, was = SDSEEN, a; SDSEEN = {};
+    S.cache.team.forEach(function (m) { if (!m.side || !sdDec(m) || !m.ask) return; SDSEEN[m.id] = 1; if (was && !was[m.id] && askOpen(m)) fresh = m.id; });
+    a = fresh && near && BOX.querySelector('article[data-id="' + fresh + '"]'); if (a) L.scrollTop += Math.min(0, a.getBoundingClientRect().top - L.getBoundingClientRect().top - parseFloat(getComputedStyle(L).paddingTop) - 8);
+  };
+
+  /* ---- his question while a round stands on it: why it cannot be changed now, and what to do, before he writes anything ---- */
+  function rndWhy(m) {
+    var r = m.author === S.me && m.round && m.round.question === m.id && !ROFF[m.id] ? m.round : null, s; if (!r) return '';
+    if (r.state === 'sum') { s = byId(r.sum); return s && askOpen(s) ? 'אי אפשר לשנות את השאלה לפני שעונים על הסיכום שלה.' : ''; }
+    return r.who.some(function (w) { return w.ids.length; }) ? 'כבר ענו לשאלה הזאת, לכן אי אפשר לשנות אותה. אפשר להוסיף הבהרה עם "להוסיף משהו".' : 'השאלה כבר אצל כולם. כדי לשנות אותה, קודם מבטלים את הסבב.';
+  }
+  var exActsS = exActs; exActs = function (m) { var w = rndWhy(m); return w ? h('p', { cls: 'exn' }, w) : exActsS(m); };
+  EWHY.round = 'בינתיים ענו לשאלה, לכן אי אפשר לשנות אותה. אפשר להוסיף הבהרה עם "להוסיף משהו".'; EWHY.waits = 'אי אפשר לשנות אותה לפני שעונים על הסיכום שלה.';
   /* ---------- wiring ---------- */
 
   $('room-team').addEventListener('click', function () { switchRoom('team'); });
