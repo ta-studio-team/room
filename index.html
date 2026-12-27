@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-aMEC8dUfVAhNTtcJMXapqd5kXukuW1RhuYrL/mnGR1I=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-bCC2gwnevsrLI3Y0YoLuKl0K7gJPG+8bLR/njiQp4ek=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-658pmf3Jvod0uCshZaQPChfgB6zkwdGBZ1ufHjphTEs='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-8IQmOoRhXsoOph/1WtwwianmnbIdqI91AxolISSEByk=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-KU/SzSu1dsUpWekUEDwcJxEcYs/mOXHV2IozSHuIXV4=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-jgT1bO0g8nxavFOaA8FqhkPk8WFOG3pPoqF7NSlCRSc='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -581,6 +581,20 @@ body.has-strip main { padding-top: calc(var(--head-h) + var(--safe-t) + var(--sh
 #wb .wb-b { flex: none; margin: 0; min-height: 56px; background: var(--key); color: var(--key-ink); } #wb .rn-got { margin: 0; }
 @media (max-height: 600px) { body:has(#text:focus) #wb { display: none; } }
 @media (prefers-reduced-motion: reduce) { .wo:active { transform: none; } }
+/* his own message, changed or removed after it was sent */
+#editbar { flex-wrap: wrap; gap: 8px; padding: 10px 8px; } #editbar > div { flex: 1 1 100%; padding: 0 8px; } #editbar b { font-size: calc(20px * var(--k)); } #editbar span { white-space: normal; }
+#editbar button { flex: 1 1 40%; min-height: 60px; min-width: 96px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 18px; background: var(--paper); color: var(--ink); font: 600 calc(20px * var(--k))/1.1 var(--display); } #editbar button .i { width: 26px; height: 26px; } #editbar button:active { transform: scale(.97); }
+.rec #editbar { display: none; } body.exing #to, body.exing #clip, body.exing #replybar, body.exing #attbar { display: none; }
+.b.exon { box-shadow: 0 0 0 3px var(--accent), var(--lift-2); }
+.edt { font-size: calc(15px * var(--k)); } .edt + .time::before { content: ""; } .mt { flex-wrap: wrap; row-gap: 2px; }
+.act.exa { min-height: 64px; } .act.exa .i { width: 28px; height: 28px; } .exd { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); }
+body.undoing #list { padding-bottom: 92px; }
+.exn { margin: 8px 4px; font-size: calc(17px * var(--k)); line-height: 1.35; color: var(--ink-2); } .exh { margin: 12px 4px 4px; font: 600 calc(17px * var(--k))/1.3 var(--display); }
+.exw { margin: 0 4px 12px; padding: 12px 16px; max-height: 26dvh; overflow-y: auto; border-radius: 16px; background: var(--paper); font-size: calc(18px * var(--k)); line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.qg { display: block; margin-top: 4px; font-size: calc(15px * var(--k)); opacity: .9; }
+#undo { position: absolute; z-index: 6; inset-inline: 12px; bottom: 100px; min-height: 76px; padding: 8px; padding-inline-start: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 22px; background: var(--key); color: var(--key-ink); font: 600 calc(19px * var(--k))/1.2 var(--display); box-shadow: var(--lift-2); } #undo[hidden] { display: none; }
+#undo button { min-width: 132px; min-height: 60px; padding: 0 18px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font: 600 calc(21px * var(--k))/1.1 var(--display); } #undo button:active { transform: scale(.97); }
+@media (min-width: 760px) { #editbar > div { flex: 1 1 200px; } #editbar button { flex: none; min-width: 150px; } }
 /* פינת הבינה המלאכותית, direction A, final. Room tokens only. Everything starts with ac-, nothing of the room is changed.
    #msgs gets the class "ac" while the corner is open; the main screen also gets "ac-home", an open part "ac-part". */
 main:has(> #msgs.ac) { padding-bottom: 8px; } #msgs.ac { flex: 1 0 auto; } #msgs.ac > * { flex: none; min-width: 0; overflow-wrap: anywhere; }
@@ -685,8 +699,10 @@ main:has(> #msgs.ac) > #typing { display: none; }
 <main id="list" tabindex="-1"><div id="msgs" aria-live="polite"></div><div id="typing" role="status"></div></main>
 <button type="button" id="down" aria-label="להודעה האחרונה" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19 4 6H20z"/></svg><span class="badge" hidden></span></button>
 <div id="toast" role="status" hidden></div>
+<div id="undo" role="status" hidden><span></span><button type="button">ביטול</button></div>
 <nav id="back" hidden><button type="button" class="act">חזרה לשיחה</button></nav>
 <footer id="foot">
+  <div class="ctx" id="editbar" role="group" aria-label="עריכת הודעה" hidden><div><b></b><span></span></div><button type="button" id="editrec"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>להקליט</button><button type="button" id="editcancel">ביטול</button></div>
   <div class="ctx" id="replybar" hidden><div><b></b><span id="replytext"></span></div><button type="button" class="tool" id="replycancel" aria-label="ביטול התשובה"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="ctx" id="attbar" hidden><i class="fi"></i><div><b dir="auto"></b><span></span></div><button type="button" class="tool" id="attcancel" aria-label="הסרת הקובץ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="bar">
@@ -715,7 +731,7 @@ main:has(> #msgs.ac) > #typing { display: none; }
       withSuccessHandler: function (f) { return runner(f, fail); },
       withFailureHandler: function (f) { return runner(ok, f); }
     };
-    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker", "kCards", "kCardDecide", "kCorner", "kAnswer", "kTopic", "kDecisions"].forEach(function (fn) {
+    ["kPair", "kInit", "kList", "kPost", "kMarkRead", "kReact", "kMedia", "kWake", "kLibrary", "kProcedures", "kProcDecide", "kBoard", "kBoardSet", "kBoardAdd", "kIdeaAdd", "kIdeaSet", "kIdeaTask", "kPairs", "kPairList", "kPairPost", "kSearch", "kAround", "kClean", "kCleanMsgs", "kCleanDelete", "kViewed", "kStickers", "kSticker", "kCards", "kCardDecide", "kCorner", "kAnswer", "kTopic", "kDecisions", "kEdit", "kRemove", "kRestore"].forEach(function (fn) {
       o[fn] = function () {
         var args = Array.prototype.slice.call(arguments);
         var stop = window.AbortController ? new AbortController() : null, big = fn === 'kMedia' || JSON.stringify(args).length > 200000, tm = setTimeout(function () { if (stop) stop.abort(); }, big ? 180000 : 40000);
@@ -937,7 +953,7 @@ var Tri3D = (function () {
     var r = google.script.run, o = {};
     o.withSuccessHandler = function (f) { r = r.withSuccessHandler(f); return o; };
     o.withFailureHandler = function (f) { r = r.withFailureHandler(f); return o; };
-    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker", "Cards", "CardDecide", "Corner", "Answer", "Topic", "Decisions"].forEach(function (n) {
+    ["Init", "List", "Post", "MarkRead", "React", "Media", "Wake", "Library", "Procedures", "ProcDecide", "Board", "BoardSet", "BoardAdd", "IdeaAdd", "IdeaSet", "IdeaTask", "Pairs", "PairList", "PairPost", "Search", "Around", "Clean", "CleanMsgs", "CleanDelete", "Viewed", "Stickers", "Sticker", "Cards", "CardDecide", "Corner", "Answer", "Topic", "Decisions", "Edit", "Remove", "Restore"].forEach(function (n) {
       o['ui' + n] = function () {
         var a = Array.prototype.slice.call(arguments);
         return MODE === 'owner' ? r['ui' + n].apply(r, a) : r['k' + n].apply(r, [KEY].concat(a));
@@ -1201,7 +1217,7 @@ var Tri3D = (function () {
     var b = h('article', { cls: 'b msg' + (me ? ' mine' : '') + (audio ? ' voice' : '') + (stk ? ' sb' : att ? ' wide' : ''), 'data-id': m.id, 'data-author': m.author });
     if (m.replyTo) {
       var pv = S.previews[S.room][m.replyTo] || (p && p.pv);
-      b.append(h('div', { cls: 'qt quote' + (pv && pv.author === S.me ? ' whole' : ''), dir: 'auto' }, pv ? [h('b', {}, nm(pv.author)), h('span', { cls: 'qx' }, rich(pv.text))] : 'תשובה להודעה קודמת'));
+      b.append(h('div', { cls: 'qt quote' + (pv && pv.author === S.me ? ' whole' : ''), dir: 'auto' }, pv ? [h('b', {}, nm(pv.author)), h('span', { cls: 'qx' }, rich(pv.text)), pv.editedAt > m.ts ? h('span', { cls: 'qg' }, 'נערך אחרי התשובה') : null] : 'תשובה להודעה קודמת'));
     }
     if (att) b.append(attEl(m, att));
     var own = typed(m), words = own ? pt.text : '', said = own || !pt.sum ? m.transcript || (own ? '' : m.text) : pt.text; // the card replaces the closing words, never the rest
@@ -1213,7 +1229,7 @@ var Tri3D = (function () {
     var only = pt.sum && !pt.text && !att && !m.replyTo; if (only) { b.classList.add('bare'); b.append(sumCard(pt.sum)); }
     var direct = S.room === 'team' && m.to && m.to[0] !== 'all' ? h('span', { cls: 'to' }, m.to.map(toName).join(', ')) : null;
     b.append(h('button', { cls: 'mt', 'aria-label': 'תגובה, השבה ופרטים, ' + nm(m.author) + ' ' + fmtTime(m.ts), on: function () { if (p) { if (p.failed) trySend(p); } else actions(m.id); } },
-      me ? h('span', { cls: 'st' + (p && p.failed ? ' bad' : '') }, mark(m, p), statusText(m, p)) : null, direct, h('span', { cls: 'time' }, fmtTime(m.ts)), p ? null : ico(X.dots)));
+      me ? h('span', { cls: 'st' + (p && p.failed ? ' bad' : '') }, mark(m, p), statusText(m, p)) : null, direct, p ? null : exTag(m), h('span', { cls: 'time' }, fmtTime(m.ts)), p ? null : ico(X.dots)));
     if (!p && !me && own && !mc && speech.voice && speakable(m.text)) b.append(sayBtn(m));
     if (p && p.failed) b.append(p.net ? h('p', { cls: 'later' }, LATER) : '', h('button', { cls: 'ask warn', on: function () { trySend(p); } }, 'לנסות לשלוח שוב'));
     var rx = reactionsEl(m); if (rx) b.append(rx);
@@ -1254,7 +1270,7 @@ var Tri3D = (function () {
 
   function render() {
     if (S.view) { chrome(); return; }
-    var list = S.cache[S.room] || [], have = {}, prevTop = L.scrollTop, N = NEWL[S.room], near = L.scrollHeight - L.scrollTop - L.clientHeight < 160 && !(N && N.fix), stay = near || S.toBottom ? null : hold();
+    var list = exList(S.room, S.cache[S.room] || []), have = {}, prevTop = L.scrollTop, N = NEWL[S.room], near = L.scrollHeight - L.scrollTop - L.clientHeight < 160 && !(N && N.fix), stay = near || S.toBottom ? null : hold();
     list.forEach(function (m) { have[m.id] = true; }); var shut = shutMap(list);
     var out = S.outbox.filter(function (p) { return p.room === S.room && !have[p.id]; });
     var f = document.createDocumentFragment(), g = null, day = '';
@@ -1358,7 +1374,7 @@ var Tri3D = (function () {
     STRK = stripKey(w); if (w.length) s.replaceChildren(askPill(w));
     paintNow();
     $('more').classList.toggle('hint', S.prop); $('more').setAttribute('aria-label', (PLACES ? 'עוד מקומות ותצוגה' : 'תצוגה') + (S.prop ? ', ' + WAITS : '')); hist();
-    var typing = !!(T.value.trim() || S.att), F = $('foot');
+    var typing = !!(T.value.trim() || S.att || EX), F = $('foot');
     F.className = [typing ? 'typing' : '', S.rec ? 'rec recording' : '', S.spin ? 'sending' : '', typing || S.rec || S.spin ? 'go' : ''].join(' ').trim();
     var pr = S.pair, priv = S.room === 'private' && !pr, to = S.to[S.room] || others(S.room)[0] || 'all', only = others(S.room).length < 2 && priv, who = pr ? pairTo(pr) : toName(to), line = pr ? who : toLine(S.room, to);
     var pic = S.att && S.att.kind === 'image', blind = pic && (to === 'all' ? others(S.room) : [to]).some(function (n) { return n === 'הפנומן' || n === 'מיוז'; });
@@ -1392,7 +1408,7 @@ var Tri3D = (function () {
     if (up < 160 && !S.pair) S.fresh = 0;
     var b = dn.querySelector('.badge'), n = S.pair ? 0 : S.fresh; b.hidden = !n; b.textContent = n || '';
     dn.setAttribute('aria-label', 'להודעה האחרונה' + (n ? ', ' + n + ' חדשות' : ''));
-    if (!dn.hidden) dn.style.bottom = bottomH() + 'px';
+    if (!dn.hidden) dn.style.bottom = bottomH() + (UNDO.length ? 88 : 0) + 'px';
   }
   L.addEventListener('scroll', onScroll, { passive: true });
   $('down').addEventListener('click', function () { L.scrollTo({ top: 1e9, behavior: Tri3D.reduced() ? 'auto' : 'smooth' }); });
@@ -1524,13 +1540,13 @@ var Tri3D = (function () {
     var B = $('toast'), used = false; clearTimeout(tt); if (B.gone) { B.gone(); }
     B.gone = function () { B.gone = null; if (!used && gone) gone(); };
     B.replaceChildren(h('span', {}, t), b ? h('button', { on: function () { used = true; hideToast(); f(); } }, b) : '');
-    B.style.bottom = bottomH() + 'px'; B.hidden = false; tt = setTimeout(hideToast, 8000);
+    B.style.bottom = bottomH() + (UNDO.length ? 88 : 0) + 'px'; B.hidden = false; tt = setTimeout(hideToast, 8000);
   }
   function hideToast() { var B = $('toast'); B.hidden = true; clearTimeout(tt); if (B.gone) B.gone(); }
 
   /* ---------- message actions and reactions ---------- */
 
-  function byId(id) { return (S.cache[S.room] || []).filter(function (m) { return m.id === id; })[0]; }
+  function byId(id) { return exList(S.room, S.cache[S.room] || []).filter(function (m) { return m.id === id; })[0]; }
   function myEmoji(m) { var r = (m.reactions || []).filter(function (x) { return x.by.indexOf(S.me) >= 0; })[0]; return r ? r.emoji : ''; }
 
   function actions(id) {
@@ -1543,8 +1559,8 @@ var Tri3D = (function () {
       h('div', { cls: 'react reactbar' }, QUICK.map(btn), h('button', { cls: 're plus re-more', 'aria-label': "כל האימוג'ים", on: function () { panel(done); } }, ico(X.plus))),
       rx.length ? h('div', { cls: 'stl' }, rx.map(function (r) { return h('div', {}, em(r.emoji), r.by.map(nm).join(', ')); })) : null,
       st.length ? h('div', { cls: 'stl' }, st.map(function (n) { return h('div', {}, tok(n), nm(n), h('span', {}, LABEL[m.status[n]] || m.status[n])); })) : null,
-      act('להשיב', function () { close(); startReply(m); }, 'pri', ico(X.reply)), topicAct(m),
-      h('div', { cls: 'two' }, label(m) ? act('להעתיק', function () { copy(m.text || m.transcript || label(m)); close(); }, '', ico(X.copy)) : null, act('סגור', close, '')));
+      act('להשיב', function () { close(); startReply(m); }, 'pri', ico(X.reply)), exActs(m), topicAct(m),
+      h('div', { cls: 'two' }, label(m) ? act('להעתיק', function () { copy(m.text || m.transcript || label(m)); close(); }, '', ico(X.copy)) : null, act('סגור', close, '')), exDel(m));
   }
   function copy(t) {
     var ok = function () { toast('הועתק'); }, no = function () { toast('לא הצלחתי להעתיק'); };
@@ -1624,10 +1640,10 @@ var Tri3D = (function () {
       var cbs = S.loading[k] || []; delete S.loading[k]; if (err) S.failed[k] = true;
       cbs.forEach(function (p) { try { if (err) { if (p[1]) p[1](); } else p[0](entry); } catch (_) {} });
     }
-    var got = 0, wait = [], size = 0, chunk = 0, t0 = Date.now(), end = 0;
+    var got = 0, wait = [], size = 0, chunk = 0, t0 = Date.now(), end = 0, ver = EMED[room + '/' + id];
     function finish(r) {
       var type = r.thumb ? 'image/png' : blobType(r.mime, kind), blob = new Blob(parts, { type: type });
-      if (!r.thumb && blob.size !== r.size) { done(null, true); return; }
+      if ((!r.thumb && blob.size !== r.size) || (ver !== undefined && ver !== EMED[room + '/' + id])) { done(null, true); return; }
       var entry = { url: URL.createObjectURL(blob), blob: blob, mime: type, name: r.name, thumb: !!r.thumb };
       S.media[k] = entry; if (!r.thumb) S.media[mkey(room, id, 'full')] = entry;
       done(entry, false);
@@ -1930,7 +1946,7 @@ var Tri3D = (function () {
   function newest(list, cap) { var out = [], n = 0; for (var i = list.length - 1; i >= 0 && out.length < CACHE_MAX; i--) { n += bytes(JSON.stringify(list[i])).length + 60; if (n > cap * .7) break; out.unshift(list[i]); } return out; }
   function packRoom(room) {
     var M = MARKS[room], all = M ? M.order.map(function (k) { return JSON.parse(M.by[k]); }) : S.cache[room], msgs = newest(all, VCAP[room]), pv = {}, from = all.length - msgs.length;
-    msgs.forEach(function (m) { var p = m.replyTo && S.previews[room][m.replyTo]; if (p) pv[m.replyTo] = { author: p.author, text: String(p.text).slice(0, 200) }; });
+    msgs.forEach(function (m) { var p = m.replyTo && S.previews[room][m.replyTo]; if (p) pv[m.replyTo] = { author: p.author, text: String(p.text).slice(0, 200) }; if (p && p.editedAt) pv[m.replyTo].editedAt = p.editedAt; if (p && p.removed) pv[m.replyTo].removed = true; });
     return { at: Date.now(), members: S.members, messages: msgs, previews: pv, marks: M ? M.order.slice(from) : null };
   }
   function unpackRoom(room, c) {
@@ -2154,7 +2170,7 @@ var Tri3D = (function () {
       if (room !== S.room || pair !== S.pair || S.view && !pair) { stream.getTracks().forEach(function (t) { t.stop(); }); return; } // he moved on while the permission question was open
       var mime = pickRecMime(), rec;
       try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 64000 }) : new MediaRecorder(stream); } catch (_) { rec = new MediaRecorder(stream); }
-      var R = S.rec = { stream: stream, rec: rec, mime: mime, chunks: [], levels: [], level: 0, n: 0, start: Date.now(), dur: 0, room: room, pair: pair, to: curTo(), reply: S.reply, timer: null, ctx: null, an: null, buf: null, send: false };
+      var R = S.rec = { stream: stream, rec: rec, mime: mime, chunks: [], levels: [], level: 0, n: 0, start: Date.now(), dur: 0, room: room, pair: pair, to: curTo(), reply: S.reply, edit: EX, timer: null, ctx: null, an: null, buf: null, send: false };
       rec.ondataavailable = function (e) { if (e.data && e.data.size) R.chunks.push(e.data); };
       rec.onstop = function () { finishRec(R); };
       try {
@@ -2194,7 +2210,7 @@ var Tri3D = (function () {
     if (blob.size > MAX_FILE) { setNet('ההקלטה גדולה מדי'); return; }
     var base = type.split(';')[0].toLowerCase(), ext = base === 'audio/mp4' ? '.m4a' : base === 'audio/ogg' ? '.ogg' : '.webm', wave = [], V = R.levels, N = 40;
     for (var i = 0; i < N; i++) { var a = Math.floor(i * V.length / N), b = Math.max(a + 1, Math.floor((i + 1) * V.length / N)), mx = 0; for (var j = a; j < b && j < V.length; j++) mx = Math.max(mx, V[j]); wave.push(Math.round(mx * 9)); }
-    readB64(blob, function (b64) { post({ room: R.room, pair: R.pair, to: R.to, reply: R.reply, att: { kind: 'voice', mime: base, name: 'voice' + ext, b64: b64, dur: Math.round(R.dur * 10) / 10, wave: wave, size: blob.size } }, blob); }, function () { setNet('ההקלטה לא נשמרה'); });
+    readB64(blob, function (b64) { var att = { kind: 'voice', mime: base, name: 'voice' + ext, b64: b64, dur: Math.round(R.dur * 10) / 10, wave: wave, size: blob.size }; if (R.edit) { exVoice(R.edit, att, blob); return; } post({ room: R.room, pair: R.pair, to: R.to, reply: R.reply, att: att }, blob); }, function () { setNet('ההקלטה לא נשמרה'); });
   }
 
   /* ---------- reply / rooms ---------- */
@@ -2384,7 +2400,7 @@ var Tri3D = (function () {
     },
     pairs: function (r) { return [head('שיחות בזוגות', 'אפשר לקרוא ולכתוב בכל שיחה. החלטות חוזרות לחדר הצוות'), h('div', { cls: 'ls' }, (r.pairs || []).map(function (p) { return lrow(two(p.a, p.b), nm(p.a) + ' ו' + nm(p.b), p.last || 'עוד לא דיברו השבוע', h('span', { cls: 'le' }, p.ts ? h('small', {}, whenShort(p.ts)) : null, p.unread && S.me !== 'תמיר' ? h('span', { cls: 'badge' }, String(p.unread)) : null), function () { goView('pair', p); }); }))]; },
     pair: function (r) {
-      var p = ARG, out = [head(nm(p.a) + ' ו' + nm(p.b), allShe([p.a, p.b]) ? 'מה שתכתוב כאן יגיע לשתיהן' : 'מה שתכתוב כאן יגיע לשניהם')], g = null, day = '', ms = r.messages || [], mine = S.outbox.filter(function (x) { return x.pair === p.id; });
+      var p = ARG, out = [head(nm(p.a) + ' ו' + nm(p.b), allShe([p.a, p.b]) ? 'מה שתכתוב כאן יגיע לשתיהן' : 'מה שתכתוב כאן יגיע לשניהם')], g = null, day = '', ms = exList(p.id, r.messages || []), mine = S.outbox.filter(function (x) { return x.pair === p.id; });
       var ty = typers(r.typing, [p.a, p.b], ms), row = ty.length ? h('div', { cls: 'pty' }, typingRow(ty)) : null; // only when the server says so
       if (!ms.length && !mine.length) return row ? out.concat(row) : out.concat(h('div', { cls: 'empty slim' }, two(p.a, p.b), h('h2', {}, 'עוד לא דיברו'), h('p', {}, allShe([p.a, p.b]) ? 'כשהן יתחילו, תוכל לקרוא הכל כאן. אפשר גם לכתוב לשתיהן.' : 'כשהם יתחילו, תוכל לקרוא הכל כאן. אפשר גם לכתוב לשניהם.')));
       if (r.more) out.push(h('p', { cls: 'note mid' }, 'מוצגות ההודעות האחרונות'));
@@ -2392,9 +2408,9 @@ var Tri3D = (function () {
         var m = y[0], x = y[1], own = m.author === S.me, att = m.attachment, said = typed(m) ? m.text : '';
         var d = dayKey(m.ts); if (d !== day) { day = d; g = null; out.push(h('div', { cls: 'day' }, dayName(m.ts))); }
         if (!g || g.dataset.n !== m.author) { g = h('div', { cls: 'grp' + (m.author === p.b ? ' far' : ''), 'data-n': m.author, 'data-a': own ? 'tamir' : null }, own ? null : h('div', { cls: 'gh' }, tok(m.author), nm(m.author))); out.push(g); }
-        g.append(h('article', { cls: 'b msg' + (own ? ' mine' : '') + (att ? (att.kind === 'voice' || att.kind === 'audio' ? ' voice wide' : ' wide') : ''), 'data-id': m.id }, att ? (att.kind === 'image' ? imageEl : att.kind === 'voice' || att.kind === 'audio' ? audioEl : fileEl)(m, att, 'pair') : null, said || !att ? h('p', { cls: 'text' + (onlyEmoji(m.text) ? ' jumbo' : ''), dir: 'auto' }, linkify(said || m.text)) : null,
+        var el, menu = own && !x; g.append(el = h('article', { cls: 'b msg' + (own ? ' mine' : '') + (att ? (att.kind === 'voice' || att.kind === 'audio' ? ' voice wide' : ' wide') : ''), 'data-id': m.id }, att ? (att.kind === 'image' ? imageEl : att.kind === 'voice' || att.kind === 'audio' ? audioEl : fileEl)(m, att, 'pair') : null, said || !att ? h('p', { cls: 'text' + (onlyEmoji(m.text) ? ' jumbo' : ''), dir: 'auto' }, linkify(said || m.text)) : null,
           att && m.transcript ? h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(m.transcript)) : null, !own && speech.voice && speakable(m.text || '') ? sayBtn(m) : null,
-          h('div', { cls: 'mt' }, own ? h('span', { cls: 'st' + (x && x.failed ? ' bad' : '') }, mark(m, x), statusText(m, x)) : null, h('span', { cls: 'time' }, fmtTime(m.ts))), x && x.failed && x.net ? h('p', { cls: 'later' }, LATER) : null, x && x.failed ? h('button', { cls: 'ask warn', on: function () { trySend(x); } }, 'לנסות לשלוח שוב') : null));
+          h(menu ? 'button' : 'div', menu ? { cls: 'mt', 'aria-label': 'עריכה, הסרה ופרטים, ' + fmtTime(m.ts), on: function () { actions(m.id); } } : { cls: 'mt' }, own ? h('span', { cls: 'st' + (x && x.failed ? ' bad' : '') }, mark(m, x), statusText(m, x)) : null, x ? null : exTag(m), h('span', { cls: 'time' }, fmtTime(m.ts)), menu ? ico(X.dots) : null), x && x.failed && x.net ? h('p', { cls: 'later' }, LATER) : null, x && x.failed ? h('button', { cls: 'ask warn', on: function () { trySend(x); } }, 'לנסות לשלוח שוב') : null)); if (menu) bindPress(el, m.id);
       });
       return out.concat(row || [], h('p', { cls: 'note mid' }, 'מה שיוחלט כאן יופיע כסיכום בחדר הצוות'));
     }
@@ -2900,7 +2916,7 @@ var Tri3D = (function () {
       var own = m.author === S.me, a = m.attachment, d = dayKey(m.ts), live = a && !m.old && !a.gone; if (d !== day) { day = d; g = null; out.push(h('div', { cls: 'day' }, dayName(m.ts))); }
       if (!g || g.dataset.n !== m.author) { g = h('div', { cls: 'grp', 'data-n': m.author, 'data-a': CODE[m.author] || 'x' }, own ? null : h('div', { cls: 'gh' }, tok(m.author), nm(m.author))); out.push(g); }
       g.append(h('article', { cls: 'b msg' + (own ? ' mine' : ''), 'data-id': m.id }, live && a.kind === 'image' ? imageEl(m, a, room) : live && (a.kind === 'voice' || a.kind === 'audio') ? audioEl(m, a, room) : a ? h('p', { cls: 'tx' }, h('b', { cls: 'tlabel' }, attLabel(a))) : null,
-        m.text ? h('p', { cls: 'text', dir: 'auto' }, linkify(m.text)) : null, m.transcript && m.transcript !== m.text ? h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(m.transcript)) : null, h('div', { cls: 'mt' }, h('span', { cls: 'time' }, fmtTime(m.ts)))));
+        m.text ? h('p', { cls: 'text', dir: 'auto' }, linkify(m.text)) : null, m.transcript && m.transcript !== m.text ? h('p', { cls: 'tx transcript', dir: 'auto' }, h('b', { cls: 'tlabel' }, 'תמליל'), ' ', rich(m.transcript)) : null, h('div', { cls: 'mt' }, exTag(m), h('span', { cls: 'time' }, fmtTime(m.ts)))));
     }); return out;
   };
 
@@ -3331,7 +3347,7 @@ var Tri3D = (function () {
   /* ---- ההחלטות שלנו ---- */
   LOAD.dec = ['Decisions']; OWN.dec = 'once'; var DOPEN = {};
   function decRow(d, was) {
-    var s = dayName(d.at) + (d.room === 'private' ? ', בחדר הפרטי' : ''), kids = [h('span', {}, h('b', { dir: 'auto' }, d.text), h('small', {}, s)), d.message ? rnGo() : null];
+    var s = dayName(d.at) + (d.room === 'private' ? ', בחדר הפרטי' : '') + (d.sourceRemoved ? '. ההודעה שממנה נכתבה הוסרה' : d.sourceEdited ? '. ההודעה שממנה נכתבה נערכה אחר כך' : ''), kids = [h('span', {}, h('b', { dir: 'auto' }, d.text), h('small', {}, s)), d.message ? rnGo() : null];
     return d.message ? h('button', { cls: 'rn-d' + (was ? ' rn-was' : ''), 'data-id': d.id, on: function () { linkGo(d.message); } }, kids) : h('div', { cls: 'rn-d' + (was ? ' rn-was' : ''), 'data-id': d.id }, kids);
   }
   VIEWS.dec = function (r) {
@@ -3487,13 +3503,210 @@ var Tri3D = (function () {
     })();
   }
 
+  /* ---------- he changes or removes his own message after it was sent (room-edit) ----------
+     EX: what he is changing now {place, room, pair, id, base, m, was, aside: what stood in the composer}. EOPS: what goes to the server, in order, kept on this device until it
+     arrives: {key, op: edit | remove | restore, place, room, id, base, text, att}. The same key is never carried out twice. EDN: id -> what the server said, until the list says it too.
+     The server checks that the message is his. No words of his are ever dropped: what cannot be saved comes back to him in a sheet. */
+  var EX = null, EOPS = [], EDN = {}, EPARK = {}, EMED = {}, UNDO = [], undoT = 0, EDB = null, eBusy = '', eT = 0, eSaved = 0, eHold = 0;
+  var PENI = '<path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>', BINI = '<path d="M4.500 7h15M9.500 7V4.800h5V7M6.500 7l.9 12.200a1.600 1.600 0 0 0 1.600 1.500h6a1.600 1.600 0 0 0 1.600-1.500L17.500 7"/>', MICI = '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>';
+  function exPlace() { return S.pair ? S.pair.id : S.room; }
+  function opsOf(place, id) { return EOPS.filter(function (o) { return o.place === place && o.id === id; }); }
+  /** One message as he should see it now: with what is still on its way. null = he removed it. */
+  function exNow(place, m) {
+    if (m.author !== S.me) return m;
+    var d = EDN[m.id], l = opsOf(place, m.id), hid = false, e = null;
+    if (d && d.gone && Date.now() - d.at > 6e4) { delete EDN[m.id]; d = null; }
+    if (d && d.m && (m.rev || 0) >= (d.m.rev || 0)) { delete EDN[m.id]; d = null; }
+    if (d) { if (d.gone) hid = true; else m = d.m; }
+    l.forEach(function (o) { if (o.op === 'remove') hid = true; else if (o.op === 'restore') hid = false; else e = o; });
+    if (hid) return null;
+    if (!e) return m;
+    m = Object.assign({}, m, { op: e.bad ? 'late' : 'wait' });
+    if (e.att) { m.text = ''; m.transcript = null; m.attachment = { kind: 'voice', mime: e.att.mime, name: e.att.name, size: e.att.size, dur: e.att.dur, wave: e.att.wave, op: e.key }; }
+    else { m.text = e.text; if (m.attachment && m.attachment.kind === 'voice') { m.attachment = null; m.transcript = null; } }
+    return m;
+  }
+  function exList(place, list) { return list.map(function (m) { exMedia(place, m); return exNow(place, m); }).filter(Boolean); }
+  /** A message with another recording: the one that was loaded before is not played any more. */
+  function exMedia(place, m) {
+    if (m.author !== S.me || opsOf(place, m.id).length || EDN[m.id]) return;
+    var k = (S.pair ? 'pair' : place) + '/' + m.id, r = m.attachment ? m.attachment.rev || 0 : -1; if (EMED[k] !== undefined && EMED[k] !== r) exDrop(k); EMED[k] = r;
+  }
+  function exDrop(k) {
+    ['full', 'thumb'].forEach(function (x) { var e = S.media[k + '/' + x]; if (e) { URL.revokeObjectURL(e.url); delete S.media[k + '/' + x]; } delete S.failed[k + '/' + x]; });
+    if (S.player.key === k) stopPlayer(); if (speech.id === k.slice(k.indexOf('/') + 1)) stopSay();
+  }
+  function exWhen(t, from) { return dayKey(t) === dayKey(from) ? fmtTime(t) : dayName(t) + ' ' + fmtTime(t); }
+  function exTag(m) { return m.op ? h('span', { cls: 'edt' }, m.op === 'late' ? 'השינוי יישמר כשהרשת תחזור' : 'שומר את השינוי') : m.editedAt ? h('span', { cls: 'edt' }, 'נערך ' + exWhen(m.editedAt, m.ts)) : null; }
+
+  /* the menu */
+  function exFind(id) { return exList(exPlace(), S.pair ? ((DATA['pair' + S.pair.id] || {}).messages || []) : S.cache[S.room] || []).filter(function (m) { return m.id === id; })[0]; }
+  /** In the menu of his own message: the change stands near the reply, the removal alone at the end, away from everything. An answer to a question with buttons is changed on the question itself. */
+  function exActs(m) {
+    if (m.author !== S.me) return null;
+    if (m.answers) return h('p', { cls: 'exn' }, 'זו תשובה לשאלה עם כפתורים. משנים אותה על השאלה עצמה.');
+    var a = m.attachment;
+    return a && a.kind === 'sticker' ? null : act(a && a.kind !== 'voice' ? 'עריכת הכיתוב' : 'עריכה', function () { if (!rnFree()) return; RNB = Date.now() + 700; close(); exStart(m.id); }, 'exa', ico(PENI));
+  }
+  function exDel(m) {
+    return m.author !== S.me || m.answers ? null : h('div', { cls: 'exd' }, act('הסרה', function () { if (!rnFree()) return; RNB = Date.now() + 700; close(); exRemove(m.id); }, 'exa', ico(BINI)));
+  }
+  /** In a pair only his own messages have a menu. */
+  function exSheet(id) {
+    var m = exFind(id); if (!m || m.author !== S.me) return;
+    var a = BOX.querySelector('article[data-id="' + id + '"]'), t = m.text || m.transcript || ''; if (a) a.classList.add('sel');
+    open('פעולות להודעה', h('div', { cls: 'from' }, tok(m.author), nm(m.author), h('span', { cls: 'cnt' }, fmtTime(m.ts))), h('p', { cls: 'pv', dir: 'auto' }, rich(label(m).slice(0, 400))),
+      exActs(m), h('div', { cls: 'two' }, t ? act('להעתיק', function () { copy(t); close(); }, '', ico(X.copy)) : null, act('סגור', close, '')), exDel(m));
+  }
+  var actionsE = actions; actions = function (id) { if (S.pair) exSheet(id); else actionsE(id); };
+
+  /* changing */
+  function exStart(id, text) {
+    var m = exFind(id), place = exPlace(); if (!m || S.rec) return;
+    if (EX) exPark();
+    var a = m.attachment, words = m.text || (a && a.kind === 'voice' ? m.transcript || '' : ''), key = place + '/' + id;
+    EX = { place: place, room: S.room, pair: S.pair, id: id, base: m.rev || 0, m: m, was: words, cap: !!a && a.kind !== 'voice', aside: { text: T.value, att: S.att, reply: S.reply, prevTo: S.prevTo } };
+    S.att = S.reply = S.prevTo = null; T.value = text !== undefined ? text : EPARK[key] !== undefined ? EPARK[key] : words; delete EPARK[key];
+    hideToast(); exPaint(); grow(); T.focus(); try { T.setSelectionRange(T.value.length, T.value.length); } catch (_) {} T.scrollTop = T.scrollHeight;
+  }
+  /** The composer is as it was before: his unsent words, file and reply. */
+  function exEnd() {
+    var o = EX && EX.aside; if (!EX) return null; var t = T.value, e = EX; EX = null;
+    T.value = o.text; S.att = o.att; S.reply = o.reply; S.prevTo = o.prevTo; exPaint(); grow(); return { e: e, text: t };
+  }
+  /** He goes somewhere else in the middle: the words wait for the next time he changes this message. */
+  function exPark() { var r = exEnd(); if (r && r.text !== r.e.was) EPARK[r.e.place + '/' + r.e.id] = r.text; }
+  function exCancel() {
+    if (S.rec) stopRec(false); var r = exEnd(); if (!r) return; S.tapAt = Date.now();
+    if (r.text !== r.e.was) { EPARK[r.e.place + '/' + r.e.id] = r.text; toast('העריכה בוטלה', 'להמשיך לערוך', function () { if (exPlace() === r.e.place) exStart(r.e.id); }); } eSaved = Date.now();
+  }
+  function exPaint() {
+    BOX.querySelectorAll('.exon').forEach(function (e) { e.classList.remove('exon'); });
+    var a = EX && BOX.querySelector('article[data-id="' + EX.id + '"]'); if (a) a.classList.add('exon'); chrome();
+  }
+  var chromeE = chrome; chrome = function () {
+    chromeE(); var B = $("editbar"), voice = EX && EX.m.attachment && !EX.cap; B.hidden = !EX; document.body.classList.toggle('exing', !!EX);
+    undoPut(); $('main').querySelector('.gs').textContent = EX ? 'שמור' : 'שלח'; if (!EX) return;
+    B.querySelector('b').textContent = EX.cap ? 'עורך כיתוב' : 'עורך הודעה'; B.querySelector('span').textContent = voice ? 'הטקסט יבוא במקום ההקלטה' : 'הנוסח החדש יגיע גם למי שכבר קרא'; $('editrec').hidden = EX.cap;
+    $('tl').textContent = EX.cap ? 'הכיתוב' : 'הנוסח החדש'; T.placeholder = EX.cap ? 'בלי כיתוב' : 'מה ההודעה תגיד?'; T.setAttribute('aria-label', EX.cap ? 'הכיתוב החדש' : 'הנוסח החדש של ההודעה');
+    $('main').setAttribute('aria-label', S.rec ? 'שמירת ההקלטה במקום ההודעה' : 'שמירת השינוי'); if (S.rec) $('recto').textContent = 'במקום ההודעה';
+    var e = BOX.querySelector('article[data-id="' + EX.id + '"]'); if (e) e.classList.add('exon');
+  };
+  function exOp(op, e, more) { return Object.assign({ key: newId(), op: op, place: e.place, room: e.pair ? 'pair' : e.room, id: e.id, base: e.base, at: new Date().toISOString(), tries: 0 }, more); }
+  var sendTextE = sendText; sendText = function () {
+    if (!EX) { if (Date.now() - eSaved > 1000) sendTextE(); return; } var t = T.value; eSaved = Date.now(); // the second tap of a double tap must not send his draft
+     S.tapAt = Date.now();
+    if (!t.trim()) { if (!EX.cap) { toast('אי אפשר לשמור הודעה ריקה. כדי למחוק אותה יש כפתור הסרה'); return; } t = ''; }
+    if (t.length > 20000) { setNet('ההודעה ארוכה מדי'); return; }
+    if (t === EX.was) { exEnd(); toast('לא השתנה כלום'); return; }
+    var e = EX; exEnd(); exPush(exOp('edit', e, { text: t }));
+  };
+  /** A new recording instead of the message. e: what was being changed when he began to record. */
+  function exVoice(e, att, blob) {
+    if (EX && EX.id === e.id) exEnd(); var o = exOp('edit', e, { text: '', att: att }); exPush(o); exHold(o, blob); exShow(o);
+  }
+  function exHold(o, blob) { var k = o.room + '/' + o.id, t = blobType(o.att.mime, 'voice'); exDrop(k); S.media[mkey(o.room, o.id, 'full')] = { url: URL.createObjectURL(new Blob([blob], { type: t })), mime: t, name: o.att.name, thumb: false }; }
+
+  /* removing: one tap, and a large way back for 45 seconds (the server tells the agents after 60). After that צ'יף can still bring it back, for 30 days */
+  function exRemove(id) {
+    var m = exFind(id), place = exPlace(); if (!m) return; if (EX && EX.id === id) exEnd(); delete EPARK[place + '/' + id];
+    var o = exOp('remove', { place: place, room: S.room, pair: S.pair, id: id, base: m.rev || 0 }); UNDO.push(o); exDrop(o.room + '/' + id); exPush(o); hideToast();
+    clearTimeout(undoT); undoT = setTimeout(function () { UNDO = []; undoPut(); }, 45000); undoPut();
+    if (DATA.find && DATA.find.found) DATA.find.found = DATA.find.found.filter(function (x) { return x.id !== id; });
+  }
+  function undoPut() {
+    var B = $('undo'), n = UNDO.length; if (!n) { if (Date.now() >= eHold && !B.hidden) { B.hidden = true; undoRoom(false); } return; } if (B.hidden) { B.hidden = false; undoRoom(true); }
+    B.firstElementChild.textContent = n === 1 ? 'ההודעה הוסרה' : n + ' הודעות הוסרו'; B.lastElementChild.textContent = n === 1 ? 'ביטול' : 'להחזיר את האחרונה'; B.style.bottom = bottomH() + 'px';
+  }
+  /** The bar gets its own place under the last message, so it hides none of the conversation. */
+  function undoRoom(on) {
+    var end = L.scrollHeight - L.clientHeight - L.scrollTop < 40; document.body.classList.toggle('undoing', on);
+    if (on && end) L.scrollTop = L.scrollHeight; else if (!on && rnFree()) RNB = Date.now() + 350; // the list may move a little: a tap at that moment touches nothing
+    onScroll();
+  }
+  function undoGo() {
+    if (!rnFree()) return; var o = UNDO.pop(); if (!o) return; RNB = Date.now() + 700; eHold = Date.now() + 450; setTimeout(undoPut, 480); // it stays a moment, so a second tap touches nothing under it
+    S.tapAt = Date.now(); var i = EOPS.indexOf(o);
+    if (i >= 0 && !o.tries && eBusy !== o.key) { EOPS.splice(i, 1); exForget(o); exShow(o); toast('ההודעה חזרה'); return; } // it did not leave the phone yet
+    exPush(exOp('restore', { place: o.place, pair: o.room === 'pair', room: o.room, id: o.id, base: o.base }));
+  }
+
+  /* to the server, one at a time, in order */
+  function exDb(cb) {
+    if (EDB) { cb(EDB); return; }
+    try { var q = indexedDB.open(NS + 'room-edits', 1); q.onupgradeneeded = function () { q.result.createObjectStore('ops', { keyPath: 'key' }); }; q.onsuccess = function () { EDB = q.result; cb(EDB); }; q.onerror = function () { cb(null); }; } catch (_) { cb(null); }
+  }
+  function exStore(f) { exDb(function (d) { if (!d) return; try { f(d.transaction('ops', 'readwrite').objectStore('ops')); } catch (_) {} }); }
+  function exForget(o) { exStore(function (s) { if (o) s.delete(o.key); else s.clear(); }); }
+  function exPush(o) { EOPS.push(o); exStore(function (s) { s.put(Object.assign({}, o, { bad: false })); }); exShow(o); exRun(); }
+  function exShow(o) { if (o.room === 'pair') { if (S.pair && S.pair.id === o.place) draw(); } else if (o.room === S.room && !S.view) render(); }
+  function exLoad() {
+    exDb(function (d) { if (!d) return; try { var q = d.transaction('ops').objectStore('ops').getAll(); q.onsuccess = function () {
+      if (S.noAccess || !q.result.length) return;
+      q.result.sort(function (a, b) { return a.at < b.at ? -1 : 1; }).forEach(function (o) { if (EOPS.some(function (x) { return x.key === o.key; })) return; o.tries = 1; o.after = 0; o.bad = false; EOPS.push(o); if (o.att) exHold(o, b64ToBytes(o.att.b64)); });
+      render(); exRun();
+    }; } catch (_) {} });
+  }
+  function exRun() {
+    clearTimeout(eT); var o = EOPS[0]; if (!o || eBusy || S.noAccess) return;
+    var left = (o.after || 0) - Date.now(); if (left > 0) { eT = setTimeout(exRun, left + 20); return; }
+    eBusy = o.key; o.tries++; S.sentAt = Date.now(); var over = false, stuck = setTimeout(function () { bad(null); }, 45000);
+    function end() { if (over) return false; over = true; clearTimeout(stuck); eBusy = ''; return true; }
+    function drop() { EOPS = EOPS.filter(function (x) { return x !== o; }); exForget(o); }
+    function ok(r) {
+      if (!end()) return; drop();
+      if (!r || !r.done) { exRefused(o, r || {}); exRun(); return; }
+      if (r.message) { var rv = r.message.rev || 0; EOPS.concat(EX || []).forEach(function (x) { if (x.id === o.id && x.base < rv) { x.base = rv; if (x.key) exStore(function (s) { s.put(Object.assign({}, x, { bad: false })); }); } }); } // what he changed on top of this one
+      if (o.op === 'remove') { EDN[o.id] = { gone: true, at: Date.now() }; if (S.previews[o.room]) S.previews[o.room][o.id] = { author: S.me, text: 'ההודעה הוסרה', removed: true }; }
+      else if (r.message) { EDN[o.id] = { m: r.message }; EMED[o.room + '/' + o.id] = r.message.attachment ? r.message.attachment.rev || 0 : -1; if (S.previews[o.room] && S.previews[o.room][o.id]) S.previews[o.room][o.id] = { author: S.me, text: label(r.message), editedAt: r.message.editedAt }; if (o.op === 'restore') toast('ההודעה חזרה'); }
+      var c = S.cache[o.room]; if (c) { S.cache[o.room] = c.map(function (m) { return m.id !== o.id ? m : o.op === 'remove' ? null : r.message || m; }).filter(Boolean); S.sig[o.room] = ''; saveCache(o.room); } // the copy on this phone too
+      if (o.op === 'remove' && DATA['pair' + o.place]) DATA['pair' + o.place].messages = (DATA['pair' + o.place].messages || []).filter(function (m) { return m.id !== o.id; });
+      exShow(o); if (S.view === 'pair') fetchView(); poll(); exRun();
+    }
+    function bad(e) {
+      if (!end()) return; if (e && e.message === 'denied') { denied(); return; }
+      if (e && !lost(e)) { drop(); exRefused(o, { why: e.message }); exRun(); return; } // our server said no, and it will say it again
+      o.bad = true; o.after = Date.now() + WAIT[Math.min(o.tries, WAIT.length) - 1]; exShow(o); exRun();
+    }
+    var r = RUN().withSuccessHandler(ok).withFailureHandler(bad);
+    if (o.op === 'edit') r.uiEdit(o.place, o.id, o.att ? { base: o.base, key: o.key, file: o.att } : { base: o.base, key: o.key, text: o.text }); else if (o.op === 'remove') r.uiRemove(o.place, o.id, o.key); else r.uiRestore(o.place, o.id, o.key);
+  }
+  var resendE = resend; resend = function () { resendE(); var o = EOPS[0]; if (o && !eBusy && o.tries < 5) o.after = 0; exRun(); };
+  window.addEventListener('online', function () { if (EOPS[0]) EOPS[0].after = 0; exRun(); });
+
+  var EWHY = { conflict: 'ההודעה השתנתה בינתיים במכשיר אחר.', removed: 'ההודעה כבר הוסרה.', archived: 'ההודעה כבר בארכיון, ושם לא משנים.', answer: 'זו תשובה לשאלה עם כפתורים. משנים אותה על השאלה עצמה.', too_long: 'הנוסח ארוך מדי.' };
+  /** It cannot be saved as it is: nothing of his is lost. The last words of this message, and what he can do with them. */
+  function exRefused(o, r) {
+    var later = opsOf(o.place, o.id).filter(function (x) { return x.op === 'edit' && o.op === 'edit'; }), last = later[later.length - 1] || o;
+    later.forEach(function (x) { EOPS = EOPS.filter(function (y) { return y !== x; }); exForget(x); });
+    if (o.att || last.att) exDrop(o.room + '/' + o.id); if (r.message) EDN[o.id] = { m: r.message };
+    UNDO = UNDO.filter(function (x) { return x !== o; }); undoPut(); exShow(o); poll(); if (S.view === 'pair') fetchView();
+    if (o.op !== 'edit') { toast(o.op === 'restore' ? 'לא הצלחתי להחזיר את ההודעה' : r.why === 'archived' || r.why === 'answer' ? EWHY[r.why] : 'ההודעה לא הוסרה'); return; }
+    var now = r.message, mine = last.att ? 'ההקלטה החדשה שלך, ' + fmtDur(last.att.dur) : last.text, again = r.why === 'conflict' && now, pr = S.pair, here = exPlace() === o.place;
+    open.apply(null, ['השינוי לא נשמר', h('h2', {}, 'השינוי לא נשמר'), h('p', { cls: 'sub' }, EWHY[r.why] || 'השרת לא קיבל אותו.')].concat(again ? [h('p', { cls: 'exh' }, 'מה שיש עכשיו'), h('p', { cls: 'exw', dir: 'auto' }, rich((now.text || now.transcript || label(now)).slice(0, 400)))] : [], [
+      h('p', { cls: 'exh' }, 'מה שכתבת'), h('p', { cls: 'exw', dir: 'auto' }, rich(String(mine).slice(0, 1200))),
+      again ? act('לשמור את שלי', function () { close(); var n = exOp('edit', { place: o.place, room: o.room, pair: o.room === 'pair', id: o.id, base: now.rev || 0 }, { text: last.text, att: last.att }); if (last.att) exHold(n, b64ToBytes(last.att.b64)); exPush(n); }, 'send')
+        : here && r.why === 'too_long' ? act('לחזור ולקצר', function () { close(); exStart(o.id, last.text); }, 'send')
+        : here && r.why !== 'answer' ? act('לשלוח כהודעה חדשה', function () { close(); post({ room: S.room, pair: pr, to: curTo(), text: last.text, att: last.att || null }, last.att ? new Blob([b64ToBytes(last.att.b64)], { type: last.att.mime }) : null); }, 'send') : null,
+      again ? act('להשאיר את מה שיש', close, '') : null, h('div', { cls: again ? '' : 'two' }, last.att ? null : act('להעתיק', function () { copy(last.text); }, '', ico(X.copy)), again ? null : act('סגור', close, ''))]));
+  }
+
+  /* he goes to another place in the middle of a change: the composer goes back first */
+  var switchRoomE = switchRoom; switchRoom = function (room) { if (EX && !S.rec && !(room === S.room && !S.view)) exPark(); switchRoomE(room); };
+  var enterPairE = enterPair; enterPair = function (p) { exPark(); enterPairE(p); };
+  var leavePairE = leavePair; leavePair = function () { if (S.pair) exPark(); leavePairE(); };
+  var startReplyE = startReply; startReply = function (m) { exPark(); startReplyE(m); };
+  var deniedE = denied; denied = function () { exEnd(); EOPS = []; EDN = {}; EPARK = {}; UNDO = []; deniedE(); };
+  $('editcancel').addEventListener('click', exCancel); $('undo').lastElementChild.addEventListener('click', undoGo);
+  $('editrec').addEventListener('click', function () { if (EX && !S.rec && Date.now() - S.tapAt > 700) startRec(); });
+
   /* ---------- wiring ---------- */
 
   $('room-team').addEventListener('click', function () { switchRoom('team'); });
   $('room-private').addEventListener('click', function () { switchRoom('private'); });
   $('replycancel').addEventListener('click', clearReply);
   $('attcancel').addEventListener('click', function () { dropAtt(); chrome(); });
-  $('main').addEventListener('click', function () { if (S.rec) stopRec(true); else if (T.value.trim() || S.att) sendText();
+  $('main').addEventListener('click', function () { if (S.rec) stopRec(true); else if (T.value.trim() || S.att || EX) sendText();
     else if (!S.spin && Date.now() - S.tapAt > 1200) startRec(); }); // the second tap of a double tap on "שלח" must not open the microphone
   $('reccancel').addEventListener('click', function () { stopRec(false); });
   $('file').addEventListener('change', pickFile); $('fimg').addEventListener('change', pickFile);
@@ -3517,7 +3730,7 @@ var Tri3D = (function () {
   render();
   loadKey(function () {
     if (MODE !== 'owner' && !KEY) { S.noAccess = true; wipeCopy(); setNet('אין גישה. צריך לפתוח את החדר מהקישור האישי.'); render(); return; }
-    started = true; loadCache(); render(); vload(); if (!S.members.team.length) init(); poll(); peek(); preWake(); restore(); // both rooms at once. With names from the copy, the first list brings the new ones
+    started = true; loadCache(); render(); vload(); if (!S.members.team.length) init(); poll(); peek(); preWake(); restore(); exLoad(); // both rooms at once. With names from the copy, the first list brings the new ones
   });
 })();
 </script>
