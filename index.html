@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-TXSXpwdFH7scSwcuUuMhhvhpRuyxsgfMm433F7CTOFE=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-l9d2P6cvzEHDLsypSYi0jVGZB3dPC5a7vddx45s39io=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-uxbvAxhRt8Mf2Kp/i6e3aRpULN/q15qWlBxMtbL/qDA='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-TXSXpwdFH7scSwcuUuMhhvhpRuyxsgfMm433F7CTOFE=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-2BdZiivEZBGTPOP+SIuqud65lg6mTseLoZlObzVd6F4=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-uxbvAxhRt8Mf2Kp/i6e3aRpULN/q15qWlBxMtbL/qDA='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -2454,7 +2454,8 @@ var Tri3D = (function () {
     } }, ico('<path d="M4 7h16M7 12h10M10 17h4"/>'), h('span', {}, 'מציג '), h('b', {}, on || 'הכל'));
   }
   function filtered(v, items) { var f = FIL[v]; return items.filter(function (x) { return (!f.project || x.project === f.project) && (!f.state || x.state === f.state); }); }
-  function version(p) { return !p.version ? 'עוד אין גרסה מאושרת' : 'גרסה ' + p.version + (p.approvedAt ? ', אושרה ' + dayName(p.approvedAt) : ''); }
+  function version(p) { return !p.version ? 'עוד אין נהלים מאושרים' : 'הנהלים שאישרת' + (p.approvedAt ? ', עודכנו ' + dayName(p.approvedAt) : ''); }
+  function procKind(t) { t = String(t || ''); return /(^|\n\n)(לשנות את הסעיף|למחוק את הסעיף) /.test(t) ? '' : /^להוסיף סעיף חדש, /.test(t) ? 'add' : ''; }
   function none(t) { return h('p', { cls: 'note' }, t); }
 
   var VIEWS = {
@@ -2470,10 +2471,10 @@ var Tri3D = (function () {
         pp && pp.id === DECIDING ? h('p', { cls: 'note', role: 'status' }, 'שומר את ההחלטה שלך') : pp ? h('div', { cls: 'ls prop' }, lrow(tok(pp.author), nm(pp.author) + ' ' + (SHE[pp.author] ? 'מציעה' : 'מציע') + ' שינוי', pp.text, h('span', { cls: 'cue' }, 'לראות'), function () {
           function dec(d) { return function () { function show() { if (S.view === 'proc') draw(); if (S.view) fetchView(); }
             close(); if (DECIDING) return; DECIDING = pp.id; draw(); var left = 2;
-            (function go() { ask2('ProcDecide', [pp.id, d], function () { DECIDING = ''; delete DATA.lib; if (DATA.proc) DATA.proc.proposal = null; show(); toast(d === 'approve' ? 'אושר, גרסה ' + (r.version + 1) : 'לא אושר'); },
+            (function go() { ask2('ProcDecide', [pp.id, d], function () { DECIDING = ''; delete DATA.lib; if (DATA.proc) DATA.proc.proposal = null; show(); toast(d === 'approve' ? procKind(pp.text) === 'add' ? 'הנוהל החדש נוסף' : 'השינוי בנהלים אושר' : 'לא אושר'); },
               function () { if (left--) { setTimeout(go, 2500); return; } DECIDING = ''; show(); toast('ההחלטה לא נשמרה, אפשר לנסות שוב'); }); })(); // the same answer twice is one decision on the server
           }; }
-          open('הצעת שינוי', h('div', { cls: 'from' }, tok(pp.author), nm(pp.author)), h('p', { cls: 'big', dir: 'auto' }, linkify(pp.text)), act('לאשר, זו תהיה גרסה ' + (r.version + 1), dec('approve'), 'send'), h('div', { cls: 'two' }, act('לא לאשר', dec('reject'), ''), act('להחליט אחר כך', close, 'quiet')));
+          open(procKind(pp.text) === 'add' ? 'נוהל חדש' : 'הצעת שינוי', h('div', { cls: 'from' }, tok(pp.author), nm(pp.author)), h('p', { cls: 'big', dir: 'auto' }, linkify(pp.text)), act(procKind(pp.text) === 'add' ? 'לאשר, להוסיף נוהל חדש' : 'לאשר את השינוי', dec('approve'), 'send'), h('div', { cls: 'two' }, act('לא לאשר', dec('reject'), ''), act('להחליט אחר כך', close, 'quiet')));
         })) : null, h('p', { cls: 'note' }, 'רק אתה מאשר שינויים.')];
     },
     pairs: function (r) { return [head('שיחות בזוגות', 'אפשר לקרוא ולכתוב בכל שיחה. החלטות חוזרות לחדר הצוות'), h('div', { cls: 'ls' }, (r.pairs || []).map(function (p) { return lrow(two(p.a, p.b), nm(p.a) + ' ו' + nm(p.b), p.last || 'עוד לא דיברו השבוע', h('span', { cls: 'le' }, p.ts ? h('small', {}, whenShort(p.ts)) : null, p.unread && S.me !== 'תמיר' ? h('span', { cls: 'badge' }, String(p.unread)) : null), function () { goView('pair', p); }); }))]; },
