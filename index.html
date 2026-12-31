@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-set="mix" data-mic="a" data-room="team" data-theme="paper" data-size="m">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-TXSXpwdFH7scSwcuUuMhhvhpRuyxsgfMm433F7CTOFE=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-2BdZiivEZBGTPOP+SIuqud65lg6mTseLoZlObzVd6F4=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-uxbvAxhRt8Mf2Kp/i6e3aRpULN/q15qWlBxMtbL/qDA='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKG/sV/jgV80FbrMg5VYb/rdeWvwEStrDcgraqVzJ9Y=' 'sha256-TXSXpwdFH7scSwcuUuMhhvhpRuyxsgfMm433F7CTOFE=' 'sha256-LhEI0eSnGzzT3sZtlgtE4GzEeBHXnLyEp/Hv5zWMy6Q=' 'sha256-VXDCKyMxqksI30rci5RfdbIieWkZkrbqDKPmSz2nj7Y=' 'sha256-BSBpcZWlcACcqvCld8EdWcyxfKh3oYVg3Bizf/NsQ2E='; worker-src 'self'; style-src 'sha256-uxbvAxhRt8Mf2Kp/i6e3aRpULN/q15qWlBxMtbL/qDA='; font-src data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -1819,14 +1819,14 @@ var Tri3D = (function () {
   function togglePlay(room, id, att) {
     var k = room + '/' + id, P = S.player;
     if (P.key === k && P.audio) { if (P.audio.paused) { stopSay(); P.audio.play().catch(function () {}); } else P.audio.pause(); return; }
-    stopSay(); stopPlayer(); S.player = { key: k, audio: null, dur: att.dur || 0, loading: true }; paintPlayer();
+    stopSay(); stopPlayer(); var me = S.player = { key: k, audio: null, dur: att.dur || 0, loading: true }; paintPlayer();
     loadMedia(room, id, att.kind, 'full', function (e) {
-      if (S.player.key !== k) return; // another one was started meanwhile
+      if (S.player !== me) return; // another one was started meanwhile, or this one was tapped again: only the last tap may play
       var au = new Audio(e.url); S.player.audio = au; S.player.loading = false;
       ['timeupdate', 'play', 'pause', 'ended', 'loadedmetadata'].forEach(function (t) { au.addEventListener(t, paintPlayer); });
       au.addEventListener('ended', function () { au.currentTime = 0; paintPlayer(); });
       au.play().catch(function () { setNet('לא ניתן לנגן את ההקלטה'); paintPlayer(); }); paintPlayer();
-    }, function () { if (S.player.key === k) S.player = { key: '', audio: null, dur: 0 }; setNet('ההקלטה לא נטענה, אפשר לנסות שוב'); paintPlayer(); });
+    }, function () { if (S.player !== me) return; S.player = { key: '', audio: null, dur: 0 }; setNet('ההקלטה לא נטענה, אפשר לנסות שוב'); paintPlayer(); });
   }
   /** Updates play icon, progress bars and time of the visible players without a full render. */
   function paintPlayer() {
